@@ -606,6 +606,19 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     *{transition:none !important; animation:none !important}
     html{scroll-behavior:auto}
   }
+
+  /* sticky preview fix: mobile layout must not be grid (grid row
+     constrains sticky travel); preview sticks, controls scroll under */
+  @media (max-width:959px){
+    .layout{display:block}
+    .preview-col{position:sticky; top:4px; z-index:40; padding-top:0;
+      background:var(--bg); border-radius:18px}
+    .preview-card.sticky-part{position:static; top:auto;
+      background:var(--preview-grad); opacity:1;
+      box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+    .controls-col{margin-top:14px}
+    .preview-extra{margin-top:0; margin-bottom:14px}
+  }
 </style>
 </head>
 <body>
@@ -622,8 +635,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     </div>
     <div class="header-actions">
       <div class="seg lang-seg" id="langSeg" role="group" aria-label="ভাষা বাছুন">
-        <button data-lang="bn" aria-pressed="false">বাংলা</button>
         <button data-lang="en" aria-pressed="true">English</button>
+        <button data-lang="bn" aria-pressed="false">বাংলা</button>
       </div>
       <div class="seg theme-seg" id="themeSeg" role="group" aria-label="পেজের রং — লাইট বা ডার্ক" data-i18n-aria="themeSegAria">
         <button data-page-theme="light" aria-pressed="false" title="লাইট মোড" data-i18n-title="lightTitle">
@@ -644,13 +657,13 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 
 
   <div class="layout">
-    <div class="preview-col rise d1">
+    <div class="preview-col">
       <div class="preview-card sticky-part">
         <div class="preview-top">
           <div class="seg" id="boardTabs" role="group" aria-label="বোর্ড" data-i18n-aria="boardAria">
+            <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
             <button data-board="bangla" aria-pressed="true" data-i18n="boardBangla">বাংলা</button>
             <button data-board="phonetic" aria-pressed="false" data-i18n="boardPhonetic">ফনেটিক</button>
-            <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
           </div>
           <div class="current-name"><b id="currentName">বৈশাখ</b></div>
         </div>
@@ -662,6 +675,9 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           </div>
         </div></div>
       </div>
+    </div>
+
+    <div class="controls-col">
       <div class="preview-card preview-extra">
         <div class="seg grow" id="variantSeg" role="group" aria-label="থিমের রূপ বাছুন" data-i18n-aria="variantAria">
           <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
@@ -678,9 +694,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           </button>
         </div>
       </div>
-    </div>
 
-    <div class="controls-col">
       <section class="panel rise d2" id="step-preset">
         <div class="panel-head"><h2><span data-i18n="presetsH">প্রিসেট বাছুন</span></h2></div>
         <div class="chips" id="filterChips">
