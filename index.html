@@ -1251,7 +1251,6 @@ function applyVars(){
     : c.board;
   kb.className = "kb style-" + state.style + (paintMode ? " painting" : "");
   $("currentName").textContent = displayThemeName(state.name || t("myTheme"));
-  $("currentStyle").textContent = styleName(state.style);
   updateContrast(); updateExportSummary();
 }
 
