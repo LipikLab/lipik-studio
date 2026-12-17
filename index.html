@@ -746,6 +746,8 @@ footer{text-align:center}
 .header-actions .seg.theme-seg button{padding:6px 13px;justify-content:center}
 .theme-seg svg{width:18px;height:18px}
 
+.preset-more{width:100%;margin-top:12px;justify-content:center}
+.preset-more[hidden]{display:none}
 /* Wordmark final (user 2026-12-18): Tenor Sans Lipik + Allura Studio, no logo */
 header h1{font-family:"Tenor Sans",sans-serif;font-size:clamp(30px,6vw,42px);font-weight:400;line-height:1.15;text-shadow:.4px 0 0 currentColor}
 header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;margin-left:.2em;text-shadow:.45px 0 0 #16a34a,-.2px 0 0 #16a34a}
@@ -813,6 +815,7 @@ header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;marg
           <button class="chip" data-filter="gradient" aria-pressed="false" data-i18n="gradient">Gradient</button>
         </div>
         <div class="preset-grid" id="presetGrid"></div>
+        <button class="btn preset-more" id="presetMoreBtn" type="button" data-i18n="morePresets">More</button>
       </section>
 
       <section class="panel rise d3" id="step-colors">
@@ -1081,7 +1084,7 @@ var I18N = {
   stepsAria:"থিম বানানোর ধাপ", stepPreset:"প্রিসেট", stepColors:"রং", stepPhoto:"ছবি", stepShare:"শেয়ার",
   boardAria:"বোর্ড", boardBangla:"বাংলা", boardPhonetic:"ফনেটিক", boardEnglish:"ইংরেজি",
   fixText:"লেখা ঠিক করুন", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
-  presetsH:"109 presets",
+  presetsH:"109 presets", morePresets:"আরো দেখুন",
   presetsSub:"এক ট্যাপেই তৈরি থিম — তারপর নিজের মতো বদলে নিন। উপরে প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।",
   all:"সব", gradient:"গ্র্যাডিয়েন্ট", mechanical:"মেকানিক্যাল", flat:"ফ্ল্যাট", bordered:"বর্ডারড", rounded:"রাউন্ডেড",
   nextColors:"পরের ধাপ: রং বদলান ↓",
@@ -1151,7 +1154,7 @@ var I18N = {
   stepsAria:"Steps to make a theme", stepPreset:"Presets", stepColors:"Colours", stepPhoto:"Photo", stepShare:"Share",
   boardAria:"Board", boardBangla:"Bangla", boardPhonetic:"Phonetic", boardEnglish:"English",
   fixText:"Fix text", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
-  presetsH:"109 presets",
+  presetsH:"109 presets", morePresets:"More",
   presetsSub:"A ready-made theme in one tap — then make it your own. See it instantly in the preview above.",
   all:"All", gradient:"Gradient", mechanical:"Mechanical", flat:"Flat", bordered:"Bordered", rounded:"Rounded",
   nextColors:"Next step: change the colours ↓",
@@ -1765,7 +1768,7 @@ function mixPainted(colors, seed){
 }
 
 /* ---------------- presets ---------------- */
-var activePresetIdx = 0, presetFilter = "all";
+var activePresetIdx = 0, presetFilter = "all", presetsExpanded = false;
 function clearActivePresetCard(){
   Array.prototype.forEach.call($("presetGrid").children, function(card){
     card.classList.remove("active", "just");
@@ -1776,7 +1779,7 @@ function renderPresets(animateCards){
   var grid = $("presetGrid");
   /* cards only depend on filter + language: on preset apply just move
      the selected check instead of rebuilding 109 cards (jank) */
-  var renderKey = presetFilter + "|" + lang;
+  var renderKey = presetFilter + "|" + lang + "|" + presetsExpanded;
   if(!animateCards && renderKey === lastPresetRenderKey && grid.children.length){
     Array.prototype.forEach.call(grid.children, function(card){
       card.classList.toggle("active", Number(card.dataset.pi) === activePresetIdx);
@@ -1784,12 +1787,21 @@ function renderPresets(animateCards){
     return;
   }
   lastPresetRenderKey = renderKey;
-  grid.innerHTML = ""; var shown = 0;
+  grid.innerHTML = ""; var shown = 0, matched = 0;
+  PRESETS.forEach(function(p){
+    if(presetFilter === "light" && p.tag !== "light") return;
+    if(presetFilter === "dark" && p.tag !== "dark") return;
+    if(presetFilter === "mechanical" && p.style !== "mechanical") return;
+    if(presetFilter === "gradient" && !p.gradient) return;
+    matched++;
+  });
+  $("presetMoreBtn").hidden = presetsExpanded || matched <= 30;
   PRESETS.forEach(function(p, pi){
     if(presetFilter === "light" && p.tag !== "light") return;
     if(presetFilter === "dark" && p.tag !== "dark") return;
     if(presetFilter === "mechanical" && p.style !== "mechanical") return;
     if(presetFilter === "gradient" && !p.gradient) return;
+    if(!presetsExpanded && shown >= 30) return;
     var c = p.colors;
     var b = document.createElement("button");
     b.type = "button"; b.dataset.pi = pi;
@@ -1829,11 +1841,15 @@ function renderPresets(animateCards){
 }
 $("filterChips").addEventListener("click", function(e){
   var btn = e.target.closest(".chip"); if(!btn) return;
-  presetFilter = btn.dataset.filter;
+  presetFilter = btn.dataset.filter; presetsExpanded = false;
   Array.prototype.forEach.call(this.children, function(c){
     c.setAttribute("aria-pressed", c === btn ? "true" : "false");
   });
   renderPresets(true);
+});
+
+$("presetMoreBtn").addEventListener("click", function(){
+  presetsExpanded = true; renderPresets(true);
 });
 
 /* ---------------- colour controls ---------------- */
