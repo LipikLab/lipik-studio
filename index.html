@@ -633,6 +633,45 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .preview-col.pinned{position:fixed; top:4px; z-index:60; margin:0}
   }
 </style>
+
+<style>
+/* Borno-matched layout (user order 2026-12-18: hubuhu oder moton) */
+:root{--bg:#eef1f8;--panel:#ffffff;--panel2:#f4f6fb;--ink:#141a2e;--ink2:#5b6478;--line:rgba(20,26,46,.07);--inset-strong:#e8ebf4;--seg-active:#ffffff;--preview-grad:none;--primary-grad:linear-gradient(135deg,#6d6df2,#4f46e5);--accent:#4f46e5}
+:root[data-theme="dark"]{--bg:#0e1119;--panel:#171c29;--panel2:#1d2436;--ink:#eef1f8;--ink2:#9aa4bb;--line:rgba(255,255,255,.08);--inset-strong:#232b40;--seg-active:#2b3550}
+body{background:var(--bg)}
+.wrap{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 14px;flex-wrap:wrap}
+header h1{font-size:24px}
+.layout{display:block}
+.preview-col{position:sticky;top:0;z-index:30;background:var(--bg);padding:6px 0 10px}
+.preview-card{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+.preview-top{margin-bottom:8px}
+.kb{border-radius:26px;overflow:hidden}
+.borno-actions{display:flex;gap:10px;margin-top:12px}
+.borno-actions .btn{flex:1;border-radius:16px;padding:13px 6px;font-size:15.5px;font-weight:700;border:0;background:var(--panel);color:var(--ink);box-shadow:0 2px 10px rgba(20,26,46,.06)}
+.borno-actions .btn.primary{background:var(--primary-grad);color:#fff}
+.controls-col{margin-top:6px}
+.preview-extra{background:transparent;border:0;box-shadow:none;padding:0 0 4px}
+.panel{background:transparent;border:0;box-shadow:none;padding:14px 0 4px;border-radius:0}
+.panel+.panel{margin-top:10px}
+.panel h2{font-size:21px;font-weight:800}
+#step-preset .panel-head{margin-bottom:10px}
+.chips{display:flex;background:var(--panel);border-radius:18px;padding:5px;gap:4px;box-shadow:0 2px 10px rgba(20,26,46,.05)}
+.chip{flex:1;border:0;background:transparent;border-radius:14px;padding:11px 4px;font-size:15px;font-weight:600;color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--primary-grad);color:#fff}
+.preset-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.preset{border:0;border-radius:18px;padding:20px 6px 16px;text-align:center;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.preset .pname{font-size:16.5px;font-weight:700;padding:0}
+.preset .ptag{display:none}
+.preset .dots{display:flex;gap:5px;margin:0;justify-content:center}
+.preset .dots i{width:15px;height:15px;border-radius:50%;border:1.5px solid rgba(127,127,127,.35)}
+.preset.active{outline:3px solid var(--accent);outline-offset:-3px}
+.color-rows,.harmony-grid{background:var(--panel);border-radius:18px;padding:6px 14px;box-shadow:0 2px 10px rgba(20,26,46,.05)}
+section.panel .seg.grow{background:var(--panel);border-radius:16px;padding:5px}
+.btn-row .btn{border-radius:16px}
+footer{text-align:center}
+@media(min-width:960px){.wrap{max-width:560px}.layout{display:block}.preview-col{top:0}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -687,6 +726,11 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
             <div id="keys"></div>
           </div>
         </div></div>
+        <div class="preview-actions borno-actions">
+          <button class="btn primary" id="shuffleBtn"><span aria-hidden="true">🔀</span><span data-i18n="shuffle">Shuffle</span></button>
+          <button class="btn primary shade" id="shadeBtn"><span aria-hidden="true">🎨</span><span data-i18n="newShade">New shade</span></button>
+          <button class="btn" id="resetBtn"><span aria-hidden="true">↺</span><span data-i18n="reset">Reset</span></button>
+        </div>
       </div>
     </div>
 
@@ -696,26 +740,15 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
           <button data-variant="night" aria-pressed="false" data-i18n="variantNight">রাতের রূপ</button>
         </div>
-        <div class="preview-actions">
-          <button class="btn primary" id="shuffleBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
-            <span data-i18n="shuffle">শাফল</span>
-          </button>
-          <button class="btn" id="resetBtn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-            <span data-i18n="reset">রিসেট</span>
-          </button>
-        </div>
       </div>
 
       <section class="panel rise d2" id="step-preset">
         <div class="panel-head"><h2><span data-i18n="presetsH">প্রিসেট বাছুন</span></h2></div>
         <div class="chips" id="filterChips">
-          <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">সব</button>
-          <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">লাইট</button>
-          <button class="chip" data-filter="dark" aria-pressed="false" data-i18n="dark">ডার্ক</button>
-          <button class="chip" data-filter="mechanical" aria-pressed="false" data-i18n="mechanical">মেকানিক্যাল</button>
-          <button class="chip" data-filter="gradient" aria-pressed="false" data-i18n="gradient">গ্র্যাডিয়েন্ট</button>
+          <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
+          <button class="chip" data-filter="dark" aria-pressed="false" data-i18n="dark">Dark</button>
+          <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">Light</button>
+          <button class="chip" data-filter="gradient" aria-pressed="false" data-i18n="gradient">Gradient</button>
         </div>
         <div class="preset-grid" id="presetGrid"></div>
       </section>
@@ -985,8 +1018,8 @@ var I18N = {
   undo:"ফিরুন", undoTitle:"আগের অবস্থায় ফিরুন (Ctrl+Z)", undoAria:"আগের অবস্থায় ফিরুন",
   stepsAria:"থিম বানানোর ধাপ", stepPreset:"প্রিসেট", stepColors:"রং", stepPhoto:"ছবি", stepShare:"শেয়ার",
   boardAria:"বোর্ড", boardBangla:"বাংলা", boardPhonetic:"ফনেটিক", boardEnglish:"ইংরেজি",
-  fixText:"লেখা ঠিক করুন", shuffle:"শাফল", reset:"রিসেট",
-  presetsH:"প্রিসেট বাছুন",
+  fixText:"লেখা ঠিক করুন", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
+  presetsH:"109 presets",
   presetsSub:"এক ট্যাপেই তৈরি থিম — তারপর নিজের মতো বদলে নিন। উপরে প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।",
   all:"সব", gradient:"গ্র্যাডিয়েন্ট", mechanical:"মেকানিক্যাল", flat:"ফ্ল্যাট", bordered:"বর্ডারড", rounded:"রাউন্ডেড",
   nextColors:"পরের ধাপ: রং বদলান ↓",
@@ -1055,8 +1088,8 @@ var I18N = {
   undo:"Undo", undoTitle:"Go back to the previous state (Ctrl+Z)", undoAria:"Undo last change",
   stepsAria:"Steps to make a theme", stepPreset:"Presets", stepColors:"Colours", stepPhoto:"Photo", stepShare:"Share",
   boardAria:"Board", boardBangla:"Bangla", boardPhonetic:"Phonetic", boardEnglish:"English",
-  fixText:"Fix text", shuffle:"Shuffle", reset:"Reset",
-  presetsH:"Pick a preset",
+  fixText:"Fix text", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
+  presetsH:"109 presets",
   presetsSub:"A ready-made theme in one tap — then make it your own. See it instantly in the preview above.",
   all:"All", gradient:"Gradient", mechanical:"Mechanical", flat:"Flat", bordered:"Bordered", rounded:"Rounded",
   nextColors:"Next step: change the colours ↓",
@@ -1236,7 +1269,7 @@ function clone(o){ return JSON.parse(JSON.stringify(o)); }
 var state = {
   name:PRESETS[0].name, author:"", style:PRESETS[0].style,
   colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
-  painted:{}
+  painted:mixPainted(PRESETS[0].colors, PRESETS[0].nameEn||PRESETS[0].name)
 };
 /* background image lives outside undo history (it can be up to 1 MB) */
 var BG_MAX_BYTES = 1024 * 1024;
@@ -1579,6 +1612,28 @@ document.addEventListener("keydown", function(e){
   }
 });
 
+
+/* Borno-style preset look: palette mixed across letter keys.
+   Stored as painted per-key colours so export = preview (WYSIWYG). */
+function seedRand(str){ var h=2166136261; for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
+  return function(){ h=Math.imul(h^h>>>15,2246822519); h^=h>>>13; h=Math.imul(h,3266489917); h^=h>>>16; return (h>>>0)/4294967296; }; }
+function mixPainted(colors, seed){
+  var rnd = seedRand(String(seed||"lipik"));
+  var pal = [colors.key, colors.key, colors.func, colors.func, colors.border, colors.board2];
+  var painted = {};
+  Object.keys(LAYOUTS).forEach(function(bn){
+    LAYOUTS[bn].forEach(function(row, ri){
+      row.forEach(function(key){
+        if(key.spacer || key.f) return;
+        var r = rnd();
+        var col = r < 0.10 ? colors.accent : pal[Math.floor(rnd()*pal.length)];
+        painted[bn+":"+ri+":"+key.t] = col.toLowerCase();
+      });
+    });
+  });
+  return painted;
+}
+
 /* ---------------- presets ---------------- */
 var activePresetIdx = 0, presetFilter = "all";
 function renderPresets(animateCards){
@@ -1604,13 +1659,13 @@ function renderPresets(animateCards){
       '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>' +
       '<span class="pname"></span><span class="ptag">' + styleName(p.style) + '</span>' +
       '<span class="dots"><i style="background:' + c.key + '"></i><i style="background:' + c.func +
-      '"></i><i style="background:' + c.accent + '"></i><i style="background:' + c.shadow + '"></i></span>';
+      '"></i><i style="background:' + c.border + '"></i><i style="background:' + c.accent + '"></i></span>';
     b.querySelector(".pname").textContent = displayPresetName(p);
     b.addEventListener("click", function(){
       snapshot();
       state.name = displayPresetName(p); state.style = p.style;
       state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
-      state.painted = {};
+      state.painted = mixPainted(p.colors, p.nameEn||p.name);
       variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
       clearBg();
       activePresetIdx = pi;
@@ -1858,16 +1913,32 @@ $("shuffleBtn").addEventListener("click", function(){
     };
   }
   state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
-  state.painted = {}; state.name = t("shuffleTheme");
+  state.painted = mixPainted(state.colors, "shuffle"+Date.now()); state.name = t("shuffleTheme");
   activePresetIdx = null;
   syncAll(); renderKeys(); pulsePreview();
   toast(t("shuffleToast"));
+});
+
+function rotateHue(hex, deg){
+  var n=parseInt(hex.slice(1),16), r=(n>>16)/255, g=((n>>8)&255)/255, b=(n&255)/255;
+  var mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, h=0, sat=0;
+  if(mx!==mn){ var d=mx-mn; sat=l>0.5?d/(2-mx-mn):d/(mx+mn);
+    h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; }
+  return hsl((h+deg+360)%360, sat*100, l*100);
+}
+$("shadeBtn").addEventListener("click", function(){
+  snapshot();
+  var deg = 25 + Math.floor(Math.random()*70);
+  Object.keys(state.colors).forEach(function(k){ state.colors[k]=rotateHue(state.colors[k],deg); });
+  state.painted = mixPainted(state.colors, "shade"+Date.now());
+  activePresetIdx = null;
+  syncAll(); renderKeys(); pulsePreview();
 });
 $("resetBtn").addEventListener("click", function(){
   snapshot();
   var p = PRESETS[0];
   state = { name:displayPresetName(p), author:state.author, style:p.style, colors:clone(p.colors),
-    gradient:p.gradient, angle:p.angle, painted:{} };
+    gradient:p.gradient, angle:p.angle, painted:mixPainted(p.colors, p.nameEn||p.name) };
   variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
   clearBg();
   activePresetIdx = 0;
