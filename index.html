@@ -734,13 +734,6 @@ footer{text-align:center}
 
 
   <div class="layout">
-    <div class="preview-top preview-top-scroll">
-      <div class="seg" id="boardTabs" role="group" aria-label="বোর্ড" data-i18n-aria="boardAria">
-        <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
-        <button data-board="bangla" aria-pressed="true" data-i18n="boardBangla">বাংলা</button>
-        <button data-board="phonetic" aria-pressed="false" data-i18n="boardPhonetic">ফনেটিক</button>
-      </div>
-    </div>
     <div class="preview-col">
       <div class="preview-card sticky-part">
         <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
@@ -1602,12 +1595,12 @@ function onKey(key, kid){
   if(a === "back" || a === "space" || a === "enter"){ return; }
   else if(a === "shift"){ shifted = !shifted; renderKeys(); return; }
   else if(a === "globe"){
-    var order = ["bangla","phonetic","english"];
+    var order = ["english","bangla","phonetic"];
     var next = order[(order.indexOf(board) + 1) % order.length];
     setBoard(next); return;
   }
-  else if(a === "symbols"){ if(board !== "moreSymbols") prevBoard = board; setBoard("symbols", true); return; }
-  else if(a === "moreSymbols"){ setBoard("moreSymbols", true); return; }
+  else if(a === "symbols"){ if(board !== "moreSymbols") prevBoard = board; setBoard("symbols"); return; }
+  else if(a === "moreSymbols"){ setBoard("moreSymbols"); return; }
   else if(a === "letters"){ setBoard(prevBoard); return; }
   else if(a === "noop"){ return; }
   else {
@@ -1623,13 +1616,8 @@ function onKey(key, kid){
   }
 }
 
-function setBoard(b, keepTabs){
+function setBoard(b){
   board = b; shifted = false;
-  if(!keepTabs){
-    Array.prototype.forEach.call($("boardTabs").children, function(btn){
-      btn.setAttribute("aria-pressed", btn.dataset.board === b ? "true" : "false");
-    });
-  }
   renderKeys(true);
 }
 
@@ -1901,12 +1889,6 @@ bindSlider("angleRange","angleVal",function(){return state.angle;},function(v){s
 
 $("gradToggle").addEventListener("click", function(){
   snapshot(); state.gradient = !state.gradient; syncColorRows(); applyVars();
-});
-
-/* ---------------- board tabs ---------------- */
-$("boardTabs").addEventListener("click", function(e){
-  var btn = e.target.closest("button"); if(!btn) return;
-  setBoard(btn.dataset.board);
 });
 
 /* ---------------- paint ---------------- */
