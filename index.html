@@ -585,6 +585,22 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .kb-wrap{max-width:min(340px,100%)}
     .panel{scroll-margin-top:330px}
   }
+
+  /* minimal chrome */
+  .wrap{padding-top:14px}
+  header{gap:10px; margin-bottom:12px}
+  .logo{width:38px; height:38px; border-radius:12px}
+  header h1{font-size:21px}
+  .header-actions{gap:6px}
+  .header-actions .seg{padding:2px; border-radius:11px}
+  .header-actions .seg button{min-height:32px; padding:4px 10px; font-size:13px; border-radius:9px}
+  .undo-pill{min-height:36px; padding:6px 12px; font-size:13px}
+  .panel{padding:16px; border-radius:20px}
+  .panel + .panel{margin-top:14px}
+  .panel h2{font-size:18px}
+  .panel-head{margin-bottom:10px}
+  .panel .sub{margin:0 0 12px; font-size:13.5px}
+  footer{margin-top:22px}
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; animation:none !important}
     html{scroll-behavior:auto}
@@ -602,7 +618,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     </div>
     <div class="titles">
       <h1>Lipik <span class="thin">Studio</span></h1>
-      <p data-i18n="headerSub">নিজের পছন্দমতো কীবোর্ড সাজান — রং, ছবি, সব নিজের হাতে, মাত্র চার ধাপে</p>
     </div>
     <div class="header-actions">
       <div class="seg lang-seg" id="langSeg" role="group" aria-label="ভাষা বাছুন">
@@ -626,12 +641,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     </div>
   </header>
 
-  <nav class="steps rise d1" aria-label="থিম বানানোর ধাপ" data-i18n-aria="stepsAria">
-    <button class="step active" data-target="step-preset"><i data-num="1">১</i><span data-i18n="stepPreset">প্রিসেট</span></button>
-    <button class="step" data-target="step-colors"><i data-num="2">২</i><span data-i18n="stepColors">রং</span></button>
-    <button class="step" data-target="step-bg"><i data-num="3">৩</i><span data-i18n="stepPhoto">ছবি</span></button>
-    <button class="step" data-target="step-export"><i data-num="4">৪</i><span data-i18n="stepShare">শেয়ার</span></button>
-  </nav>
 
   <div class="layout">
     <div class="preview-col rise d1">
@@ -642,7 +651,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
             <button data-board="phonetic" aria-pressed="false" data-i18n="boardPhonetic">ফনেটিক</button>
             <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
           </div>
-          <div class="current-name"><b id="currentName">বৈশাখ</b><span id="currentStyle">Mechanical</span></div>
+          <div class="current-name"><b id="currentName">বৈশাখ</b></div>
         </div>
         <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
           <div class="bgimg" id="bgimg"></div>
@@ -662,7 +671,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
           <button data-variant="night" aria-pressed="false" data-i18n="variantNight">রাতের রূপ</button>
         </div>
-        <p class="note" data-i18n="variantNote">চাইলে রাতের জন্য আলাদা রং রাখুন — একই ফাইলে দুটোই যাবে। না রাখলে দিনের রূপটাই সবসময় চলবে।</p>
         <div class="preview-actions">
           <button class="btn primary" id="shuffleBtn">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
@@ -678,9 +686,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 
     <div class="controls-col">
       <section class="panel rise d2" id="step-preset">
-        <div class="panel-head"><span class="step-badge" data-num="1">১</span>
-          <h2><span data-i18n="presetsH">প্রিসেট বাছুন</span> <span class="en">Presets</span></h2></div>
-        <p class="sub" data-i18n="presetsSub">এক ট্যাপেই তৈরি থিম — তারপর নিজের মতো বদলে নিন। উপরে প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।</p>
+        <div class="panel-head"><h2><span data-i18n="presetsH">প্রিসেট বাছুন</span></h2></div>
         <div class="chips" id="filterChips">
           <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">সব</button>
           <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">লাইট</button>
@@ -688,21 +694,18 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           <button class="chip" data-filter="mechanical" aria-pressed="false" data-i18n="mechanical">মেকানিক্যাল</button>
         </div>
         <div class="preset-grid" id="presetGrid"></div>
-        <button class="next-link" data-target="step-colors" data-i18n="nextColors">পরের ধাপ: রং বদলান ↓</button>
       </section>
 
       <section class="panel rise d3" id="step-colors">
-        <div class="panel-head"><span class="step-badge" data-num="2">২</span>
-          <h2><span data-i18n="colorsH">রং সাজান</span> <span class="en">Colours</span></h2></div>
-        <p class="sub" data-i18n="colorsSub">রঙের বাক্সে ট্যাপ করলেই রং বাছা যাবে। লেখা পড়তে কষ্ট হলে প্রিভিউর নিচে সতর্কবার্তা আসবে।</p>
+        <div class="panel-head"><h2><span data-i18n="colorsH">রং সাজান</span></h2></div>
         <div class="color-rows" id="colorRows"></div>
         <div style="margin-top:6px">
           <div class="rowline">
-            <div class="rlabel"><b data-i18n="gradientBoard">গ্র্যাডিয়েন্ট বোর্ড</b><span data-i18n="gradientBoardSub">বোর্ডে দুই রঙের মিশেল</span></div>
+            <div class="rlabel"><b data-i18n="gradientBoard">গ্র্যাডিয়েন্ট বোর্ড</b></div>
             <button class="switch" id="gradToggle" aria-pressed="true" aria-label="গ্র্যাডিয়েন্ট বোর্ড" data-i18n-aria="gradientBoard"></button>
           </div>
           <div class="rowline" id="angleRow">
-            <div class="rlabel"><b data-i18n="gradientAngle">গ্র্যাডিয়েন্টের কোণ</b><span data-i18n="gradientAngleSub">মিশেলটা কোন দিক থেকে আসবে</span></div>
+            <div class="rlabel"><b data-i18n="gradientAngle">গ্র্যাডিয়েন্টের কোণ</b></div>
             <span class="rval" id="angleVal">135°</span>
             <input type="range" id="angleRange" min="0" max="360" step="5" value="135" aria-label="গ্র্যাডিয়েন্টের কোণ" data-i18n-aria="gradientAngle" />
           </div>
@@ -711,14 +714,11 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           <h3 data-i18n="harmonyH">মানানসই রঙের মিশেল</h3>
           <button class="mini-btn" id="harmonyRefresh" data-i18n="harmonyRefresh">নতুন মিশেল</button>
         </div>
-        <p class="harmony-sub" data-i18n="harmonySub">একসঙ্গে মানায় এমন রঙের সেট — পছন্দেরটায় ট্যাপ করলেই পুরো থিম বদলে যাবে।</p>
         <div class="harmony-grid" id="harmonyGrid"></div>
       </section>
 
       <section class="panel">
-        <div class="panel-head"><span class="step-badge soft">✦</span>
-          <h2><span data-i18n="styleH">কী-স্টাইল দেখুন</span> <span class="en">Style preview</span></h2></div>
-        <p class="sub" data-i18n="styleSub">শুধু প্রিভিউতে দেখার জন্য — থিম ইমপোর্ট করলে অ্যাপের স্টাইল, কী-এর আকার বা কোনো সেটিং বদলাবে না।</p>
+        <div class="panel-head"><h2><span data-i18n="styleH">কী-স্টাইল দেখুন</span></h2></div>
         <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
           <button data-style="flat" aria-pressed="false" data-i18n="flat">ফ্ল্যাট</button>
           <button data-style="bordered" aria-pressed="false" data-i18n="bordered">বর্ডারড</button>
@@ -728,9 +728,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
       </section>
 
       <section class="panel">
-        <div class="panel-head"><span class="step-badge soft">✦</span>
-          <h2><span data-i18n="paintH">কী রাঙান</span> <span class="en">Paint keys</span></h2></div>
-        <p class="sub" data-i18n="paintSub">পেইন্ট মোড চালু করে প্রিভিউর যেকোনো কী-তে ট্যাপ করুন — শুধু সেই কীটাই রঙিন হবে। আবার ট্যাপ করলে রং উঠে যাবে।</p>
+        <div class="panel-head"><h2><span data-i18n="paintH">কী রাঙান</span></h2></div>
+        <p class="sub" data-i18n="paintSub">পেইন্ট মোড চালু করে কী-তে ট্যাপ করুন। আবার ট্যাপে রং উঠবে।</p>
         <div class="rowline">
           <div class="rlabel"><b data-i18n="paintMode">পেইন্ট মোড</b><span id="paintCount">কোনো কী রাঙানো হয়নি</span></div>
           <div class="paint-tools">
@@ -739,15 +738,14 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           </div>
         </div>
         <div class="rowline">
-          <div class="rlabel"><b data-i18n="paintClearH">রাঙানো কী মুছুন</b><span data-i18n="paintClearSub">সব কী আগের রঙে ফিরবে</span></div>
+          <div class="rlabel"><b data-i18n="paintClearH">রাঙানো কী মুছুন</b></div>
           <button class="mini-btn" id="paintClear" disabled data-i18n="clearBtn">মুছুন</button>
         </div>
       </section>
 
       <section class="panel rise d3" id="step-bg">
-        <div class="panel-head"><span class="step-badge" data-num="3">৩</span>
-          <h2><span data-i18n="bgH">ব্যাকগ্রাউন্ড ছবি</span> <span class="en">Background</span></h2></div>
-        <p class="sub" data-i18n="bgSub">নিজের ছবি পুরো কীবোর্ড জুড়ে বসান — সর্বোচ্চ ১ MB, বড় ছবি নিজে থেকে ছোট হয়ে যাবে। ছবি না চাইলে এই ধাপ বাদ দিন।</p>
+        <div class="panel-head"><h2><span data-i18n="bgH">ব্যাকগ্রাউন্ড ছবি</span></h2></div>
+        <p class="sub" data-i18n="bgSub">সর্বোচ্চ ১ MB — বড় ছবি নিজে থেকে ছোট হবে।</p>
         <div class="btn-row">
           <button class="btn" id="bgPick">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
@@ -758,40 +756,36 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
         <input type="file" id="bgFile" accept="image/*" class="hidden" />
         <div id="bgControls" class="hidden" style="margin-top:8px">
           <div class="rowline">
-            <div class="rlabel"><b data-i18n="bgOpacity">ছবির ঘনত্ব</b><span data-i18n="bgOpacitySub">বাড়ালে ছবি স্পষ্ট, কমালে হালকা</span></div>
+            <div class="rlabel"><b data-i18n="bgOpacity">ছবির ঘনত্ব</b></div>
             <span class="rval" id="bgOpacityVal">55%</span>
             <input type="range" id="bgOpacity" min="10" max="100" step="5" value="55" aria-label="ছবির ঘনত্ব" data-i18n-aria="bgOpacity" />
           </div>
           <div class="rowline">
-            <div class="rlabel"><b data-i18n="keyOpacity">কী-এর স্বচ্ছতা</b><span data-i18n="keyOpacitySub">কমালে ছবি বেশি দেখা যাবে</span></div>
+            <div class="rlabel"><b data-i18n="keyOpacity">কী-এর স্বচ্ছতা</b></div>
             <span class="rval" id="keyOpacityVal">88%</span>
             <input type="range" id="keyOpacity" min="35" max="100" step="1" value="88" aria-label="কী-এর স্বচ্ছতা" data-i18n-aria="keyOpacity" />
           </div>
           <div class="rowline">
-            <div class="rlabel"><b data-i18n="bgZoom">ছবি বড় করা</b><span data-i18n="bgZoomSub">জুম করে পছন্দের অংশ রাখুন</span></div>
+            <div class="rlabel"><b data-i18n="bgZoom">ছবি বড় করা</b></div>
             <span class="rval" id="bgZoomVal">100%</span>
             <input type="range" id="bgZoom" min="100" max="300" step="5" value="100" aria-label="ছবি বড় করা" data-i18n-aria="bgZoom" />
           </div>
           <div class="rowline">
-            <div class="rlabel"><b data-i18n="bgPosX">ছবি ডানে-বাঁয়ে</b><span data-i18n="bgPosXSub">অবস্থান ↔</span></div>
+            <div class="rlabel"><b data-i18n="bgPosX">ছবি ডানে-বাঁয়ে</b></div>
             <span class="rval" id="bgPosXVal">50%</span>
             <input type="range" id="bgPosX" min="0" max="100" step="1" value="50" aria-label="ছবি ডানে-বাঁয়ে" data-i18n-aria="bgPosX" />
           </div>
           <div class="rowline">
-            <div class="rlabel"><b data-i18n="bgPosY">ছবি উপরে-নিচে</b><span data-i18n="bgPosYSub">অবস্থান ↕</span></div>
+            <div class="rlabel"><b data-i18n="bgPosY">ছবি উপরে-নিচে</b></div>
             <span class="rval" id="bgPosYVal">50%</span>
             <input type="range" id="bgPosY" min="0" max="100" step="1" value="50" aria-label="ছবি উপরে-নিচে" data-i18n-aria="bgPosY" />
           </div>
           <p class="note" id="bgSizeNote"></p>
         </div>
-        <button class="next-link" data-target="step-export" data-i18n="nextExport">শেষ ধাপ: থিম শেয়ার করুন ↓</button>
       </section>
 
       <section class="panel rise d4" id="step-export">
-        <div class="panel-head"><span class="step-badge" data-num="4">৪</span>
-          <h2><span data-i18n="exportH">থিম শেয়ার করুন</span> <span class="en">Export / Import</span></h2></div>
-        <p class="sub" data-i18n="exportSub">নাম দিন, ফাইল নামান, বন্ধুদের পাঠান — তারাও একই থিম ব্যবহার করতে পারবে।</p>
-        <div class="export-summary" id="exportSummary"></div>
+        <div class="panel-head"><h2><span data-i18n="exportH">থিম শেয়ার করুন</span></h2></div>
         <div class="field-grid">
           <div class="field">
             <label for="themeName" data-i18n="themeNameLabel">থিমের নাম</label>
@@ -817,14 +811,12 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           </button>
         </div>
         <input type="file" id="importFile" accept=".lipiktheme,.json,application/json" class="hidden" />
-        <p class="note" data-i18n="exportNote">থিমে শুধু রং আর ব্যাকগ্রাউন্ড ছবি যাবে। ইমপোর্ট করলে কী-এর আকার, কীবোর্ডের উচ্চতা বা অ্যাপের কোনো সেটিং বদলাবে না।</p>
       </section>
     </div>
   </div>
 
   <footer>
-    <b>Lipik</b> <span data-i18n="footerText">Studio · বাংলা লেখার নিজের কীবোর্ড, নিজের সাজে</span>
-    <p class="note" data-i18n="privacyNote">সবকিছু আপনার ফোনেই হয় — ছবি বা থিম কোথাও পাঠানো হয় না, কোনো tracker নেই।</p>
+    <p class="note" data-i18n="privacyNote">সব ফোনেই হয়, কোথাও পাঠানো হয় না।</p>
   </footer>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -887,13 +879,13 @@ var I18N = {
   styleSub:"শুধু প্রিভিউতে দেখার জন্য — থিম ইমপোর্ট করলে অ্যাপের স্টাইল, কী-এর আকার বা কোনো সেটিং বদলাবে না।",
   styleSegAria:"কী-স্টাইল",
   paintH:"কী রাঙান",
-  paintSub:"পেইন্ট মোড চালু করে প্রিভিউর যেকোনো কী-তে ট্যাপ করুন — শুধু সেই কীটাই রঙিন হবে। আবার ট্যাপ করলে রং উঠে যাবে।",
+  paintSub:"Turn on paint mode and tap a key. Tap again to remove.",
   paintMode:"পেইন্ট মোড", paintColorTitle:"রঙের পছন্দ", paintColorAria:"পেইন্টের রং",
   paintClearH:"রাঙানো কী মুছুন", paintClearSub:"সব কী আগের রঙে ফিরবে", clearBtn:"মুছুন",
   paintNone:"কোনো কী রাঙানো হয়নি", paintCount:"{n}টি কী রাঙানো হয়েছে", paintCountOne:"{n}টি কী রাঙানো হয়েছে",
   paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
   bgH:"ব্যাকগ্রাউন্ড ছবি",
-  bgSub:"নিজের ছবি পুরো কীবোর্ড জুড়ে বসান — সর্বোচ্চ ১ MB, বড় ছবি নিজে থেকে ছোট হয়ে যাবে। ছবি না চাইলে এই ধাপ বাদ দিন।",
+  bgSub:"Max 1 MB — larger photos shrink automatically.",
   bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান",
   bgOpacity:"ছবির ঘনত্ব", bgOpacitySub:"বাড়ালে ছবি স্পষ্ট, কমালে হালকা",
   keyOpacity:"কী-এর স্বচ্ছতা", keyOpacitySub:"কমালে ছবি বেশি দেখা যাবে",
@@ -908,7 +900,7 @@ var I18N = {
   exportBtn:"থিম নামান", copyBtn:"কোড কপি", importBtn:"থিম খুলুন",
   exportNote:"থিমে শুধু রং আর ব্যাকগ্রাউন্ড ছবি যাবে। ইমপোর্ট করলে কী-এর আকার, কীবোর্ডের উচ্চতা বা অ্যাপের কোনো সেটিং বদলাবে না।",
   footerText:"Studio · বাংলা লেখার নিজের কীবোর্ড, নিজের সাজে",
-  privacyNote:"সবকিছু আপনার ফোনেই হয় — ছবি বা থিম কোথাও পাঠানো হয় না, কোনো tracker নেই।",
+  privacyNote:"সব ফোনেই হয়, কোথাও পাঠানো হয় না।",
   variantDay:"দিনের রূপ", variantNight:"রাতের রূপ", variantNote:"চাইলে রাতের জন্য আলাদা রং রাখুন — একই ফাইলে দুটোই যাবে। না রাখলে দিনের রূপটাই সবসময় চলবে।", variantAria:"থিমের রূপ বাছুন",
   myTheme:"নিজের থিম", shuffleTheme:"শাফল থিম", importedTheme:"আমদানি করা থিম",
   contrastWarnStrong:"সতর্কতা: লেখার রং কী-র রঙের খুব কাছাকাছি — অক্ষর পড়তে কষ্ট হবে।",
@@ -957,7 +949,7 @@ var I18N = {
   styleSub:"For preview only — importing a theme will not change the app's style, key shape or any setting.",
   styleSegAria:"Key style",
   paintH:"Paint keys",
-  paintSub:"Turn on paint mode and tap any key in the preview — only that key gets coloured. Tap again to remove the colour.",
+  paintSub:"Turn on paint mode and tap a key. Tap again to remove.",
   paintMode:"Paint mode", paintColorTitle:"Paint colour", paintColorAria:"Paint colour",
   paintClearH:"Clear painted keys", paintClearSub:"All keys return to their usual colour", clearBtn:"Clear",
   paintNone:"No keys painted", paintCount:"{n} keys painted", paintCountOne:"{n} key painted",
@@ -978,7 +970,7 @@ var I18N = {
   exportBtn:"Download theme", copyBtn:"Copy code", importBtn:"Open theme",
   exportNote:"Only colours and the background photo go into the theme. Importing will not change key shape, keyboard height or any app setting.",
   footerText:"Studio · your own Bangla keyboard, styled your way",
-  privacyNote:"Everything happens on your phone — photos and themes are never sent anywhere, and there are no trackers.",
+  privacyNote:"Everything stays on your phone.",
   variantDay:"Day variant", variantNight:"Night variant", variantNote:"Optionally keep separate colours for night — both travel in one file. Without it, the day variant is always used.", variantAria:"Choose theme variant",
   myTheme:"My theme", shuffleTheme:"Shuffle theme", importedTheme:"Imported theme",
   contrastWarnStrong:"Warning: the text colour is very close to the key colour — letters will be hard to read.",
@@ -1502,31 +1494,6 @@ $("harmonyRefresh").addEventListener("click", function(){
   renderHarmonies(true);
   toast(t("harmonyNew"));
 });
-/* step guide navigation */
-function goStep(id){
-  var el=$(id); if(!el) return;
-  el.scrollIntoView({behavior: prefersReduced() ? "auto" : "smooth", block:"start"});
-  Array.prototype.forEach.call(document.querySelectorAll(".step"), function(s){
-    s.classList.toggle("active", s.dataset.target===id);
-  });
-}
-Array.prototype.forEach.call(document.querySelectorAll(".step,.next-link"), function(el){
-  el.addEventListener("click", function(){ goStep(el.dataset.target); });
-});
-if("IntersectionObserver" in window){
-  var stepObs = new IntersectionObserver(function(entries){
-    entries.forEach(function(en){
-      if(en.isIntersecting){
-        Array.prototype.forEach.call(document.querySelectorAll(".step"), function(s){
-          s.classList.toggle("active", s.dataset.target===en.target.id);
-        });
-      }
-    });
-  }, {rootMargin:"-30% 0px -55% 0px"});
-  ["step-preset","step-colors","step-bg","step-export"].forEach(function(id){
-    var el=$(id); if(el) stepObs.observe(el);
-  });
-}
 document.addEventListener("keydown", function(e){
   if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z" &&
      !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
