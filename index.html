@@ -729,10 +729,6 @@ footer{text-align:center}
           <span data-i18n="dark">ডার্ক</span>
         </button>
       </div>
-    <button class="undo-pill" id="undoBtn" title="আগের অবস্থায় ফিরুন (Ctrl+Z)" aria-label="আগের অবস্থায় ফিরুন" data-i18n-title="undoTitle" data-i18n-aria="undoAria" disabled>
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
-      <span data-i18n="undo">ফিরুন</span>
-    </button>
     </div>
   </header>
 
@@ -1442,7 +1438,6 @@ document.addEventListener("pointerdown", function(e){
 function snapshot(){
   history.push(JSON.stringify({state:state, slots:variantSlots, editing:editingVariant}));
   if(history.length > 40) history.shift();
-  $("undoBtn").disabled = false;
 }
 function luminance(hex){
   var n = parseInt(hex.slice(1),16);
@@ -1715,7 +1710,7 @@ $("harmonyRefresh").addEventListener("click", function(){
 document.addEventListener("keydown", function(e){
   if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z" &&
      !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
-    e.preventDefault(); $("undoBtn").click();
+    e.preventDefault(); undoLast();
   }
 });
 
@@ -1855,7 +1850,7 @@ function renderColorRows(){
 var prePickState = null;
 function snapshotBefore(){
   if(prePickState){ history.push(prePickState); if(history.length > 40) history.shift();
-    $("undoBtn").disabled = false; prePickState = null; }
+    prePickState = null; }
 }
 document.addEventListener("pointerdown", function(e){
   if(e.target.matches && e.target.matches('.swatch input[type="color"]'))
@@ -2078,19 +2073,18 @@ $("resetBtn").addEventListener("click", function(){
   renderPresets(false);
   toast(tf("resetToast", {name: displayPresetName(p)}), true);
 });
-$("undoBtn").addEventListener("click", function(){
+function undoLast(){
   if(!history.length) return;
   var snap = JSON.parse(history.pop());
   if(snap && snap.state){ state = snap.state; variantSlots = snap.slots || {day:null,night:null}; editingVariant = snap.editing || "day"; }
   else state = snap;
   syncVariantSeg();
-  this.disabled = !history.length;
   activePresetIdx = null;
   PRESETS.forEach(function(p, pi){
     if(state.name === p.name || state.name === p.nameBn || state.name === p.nameEn) activePresetIdx = pi;
   });
   syncAll(); renderKeys();
-});
+}
 
 /* ---------------- export / import ---------------- */
 function themeJSON(){
