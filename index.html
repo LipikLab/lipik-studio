@@ -1,0 +1,1968 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Lipik Studio — নিজের পছন্দমতো Lipik কীবোর্ডের থিম বানান, শেয়ার করুন। সবকিছু ফোনেই হয়, কোনো tracker নেই।" />
+<script>
+(function(){try{var t=(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches)?"light":"dark";
+document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}
+catch(e){document.documentElement.dataset.theme="dark";}})();
+</script>
+<link rel="icon" href="data:," />
+<title>Lipik Studio — নিজের কীবোর্ড নিজের সাজে</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+</style>
+<style>
+  :root{
+    color-scheme: dark;
+    --bg:#070b09; --bg-top:rgba(22,38,29,.6);
+    --glow-a:rgba(47,214,123,.13); --glow-b:rgba(23,185,106,.07); --glow-c:rgba(47,214,123,.05);
+    --ink:#f2f6f3; --ink2:#9db3a5; --ink3:#7d9687;
+    --panel:rgba(255,255,255,.045); --panel2:rgba(255,255,255,.07);
+    --line:rgba(255,255,255,.09); --line2:rgba(255,255,255,.14);
+    --accent:#2fd67b; --accent2:#17b96a; --accent-ink:#05240f;
+    --accent-line:rgba(47,214,123,.55); --step-active-bg:rgba(47,214,123,.09);
+    --inset:rgba(0,0,0,.26); --inset-strong:rgba(0,0,0,.3);
+    --seg-active:rgba(255,255,255,.13); --seg-shadow:0 2px 10px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.14);
+    --preview-grad:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035));
+    --primary-grad:linear-gradient(145deg,#22c774,#0a7a44);
+    --amber:#f5b544; --amber-bg:rgba(245,181,68,.12); --amber-ink:#f3d9a4;
+    --amber-btn-bg:rgba(245,181,68,.14); --amber-btn-ink:#ffd98a; --amber-btn-line:rgba(245,181,68,.55);
+    --range-track:rgba(255,255,255,.16); --range-thumb-border:#0c1510;
+    --switch-knob:#e8f0ea; --swatch-ring:rgba(0,0,0,.35);
+    --preset-border:rgba(255,255,255,.08);
+    --card-hover-shadow:0 16px 30px -16px rgba(0,0,0,.7);
+    --kb-shadow:inset 0 0 0 1px rgba(0,0,0,.07), 0 18px 36px -16px rgba(0,0,0,.55);
+    --row-hover:rgba(255,255,255,.03); --focus-ring:0 0 0 4px rgba(47,214,123,.16);
+    --toast-bg:#eaf4ec; --toast-ink:#0a1a10; --toast-shadow:0 16px 38px rgba(0,0,0,.5);
+    --scroll-thumb:rgba(255,255,255,.18);
+    --shadow:0 24px 60px -24px rgba(0,0,0,.75), 0 2px 10px rgba(0,0,0,.35);
+    --radius:24px;
+    --ease:cubic-bezier(.22,1,.36,1); --spring:cubic-bezier(.34,1.45,.64,1);
+  }
+  :root[data-theme="light"]{
+    color-scheme: light;
+    --bg:#f5efe3; --bg-top:rgba(255,252,244,.85);
+    --glow-a:rgba(23,185,106,.14); --glow-b:rgba(233,196,106,.16); --glow-c:rgba(23,185,106,.08);
+    --ink:#1d2a21; --ink2:#54665a; --ink3:#6d7f71;
+    --panel:rgba(255,253,248,.78); --panel2:rgba(255,255,255,.92);
+    --line:rgba(74,92,72,.13); --line2:rgba(74,92,72,.22);
+    --accent:#0a8a4d; --accent2:#0e9f5a; --accent-ink:#ffffff;
+    --accent-line:rgba(10,138,77,.5); --step-active-bg:rgba(14,159,90,.1);
+    --inset:rgba(255,255,255,.8); --inset-strong:rgba(122,102,64,.09);
+    --seg-active:#ffffff; --seg-shadow:0 2px 10px rgba(96,78,44,.16), inset 0 1px 0 rgba(255,255,255,.9);
+    --preview-grad:linear-gradient(180deg,rgba(255,255,255,.94),rgba(255,251,242,.82));
+    --primary-grad:linear-gradient(145deg,#14a85c,#07703d);
+    --amber:#b97a0a; --amber-bg:rgba(217,144,20,.13); --amber-ink:#7a5200;
+    --amber-btn-bg:rgba(217,144,20,.16); --amber-btn-ink:#8a5d00; --amber-btn-line:rgba(185,122,10,.5);
+    --range-track:rgba(74,92,72,.2); --range-thumb-border:#ffffff;
+    --switch-knob:#ffffff; --swatch-ring:rgba(60,50,30,.16);
+    --preset-border:rgba(74,64,40,.14);
+    --card-hover-shadow:0 18px 32px -16px rgba(96,78,44,.35);
+    --kb-shadow:inset 0 0 0 1px rgba(60,50,30,.08), 0 18px 36px -16px rgba(96,78,44,.35);
+    --row-hover:rgba(122,102,64,.05); --focus-ring:0 0 0 4px rgba(14,159,90,.18);
+    --toast-bg:#1d2a21; --toast-ink:#f2f6f3; --toast-shadow:0 16px 38px rgba(60,50,30,.35);
+    --scroll-thumb:rgba(96,78,44,.3);
+    --shadow:0 24px 50px -24px rgba(96,78,44,.28), 0 2px 10px rgba(96,78,44,.08);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth; scrollbar-color:var(--scroll-thumb) transparent}
+  ::-webkit-scrollbar{width:10px;height:10px}
+  ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border-radius:6px;border:2px solid transparent;background-clip:padding-box}
+  ::-webkit-scrollbar-track{background:transparent}
+  ::selection{background:rgba(47,214,123,.35)}
+  body{
+    margin:0; color:var(--ink); min-height:100vh;
+    font-family:"Hind Siliguri", system-ui, sans-serif;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1000px 520px at 82% -160px, var(--glow-a), transparent 62%),
+      radial-gradient(760px 460px at -12% 34%, var(--glow-b), transparent 58%),
+      radial-gradient(900px 600px at 55% 115%, var(--glow-c), transparent 60%),
+      linear-gradient(180deg, var(--bg-top) 0%, transparent 340px);
+    background-attachment:fixed;
+    transition:background-color .5s var(--ease), color .5s var(--ease);
+  }
+  h1,h2,h3{font-family:"Baloo Da 2","Hind Siliguri",sans-serif; margin:0; line-height:1.15}
+  button{font-family:inherit; cursor:pointer; color:inherit}
+  button:focus-visible, input:focus-visible, a:focus-visible{outline:2px solid var(--accent); outline-offset:2px}
+  .wrap{max-width:1180px; margin:0 auto; padding:22px 18px 60px}
+  @keyframes rise{from{opacity:0; transform:translateY(14px)} to{opacity:1; transform:none}}
+  .rise{animation:rise .55s cubic-bezier(.22,.8,.32,1) both}
+  .d1{animation-delay:.05s}.d2{animation-delay:.12s}.d3{animation-delay:.19s}.d4{animation-delay:.26s}
+
+  /* header */
+  header{display:flex; align-items:center; gap:15px; padding:4px 2px 8px; flex-wrap:wrap}
+  .logo{width:50px; height:50px; border-radius:15px; flex:none; display:grid; place-items:center;
+    background:var(--primary-grad); color:#fff;
+    box-shadow:0 14px 28px -10px rgba(47,214,123,.55), inset 0 1px 0 rgba(255,255,255,.4)}
+  .logo svg{width:29px; height:29px}
+  header .titles{flex:1 1 240px; min-width:0}
+  header h1{font-size:clamp(24px,4.6vw,34px); font-weight:800; letter-spacing:.2px}
+  header h1 .thin{color:var(--accent)}
+  header p{margin:2px 0 0; color:var(--ink2); font-size:14.5px; line-height:1.45}
+  .undo-pill{display:flex; align-items:center; gap:8px; flex:none;
+    border:1px solid var(--line2); background:var(--panel2); border-radius:999px;
+    padding:10px 18px; font-size:15px; font-weight:600; min-height:48px;
+    transition:border-color .25s var(--ease), background-color .4s var(--ease), transform .18s var(--spring), opacity .2s; backdrop-filter:blur(10px); position:relative; overflow:hidden}
+  .undo-pill svg{width:18px; height:18px}
+  .undo-pill:hover:not(:disabled){border-color:var(--accent); transform:translateY(-1px)}
+  .undo-pill:active:not(:disabled){transform:scale(.96)}
+  .undo-pill:disabled{opacity:.38; cursor:default}
+  .header-actions{display:flex; align-items:center; gap:10px; flex:none; margin-left:auto; flex-wrap:wrap; justify-content:flex-end}
+  .seg.lang-seg button{min-height:44px; padding:8px 13px}
+  .panel h2 .en{display:none}
+  .seg.theme-seg button{display:flex; align-items:center; gap:6px; min-height:44px}
+  .theme-seg svg{width:17px; height:17px; flex:none}
+  @media (max-width:640px){
+    .header-actions{width:100%; justify-content:flex-end}
+    header p{font-size:13.5px}
+  }
+  @media (max-width:520px){ .undo-pill{padding:10px 14px} }
+
+  /* step guide */
+  .steps{display:flex; gap:8px; margin:16px 0 20px}
+  .step{flex:1; display:flex; align-items:center; justify-content:center; gap:8px;
+    border:1px solid var(--line); background:var(--panel); border-radius:999px;
+    padding:9px 6px; font-size:14.5px; font-weight:600; color:var(--ink2);
+    min-height:48px; backdrop-filter:blur(10px); white-space:nowrap; position:relative; overflow:hidden;
+    transition:color .3s var(--ease), border-color .3s var(--ease), background-color .4s var(--ease), transform .18s var(--spring)}
+  .step i{width:24px; height:24px; border-radius:50%; flex:none; display:grid; place-items:center;
+    font-style:normal; font-size:13px; font-weight:700; background:var(--panel2);
+    border:1px solid var(--line2); color:var(--ink2); transition:all .18s}
+  .step:hover{color:var(--ink); border-color:var(--line2); transform:translateY(-1px)}
+  .step:active{transform:scale(.97)}
+  .step.active{color:var(--ink); border-color:var(--accent-line); background:var(--step-active-bg)}
+  .step.active i{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  @media (max-width:520px){ .step{font-size:13px; gap:5px; padding:8px 2px} .step i{width:21px;height:21px;font-size:12px} }
+
+  /* layout + panels */
+  .layout{display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start}
+  @media (min-width:960px){
+    .layout{grid-template-columns:510px minmax(0,1fr); gap:28px}
+    .preview-col{position:sticky; top:20px}
+  }
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px; backdrop-filter:blur(14px);
+    scroll-margin-top:480px;
+    transition:background-color .5s var(--ease), border-color .5s var(--ease), box-shadow .5s var(--ease)}
+  @media (min-width:960px){ .panel{scroll-margin-top:24px} }
+  .panel + .panel{margin-top:20px}
+  .panel-head{display:flex; gap:13px; align-items:flex-start; margin-bottom:6px}
+  .step-badge{width:34px; height:34px; border-radius:12px; flex:none; display:grid; place-items:center;
+    font-family:"Baloo Da 2"; font-weight:800; font-size:17px;
+    background:linear-gradient(145deg,#35e086,#17b96a); color:#05240f;
+    box-shadow:0 8px 18px -7px rgba(47,214,123,.7), inset 0 1px 0 rgba(255,255,255,.45)}
+  .step-badge.soft{background:var(--panel2); color:var(--ink2); border:1px solid var(--line2); box-shadow:none}
+  .panel h2{font-size:21px; font-weight:700; display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .panel h2 .en{font-family:"Hind Siliguri"; font-size:11.5px; font-weight:600; letter-spacing:.16em;
+    text-transform:uppercase; color:var(--ink3)}
+  .panel .sub{color:var(--ink2); font-size:14px; margin:3px 0 16px; line-height:1.55}
+  .panel-head + .sub{margin-left:47px; margin-top:-2px}
+  .next-link{display:inline-flex; align-items:center; gap:6px; margin-top:16px; border:0; background:none;
+    color:var(--accent); font-size:14.5px; font-weight:600; padding:8px 2px; min-height:44px}
+  .next-link{transition:color .3s var(--ease), transform .18s var(--spring)}
+  .next-link:hover{text-decoration:underline; transform:translateY(1px)}
+  .next-link:active{transform:scale(.96)}
+
+  /* preview */
+  .preview-col{position:sticky; top:0; z-index:30; padding-top:6px}
+  @media (min-width:960px){ .preview-col{top:20px; padding-top:0} }
+  .preview-card{background:var(--preview-grad);
+    border:1px solid var(--line2); border-radius:28px; box-shadow:var(--shadow);
+    padding:16px; backdrop-filter:blur(16px);
+    transition:border-color .5s var(--ease), box-shadow .5s var(--ease)}
+  .preview-top{display:flex; align-items:center; gap:10px; margin-bottom:13px}
+  .seg{display:flex; background:var(--inset-strong); border:1px solid var(--line); border-radius:14px; padding:3px; gap:2px; transition:background-color .5s var(--ease), border-color .5s var(--ease)}
+  .seg button{border:0; background:transparent; padding:8px 14px; border-radius:11px;
+    font-size:14.5px; font-weight:600; color:var(--ink2); min-height:44px; white-space:nowrap; position:relative; overflow:hidden;
+    transition:background-color .3s var(--ease), color .3s var(--ease), box-shadow .3s var(--ease), transform .15s var(--spring)}
+  .seg button[aria-pressed="true"]{background:var(--seg-active); color:var(--ink);
+    box-shadow:var(--seg-shadow)}
+  .seg button:active{transform:scale(.96)}
+  .seg.grow{flex:1} .seg.grow button{flex:1; padding:8px 4px}
+  .current-name{margin-left:auto; text-align:right; min-width:0; flex:none}
+  .current-name b{display:block; font-family:"Baloo Da 2"; font-size:17px; line-height:1.1;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:170px}
+  .current-name span{font-size:11px; color:var(--ink3); letter-spacing:.1em;
+    text-transform:uppercase; white-space:nowrap}
+  @media (max-width:560px){
+    .preview-card{padding:12px}
+    .seg button{padding:8px 9px; font-size:13.5px}
+    .current-name b{font-size:15px; max-width:112px}
+    .current-name span{font-size:10px; letter-spacing:.04em}
+  }
+  .typed{min-height:54px; border:1px solid var(--line); background:var(--inset);
+    transition:background-color .5s var(--ease), border-color .5s var(--ease);
+    border-radius:17px; padding:11px 15px; font-size:17px; line-height:1.45;
+    white-space:pre-wrap; word-break:break-word; margin-bottom:13px}
+  .typed .ph{color:var(--ink3)}
+  .typed .caret{display:inline-block; width:2px; height:1.05em; background:var(--accent);
+    vertical-align:-.18em; margin-left:1px; animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* keyboard — geometry, styles and hint anchors from the Lipik app
+     at fresh-install defaults (100% height): every size is cqw, a
+     fraction of the board's own width, exactly as key sizes are
+     fractions of the 1080-wide board on the phone */
+  .kb-wrap{container-type:inline-size}
+  .kb{position:relative; border-radius:14px; padding:0 .65cqw 2.87cqw; overflow:hidden;
+    font-family:"Roboto","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+    --keybg:#fbf6ec; --funcbg:#effdec; --accentbg:#c1272d; --ktext:#191919; --hint:#7d7468;
+    --kaccent:#c1272d; --kshadow:#c1272d; --kborder:#33302c; --strip:transparent;
+    --key-pressed:#eee5d4; --func-pressed:#e2f2df; --accent-pressed:#a81f26; --hint-weight:700;
+    background:var(--board,#f6e7d8);
+    box-shadow:var(--kb-shadow);
+    transition:background-color .45s var(--ease), box-shadow .5s var(--ease)}
+  .kb .bgimg{position:absolute; inset:0; background-size:cover; background-position:center;
+    opacity:0; pointer-events:none; transition:opacity .45s var(--ease)}
+  .kb .inner{position:relative; z-index:1}
+  /* suggestion strip: 40dp tall, board colour adjusted once
+     (DefaultColors STRIP_BACKGROUND), transparent over a photo */
+  .strip{display:flex; align-items:stretch; height:10.2cqw; margin:0 -.65cqw 1.43cqw;
+    background:var(--strip); border-radius:13px 13px 0 0; transition:background-color .4s var(--ease)}
+  .strip div{flex:1; display:flex; align-items:center; justify-content:center;
+    color:var(--strip-text,var(--ktext)); font-size:4.7cqw; cursor:pointer; user-select:none; padding:0 1cqw;
+    white-space:nowrap; overflow:hidden}
+  .strip div:active{background:rgba(127,127,127,.2)}
+  .strip div + div{box-shadow:-1px 0 0 rgba(127,127,127,.3)}
+  .strip div b{font-weight:700}
+  .krow{display:flex; gap:1.31cqw; margin-bottom:1.81cqw; height:12.91cqw; align-items:center}
+  .krow:last-child{margin-bottom:0}
+  .kfill{flex:5 1 0}
+  .key{position:relative; z-index:0; flex:10 1 0; height:12.91cqw; border:0; padding:0;
+    background:transparent; color:var(--ktext); font-family:inherit; font-size:7.1cqw;
+    font-weight:400; display:flex; align-items:center; justify-content:center;
+    user-select:none; min-height:0; border-radius:1.27cqw;
+    transition:background-color .3s var(--ease), color .3s var(--ease),
+      border-radius .3s var(--ease), box-shadow .12s var(--ease), transform .1s ease-out}
+  .key .lbl-x{display:inline-block; transform:scaleX(.8)}
+  .key .hint{position:absolute; top:.6cqw; right:.25cqw; font-size:3.15cqw; line-height:1;
+    color:var(--hint); font-weight:var(--hint-weight); pointer-events:none}
+  .key.func{background:var(--funcbg); font-size:4.39cqw}
+  .key.comma,.key.period{background:transparent; font-size:7.1cqw}
+  .key.globe{background:transparent}
+  .key.space{background:var(--keybg); font-size:4.355cqw; color:var(--hint)}
+  .key.enter{background:var(--accentbg); color:#fff}
+  .key svg{width:6.11cqw; height:6.11cqw; pointer-events:none}
+  /* pressed face = the app's adjusted colour (HSL lightness ±0.06) */
+  .key:active{background:var(--key-pressed)}
+  .key.func:active,.key.comma:active,.key.period:active,.key.globe:active{background:var(--func-pressed)}
+  .key.enter:active{background:var(--accent-pressed)}
+
+  /* Flat — letter keys have NO face; only the bottom row's three
+     stadium pills are shaped (fixed heights 101/103/103 @1080),
+     comma / globe / period stay bare */
+  .kb.style-flat .key{background:transparent; box-shadow:none; border-radius:.85cqw}
+  .kb.style-flat .key:active{background:var(--key-pressed)}
+  .kb.style-flat .key.func:active{background:var(--func-pressed)}
+  .kb.style-flat .krow.bottom .key.sym{background:var(--funcbg); border-radius:999px; height:9.35cqw}
+  .kb.style-flat .krow.bottom .key.space{background:var(--keybg); border-radius:999px; height:9.54cqw}
+  .kb.style-flat .krow.bottom .key.enter{background:var(--accentbg); border-radius:999px; height:9.54cqw}
+  .kb.style-flat .key.painted{border-radius:1.27cqw}
+
+  /* Bordered — no perimeter border, no shadow: face fills the key,
+     a flat bevel band (.185cqw = 2px @1080) inside the bottom edge */
+  .kb.style-bordered .key{background:var(--keybg); box-shadow:none}
+  .kb.style-bordered .key.func,.kb.style-bordered .key.comma,
+  .kb.style-bordered .key.period,.kb.style-bordered .key.globe{background:var(--funcbg)}
+  .kb.style-bordered .key.space{background:var(--keybg)}
+  .kb.style-bordered .key.enter{background:var(--accentbg)}
+  .kb.style-bordered .key::after{content:""; position:absolute; left:0; right:0; bottom:0;
+    height:.185cqw; background:var(--kborder); border-radius:0 0 1.27cqw 1.27cqw; pointer-events:none}
+  .kb.style-bordered .key:active{background:var(--key-pressed)}
+  .kb.style-bordered .key.func:active,.kb.style-bordered .key.comma:active,
+  .kb.style-bordered .key.period:active,.kb.style-bordered .key.globe:active{background:var(--func-pressed)}
+  .kb.style-bordered .key.enter:active{background:var(--accent-pressed)}
+
+  /* Rounded — tall pills (pitch − measured gap, elliptical corners
+     42.8% / 32.2%), circular shift/backspace, stadium bottom pills,
+     bare comma / globe / period, centred smaller hints */
+  .kb.style-rounded .key{height:12.68cqw; border-radius:42.8% / 32.2%; background:var(--keybg); box-shadow:none}
+  .kb.style-rounded .key.func{background:var(--funcbg)}
+  .kb.style-rounded .key.comma,.kb.style-rounded .key.period,.kb.style-rounded .key.globe{background:transparent}
+  .kb.style-rounded .krow:not(.bottom) .key.wide{background:transparent}
+  .kb.style-rounded .krow:not(.bottom) .key.wide::before{content:""; position:absolute; left:50%; top:50%; z-index:-1;
+    height:12.68cqw; aspect-ratio:1; transform:translate(-50%,-50%);
+    border-radius:50%; background:var(--funcbg)}
+  .kb.style-rounded .krow.bottom .key.sym{background:var(--funcbg); border-radius:999px; height:9.35cqw}
+  .kb.style-rounded .krow.bottom .key.space{background:var(--keybg); border-radius:999px; height:9.54cqw}
+  .kb.style-rounded .krow.bottom .key.enter{background:var(--accentbg); border-radius:999px; height:9.54cqw}
+  .kb.style-rounded .key .hint{left:50%; right:auto; transform:translateX(-50%); top:.61cqw; font-size:2.33cqw}
+  .kb.style-rounded .key:active{background:var(--key-pressed)}
+  .kb.style-rounded .key.func:active{background:var(--func-pressed)}
+  .kb.style-rounded .krow:not(.bottom) .key.wide:active{background:transparent}
+  .kb.style-rounded .key.enter:active{background:var(--accent-pressed)}
+
+  /* Mechanical — face 120/151 of the pitch (bottom 119.3/151),
+     border .26cqw, radius 1.17cqw, hard shadow .352cqw both axes;
+     press sinks 1.5x the shadow offset, shadow gone, label travels.
+     Enter joins the functional family in this style */
+  .kb.style-mechanical .key{height:11.7cqw; border:.26cqw solid var(--kborder);
+    border-radius:1.17cqw; background:var(--keybg); font-size:5.75cqw;
+    box-shadow:.352cqw .352cqw 0 var(--kshadow)}
+  .kb.style-mechanical .key.func{background:var(--funcbg); font-size:3.56cqw}
+  .kb.style-mechanical .key.comma,.kb.style-mechanical .key.period{background:var(--funcbg); font-size:5.75cqw}
+  .kb.style-mechanical .key.period{font-weight:500}
+  .kb.style-mechanical .key.globe{background:var(--funcbg)}
+  .kb.style-mechanical .key.space{background:var(--keybg); font-size:4.355cqw}
+  .kb.style-mechanical .key.enter{background:var(--funcbg); color:var(--ktext)}
+  .kb.style-mechanical .krow.bottom .key{height:11.63cqw}
+  .kb.style-mechanical .key.sym{font-size:3.77cqw; font-weight:500}
+  .kb.style-mechanical .key .hint{top:.59cqw; right:.52cqw}
+  .kb.style-mechanical .key:active{transform:translate(.528cqw,.528cqw);
+    box-shadow:0 0 0 var(--kshadow); background:var(--keybg); transition-duration:.05s}
+  .kb.style-mechanical .key.func:active,.kb.style-mechanical .key.comma:active,
+  .kb.style-mechanical .key.period:active,.kb.style-mechanical .key.globe:active,
+  .kb.style-mechanical .key.enter:active{background:var(--funcbg)}
+
+  .kb.painting .key{cursor:crosshair}
+  .kb.painting .key:hover{outline:2px dashed var(--accent); outline-offset:-2px}
+  @media (max-width:560px){
+    .typed{min-height:42px; font-size:15px; padding:8px 13px; margin-bottom:10px}
+    .preview-top{margin-bottom:10px}
+    .seg button{min-height:40px}
+    .style-seg button{font-size:12.5px; padding:8px 2px}
+    .seg.lang-seg button{padding:8px 10px}
+    .contrast-bar{margin-top:10px; padding:8px 12px}
+    .preview-actions{margin-top:10px}
+    .preview-actions .btn{min-height:47px; padding:9px}
+    header h1{font-size:23px}
+    .logo{width:45px; height:45px}
+    .panel{scroll-margin-top:560px; padding:19px}
+    .panel-head + .sub{margin-left:0}
+  }
+
+  /* contrast bar */
+  .contrast-bar{display:flex; align-items:center; gap:10px; margin-top:13px;
+    border-radius:15px; padding:10px 13px; font-size:13.5px; line-height:1.45;
+    border:1px solid var(--line); background:var(--inset); color:var(--ink2);
+    transition:background-color .4s var(--ease), border-color .4s var(--ease), color .4s var(--ease)}
+  .contrast-bar .dot{width:9px; height:9px; border-radius:50%; flex:none; background:var(--accent);
+    box-shadow:0 0 0 4px rgba(47,214,123,.16)}
+  .contrast-bar.warn{border-color:var(--amber-btn-line); background:var(--amber-bg); color:var(--amber-ink)}
+  .contrast-bar.warn .dot{background:var(--amber); box-shadow:0 0 0 4px rgba(245,181,68,.18)}
+  .contrast-bar p{margin:0; flex:1}
+  .contrast-bar button{flex:none; border:1px solid var(--amber-btn-line); background:var(--amber-btn-bg);
+    color:var(--amber-btn-ink); border-radius:11px; padding:8px 13px; font-size:13.5px; font-weight:700; min-height:44px;
+    transition:transform .15s var(--spring)}
+  .contrast-bar button:hover{transform:translateY(-1px)}
+  .contrast-bar button:active{transform:scale(.96)}
+
+  .preview-actions{display:flex; gap:10px; margin-top:13px}
+  .btn{flex:1; border:1px solid var(--line2); background:var(--panel2); border-radius:15px;
+    padding:12px 10px; font-size:15.5px; font-weight:600; display:flex; align-items:center;
+    justify-content:center; gap:8px; min-height:52px; position:relative; overflow:hidden;
+    transition:border-color .25s var(--ease), background-color .4s var(--ease), transform .18s var(--spring), box-shadow .3s var(--ease), filter .25s var(--ease)}
+  .btn svg{width:18px; height:18px; flex:none}
+  .btn:hover{border-color:var(--accent-line); transform:translateY(-1px)}
+  .btn:active{transform:scale(.965); transition-duration:.06s}
+  .btn.primary{background:var(--primary-grad); color:#fff; border-color:transparent;
+    box-shadow:0 12px 26px -11px rgba(47,214,123,.7), inset 0 1px 0 rgba(255,255,255,.35)}
+  .btn.primary:hover{filter:brightness(1.07)}
+
+  /* presets */
+  .chips{display:flex; gap:8px; margin-bottom:15px; flex-wrap:wrap}
+  .chip{border:1px solid var(--line); background:var(--inset); border-radius:999px; position:relative; overflow:hidden;
+    padding:9px 17px; font-size:14px; font-weight:600; color:var(--ink2); min-height:44px;
+    transition:background-color .35s var(--ease), color .3s var(--ease), border-color .3s var(--ease), transform .18s var(--spring)}
+  .chip:hover{color:var(--ink); transform:translateY(-1px)}
+  .chip:active{transform:scale(.95)}
+  .chip[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); border-color:transparent}
+  .preset-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(132px,1fr)); gap:11px}
+  .preset{border:2px solid var(--preset-border); border-radius:18px; padding:14px 13px 12px; text-align:left;
+    position:relative; overflow:hidden; min-height:88px;
+    transition:transform .25s var(--ease), border-color .3s var(--ease), box-shadow .35s var(--ease)}
+  .preset:hover{transform:translateY(-3px); box-shadow:var(--card-hover-shadow)}
+  .preset:active{transform:scale(.965); transition-duration:.06s}
+  .preset.active{border-color:var(--accent); box-shadow:0 0 0 3px var(--step-active-bg), var(--card-hover-shadow)}
+  .preset .pname{font-family:"Baloo Da 2"; font-weight:700; font-size:16px; line-height:1.15; display:block; padding-right:22px}
+  .preset .ptag{font-size:10.5px; opacity:.75; letter-spacing:.08em; text-transform:uppercase}
+  .preset .dots{display:flex; gap:4px; margin-top:10px}
+  .preset .dots i{width:15px; height:15px; border-radius:5px; display:block;
+    box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+  .preset .tick{position:absolute; top:9px; right:9px; width:22px; height:22px; border-radius:50%;
+    background:var(--accent); color:var(--accent-ink); display:none; place-items:center}
+  .preset.active .tick{display:grid}
+  .preset .tick svg{width:13px; height:13px}
+
+  /* harmony */
+  .harmony-head{display:flex; align-items:center; gap:10px; margin:20px 0 4px}
+  .harmony-head h3{font-size:16.5px; font-weight:700; flex:1}
+  .harmony-sub{color:var(--ink2); font-size:13.5px; margin:0 0 12px; line-height:1.5}
+  .harmony-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(118px,1fr)); gap:10px}
+  .harmony{border:1px solid var(--line); border-radius:16px; padding:12px; text-align:left;
+    position:relative; overflow:hidden; min-height:76px;
+    transition:transform .25s var(--ease), border-color .3s var(--ease), box-shadow .35s var(--ease)}
+  .harmony:hover{transform:translateY(-2px); border-color:var(--accent-line); box-shadow:var(--card-hover-shadow)}
+  .harmony:active{transform:scale(.965); transition-duration:.06s}
+  .harmony .hname{font-weight:700; font-size:14px; display:block; line-height:1.2}
+  .harmony .dots{display:flex; gap:4px; margin-top:9px}
+  .harmony .dots i{width:15px; height:15px; border-radius:5px; display:block; box-shadow:inset 0 0 0 1px rgba(0,0,0,.16)}
+
+  /* controls */
+  .style-seg{width:100%} .style-seg button{flex:1}
+  .color-rows{display:grid; grid-template-columns:1fr; gap:2px}
+  @media (min-width:640px){ .color-rows{grid-template-columns:1fr 1fr; column-gap:24px} }
+  .color-row{display:flex; align-items:center; gap:11px; padding:11px 6px; border-bottom:1px solid var(--line); border-radius:12px; transition:background-color .3s var(--ease)}
+  .color-row:hover{background:var(--row-hover)}
+  .color-row .clabel{flex:1; min-width:0}
+  .color-row .clabel b{display:block; font-size:15.5px; font-weight:600; line-height:1.25}
+  .color-row .clabel span{font-size:12.5px; color:var(--ink2); line-height:1.35; display:block}
+  .hex{width:86px; border:1px solid var(--line); background:var(--inset); color:var(--ink);
+    border-radius:11px; padding:9px; font-family:ui-monospace,Menlo,monospace; font-size:13px;
+    text-transform:uppercase; min-height:46px;
+    transition:background-color .4s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease)}
+  .hex:focus, .text-input:focus{border-color:var(--accent-line); box-shadow:var(--focus-ring); outline:none}
+  .swatch{position:relative; width:54px; height:46px; border-radius:13px; flex:none; overflow:hidden;
+    border:1px solid var(--line2); cursor:pointer; box-shadow:inset 0 0 0 2px var(--swatch-ring);
+    transition:transform .2s var(--spring), box-shadow .3s var(--ease)}
+  .swatch:hover{transform:scale(1.06)}
+  .swatch:active{transform:scale(.95)}
+  .swatch input{position:absolute; inset:0; width:100%; height:100%; cursor:pointer; border:0; padding:0;
+    -webkit-appearance:none; appearance:none; background:none; min-height:0}
+  .swatch input::-webkit-color-swatch-wrapper{padding:0}
+  .swatch input::-webkit-color-swatch{border:0; border-radius:11px}
+  .swatch input::-moz-color-swatch{border:0; border-radius:11px}
+  .rowline{display:flex; align-items:center; gap:12px; padding:13px 2px; border-bottom:1px solid var(--line)}
+  .rowline:last-child{border-bottom:0}
+  .rowline .rlabel{flex:1; min-width:0}
+  .rowline .rlabel b{display:block; font-size:15.5px; font-weight:600; line-height:1.25}
+  .rowline .rlabel span{font-size:13px; color:var(--ink2); line-height:1.4}
+  .rowline .rval{font-family:ui-monospace,Menlo,monospace; font-size:13px; color:var(--ink2);
+    min-width:46px; text-align:right}
+  input[type="range"]{-webkit-appearance:none; appearance:none; width:150px; height:44px; background:transparent; cursor:pointer}
+  input[type="range"]::-webkit-slider-runnable-track{height:6px; border-radius:3px; background:var(--range-track)}
+  input[type="range"]::-webkit-slider-thumb{-webkit-appearance:none; width:26px; height:26px; border-radius:50%;
+    background:var(--accent); margin-top:-10px; box-shadow:0 3px 10px rgba(0,0,0,.3); border:3px solid var(--range-thumb-border);
+    transition:transform .18s var(--spring)}
+  input[type="range"]:hover::-webkit-slider-thumb{transform:scale(1.12)}
+  input[type="range"]:active::-webkit-slider-thumb{transform:scale(1.2)}
+  input[type="range"]::-moz-range-track{height:6px; border-radius:3px; background:var(--range-track)}
+  input[type="range"]::-moz-range-thumb{width:20px; height:20px; border-radius:50%; background:var(--accent);
+    border:3px solid var(--range-thumb-border); box-shadow:0 3px 10px rgba(0,0,0,.3); transition:transform .18s var(--spring)}
+  input[type="range"]:hover::-moz-range-thumb{transform:scale(1.12)}
+  @media (max-width:520px){ input[type="range"]{width:118px} }
+  .switch{width:56px; height:34px; border-radius:999px; border:1px solid var(--line2);
+    background:var(--inset-strong); position:relative; flex:none; padding:0; min-height:34px;
+    transition:background-color .35s var(--ease), border-color .35s var(--ease), transform .15s var(--spring)}
+  .switch:active{transform:scale(.94)}
+  .switch::after{content:""; position:absolute; top:3px; left:3px; width:26px; height:26px;
+    border-radius:50%; background:var(--switch-knob); box-shadow:0 2px 7px rgba(0,0,0,.35);
+    transition:left .32s var(--spring), background-color .4s var(--ease)}
+  .switch[aria-pressed="true"]{background:var(--accent2); border-color:transparent}
+  .switch[aria-pressed="true"]::after{left:25px}
+  .hidden{display:none !important}
+  .text-input{width:100%; border:1px solid var(--line); background:var(--inset); color:var(--ink);
+    border-radius:13px; padding:12px 14px; font-family:inherit; font-size:16px; min-height:52px;
+    transition:background-color .4s var(--ease), border-color .25s var(--ease), box-shadow .25s var(--ease)}
+  .text-input::placeholder{color:var(--ink3)}
+  .field-grid{display:grid; grid-template-columns:1fr 1fr; gap:13px; margin-bottom:15px}
+  @media (max-width:520px){ .field-grid{grid-template-columns:1fr} }
+  .field label{display:block; font-size:13.5px; font-weight:600; color:var(--ink2); margin-bottom:7px}
+  .btn-row{display:flex; gap:10px; flex-wrap:wrap}
+  .btn-row .btn{flex:1 1 140px}
+  .note{font-size:13px; color:var(--ink2); margin:13px 2px 0; line-height:1.6}
+  .export-summary{display:flex; flex-wrap:wrap; gap:7px; margin:0 0 15px}
+  .export-summary span{font-size:12.5px; font-weight:600; color:var(--ink2);
+    border:1px solid var(--line); background:var(--inset); border-radius:999px; padding:5px 12px; transition:background-color .4s var(--ease)}
+  .paint-tools{display:flex; align-items:center; gap:12px}
+  .mini-btn{border:1px solid var(--line2); background:var(--panel2); border-radius:12px; position:relative; overflow:hidden;
+    padding:9px 16px; font-size:14px; font-weight:600; min-height:46px;
+    transition:border-color .25s var(--ease), background-color .4s var(--ease), transform .18s var(--spring)}
+  .mini-btn:hover:not(:disabled){border-color:var(--accent); transform:translateY(-1px)}
+  .mini-btn:active:not(:disabled){transform:scale(.95)}
+  .mini-btn:disabled{opacity:.4}
+  footer{text-align:center; color:var(--ink3); font-size:13.5px; padding:34px 10px 6px; line-height:1.7}
+  footer b{color:var(--ink2); font-family:"Baloo Da 2"}
+  .toast{position:fixed; left:50%; bottom:calc(22px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    transform:translate(-50%,16px) scale(.96); background:var(--toast-bg); color:var(--toast-ink); padding:12px 22px;
+    border-radius:999px; font-size:15px; font-weight:600; opacity:0; pointer-events:none;
+    transition:opacity .3s var(--ease), transform .38s var(--spring), background-color .4s var(--ease), color .4s var(--ease);
+    z-index:60; box-shadow:var(--toast-shadow); max-width:92vw; text-align:center}
+  .toast.show{opacity:1; transform:translate(-50%,0) scale(1)}
+  /* buttery entrance + tap ripple */
+  @keyframes cardIn{from{opacity:0; transform:translateY(9px) scale(.985)} to{opacity:1; transform:none}}
+  @keyframes rowIn{from{opacity:0; transform:translateY(7px)} to{opacity:1; transform:none}}
+  .card-in{animation:cardIn .42s var(--ease) backwards}
+  .krow.row-in, .strip.row-in{animation:rowIn .34s var(--ease) backwards}
+  .ripple{position:absolute; border-radius:50%; background:currentColor; opacity:.16;
+    transform:scale(0); pointer-events:none; animation:ripple .55s var(--ease) forwards; z-index:2}
+  @keyframes ripple{to{transform:scale(2.6); opacity:0}}
+  @media (prefers-reduced-motion: reduce){
+    *{transition:none !important; animation:none !important}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="rise">
+    <div class="logo" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <rect x="2.5" y="6" width="19" height="12" rx="3"/>
+        <path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M6 14h.01M18 14h.01M9.5 14h5"/>
+      </svg>
+    </div>
+    <div class="titles">
+      <h1>Lipik <span class="thin">Studio</span></h1>
+      <p data-i18n="headerSub">নিজের পছন্দমতো কীবোর্ড সাজান — রং, ছবি, সব নিজের হাতে, মাত্র চার ধাপে</p>
+    </div>
+    <div class="header-actions">
+      <div class="seg lang-seg" id="langSeg" role="group" aria-label="ভাষা বাছুন">
+        <button data-lang="bn" aria-pressed="true">বাংলা</button>
+        <button data-lang="en" aria-pressed="false">English</button>
+      </div>
+      <div class="seg theme-seg" id="themeSeg" role="group" aria-label="পেজের রং — লাইট বা ডার্ক" data-i18n-aria="themeSegAria">
+        <button data-page-theme="light" aria-pressed="false" title="লাইট মোড" data-i18n-title="lightTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <span data-i18n="light">লাইট</span>
+        </button>
+        <button data-page-theme="dark" aria-pressed="true" title="ডার্ক মোড" data-i18n-title="darkTitle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+          <span data-i18n="dark">ডার্ক</span>
+        </button>
+      </div>
+    <button class="undo-pill" id="undoBtn" title="আগের অবস্থায় ফিরুন (Ctrl+Z)" aria-label="আগের অবস্থায় ফিরুন" data-i18n-title="undoTitle" data-i18n-aria="undoAria" disabled>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>
+      <span data-i18n="undo">ফিরুন</span>
+    </button>
+    </div>
+  </header>
+
+  <nav class="steps rise d1" aria-label="থিম বানানোর ধাপ" data-i18n-aria="stepsAria">
+    <button class="step active" data-target="step-preset"><i data-num="1">১</i><span data-i18n="stepPreset">প্রিসেট</span></button>
+    <button class="step" data-target="step-colors"><i data-num="2">২</i><span data-i18n="stepColors">রং</span></button>
+    <button class="step" data-target="step-bg"><i data-num="3">৩</i><span data-i18n="stepPhoto">ছবি</span></button>
+    <button class="step" data-target="step-export"><i data-num="4">৪</i><span data-i18n="stepShare">শেয়ার</span></button>
+  </nav>
+
+  <div class="layout">
+    <div class="preview-col rise d1">
+      <div class="preview-card">
+        <div class="preview-top">
+          <div class="seg" id="boardTabs" role="group" aria-label="বোর্ড" data-i18n-aria="boardAria">
+            <button data-board="bangla" aria-pressed="true" data-i18n="boardBangla">বাংলা</button>
+            <button data-board="phonetic" aria-pressed="false" data-i18n="boardPhonetic">ফনেটিক</button>
+            <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
+          </div>
+          <div class="current-name"><b id="currentName">বৈশাখ</b><span id="currentStyle">Mechanical</span></div>
+        </div>
+        <div class="typed" id="typed" aria-live="polite"></div>
+        <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
+          <div class="bgimg" id="bgimg"></div>
+          <div class="inner">
+            <div class="strip" id="strip"></div>
+            <div id="keys"></div>
+          </div>
+        </div></div>
+        <div class="contrast-bar" id="contrastBar" role="status">
+          <span class="dot" aria-hidden="true"></span>
+          <p id="contrastText">লেখা পরিষ্কার পড়া যাচ্ছে</p>
+          <button id="contrastFix" class="hidden" data-i18n="fixText">লেখা ঠিক করুন</button>
+        </div>
+        <div class="seg grow" id="variantSeg" role="group" aria-label="থিমের রূপ বাছুন" data-i18n-aria="variantAria" style="margin-top:10px">
+          <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
+          <button data-variant="night" aria-pressed="false" data-i18n="variantNight">রাতের রূপ</button>
+        </div>
+        <p class="note" data-i18n="variantNote">চাইলে রাতের জন্য আলাদা রং রাখুন — একই ফাইলে দুটোই যাবে। না রাখলে দিনের রূপটাই সবসময় চলবে।</p>
+        <div class="preview-actions">
+          <button class="btn primary" id="shuffleBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+            <span data-i18n="shuffle">শাফল</span>
+          </button>
+          <button class="btn" id="resetBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+            <span data-i18n="reset">রিসেট</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="controls-col">
+      <section class="panel rise d2" id="step-preset">
+        <div class="panel-head"><span class="step-badge" data-num="1">১</span>
+          <h2><span data-i18n="presetsH">প্রিসেট বাছুন</span> <span class="en">Presets</span></h2></div>
+        <p class="sub" data-i18n="presetsSub">এক ট্যাপেই তৈরি থিম — তারপর নিজের মতো বদলে নিন। উপরে প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।</p>
+        <div class="chips" id="filterChips">
+          <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">সব</button>
+          <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">লাইট</button>
+          <button class="chip" data-filter="dark" aria-pressed="false" data-i18n="dark">ডার্ক</button>
+          <button class="chip" data-filter="mechanical" aria-pressed="false" data-i18n="mechanical">মেকানিক্যাল</button>
+        </div>
+        <div class="preset-grid" id="presetGrid"></div>
+        <button class="next-link" data-target="step-colors" data-i18n="nextColors">পরের ধাপ: রং বদলান ↓</button>
+      </section>
+
+      <section class="panel rise d3" id="step-colors">
+        <div class="panel-head"><span class="step-badge" data-num="2">২</span>
+          <h2><span data-i18n="colorsH">রং সাজান</span> <span class="en">Colours</span></h2></div>
+        <p class="sub" data-i18n="colorsSub">রঙের বাক্সে ট্যাপ করলেই রং বাছা যাবে। লেখা পড়তে কষ্ট হলে প্রিভিউর নিচে সতর্কবার্তা আসবে।</p>
+        <div class="color-rows" id="colorRows"></div>
+        <div style="margin-top:6px">
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="gradientBoard">গ্র্যাডিয়েন্ট বোর্ড</b><span data-i18n="gradientBoardSub">বোর্ডে দুই রঙের মিশেল</span></div>
+            <button class="switch" id="gradToggle" aria-pressed="true" aria-label="গ্র্যাডিয়েন্ট বোর্ড" data-i18n-aria="gradientBoard"></button>
+          </div>
+          <div class="rowline" id="angleRow">
+            <div class="rlabel"><b data-i18n="gradientAngle">গ্র্যাডিয়েন্টের কোণ</b><span data-i18n="gradientAngleSub">মিশেলটা কোন দিক থেকে আসবে</span></div>
+            <span class="rval" id="angleVal">135°</span>
+            <input type="range" id="angleRange" min="0" max="360" step="5" value="135" aria-label="গ্র্যাডিয়েন্টের কোণ" data-i18n-aria="gradientAngle" />
+          </div>
+        </div>
+        <div class="harmony-head">
+          <h3 data-i18n="harmonyH">মানানসই রঙের মিশেল</h3>
+          <button class="mini-btn" id="harmonyRefresh" data-i18n="harmonyRefresh">নতুন মিশেল</button>
+        </div>
+        <p class="harmony-sub" data-i18n="harmonySub">একসঙ্গে মানায় এমন রঙের সেট — পছন্দেরটায় ট্যাপ করলেই পুরো থিম বদলে যাবে।</p>
+        <div class="harmony-grid" id="harmonyGrid"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span class="step-badge soft">✦</span>
+          <h2><span data-i18n="styleH">কী-স্টাইল দেখুন</span> <span class="en">Style preview</span></h2></div>
+        <p class="sub" data-i18n="styleSub">শুধু প্রিভিউতে দেখার জন্য — থিম ইমপোর্ট করলে অ্যাপের স্টাইল, কী-এর আকার বা কোনো সেটিং বদলাবে না।</p>
+        <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
+          <button data-style="flat" aria-pressed="false" data-i18n="flat">ফ্ল্যাট</button>
+          <button data-style="bordered" aria-pressed="false" data-i18n="bordered">বর্ডারড</button>
+          <button data-style="rounded" aria-pressed="false" data-i18n="rounded">রাউন্ডেড</button>
+          <button data-style="mechanical" aria-pressed="true" data-i18n="mechanical">মেকানিক্যাল</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><span class="step-badge soft">✦</span>
+          <h2><span data-i18n="paintH">কী রাঙান</span> <span class="en">Paint keys</span></h2></div>
+        <p class="sub" data-i18n="paintSub">পেইন্ট মোড চালু করে প্রিভিউর যেকোনো কী-তে ট্যাপ করুন — শুধু সেই কীটাই রঙিন হবে। আবার ট্যাপ করলে রং উঠে যাবে।</p>
+        <div class="rowline">
+          <div class="rlabel"><b data-i18n="paintMode">পেইন্ট মোড</b><span id="paintCount">কোনো কী রাঙানো হয়নি</span></div>
+          <div class="paint-tools">
+            <label class="swatch" title="রঙের পছন্দ" data-i18n-title="paintColorTitle"><input type="color" id="paintColor" value="#c1272d" aria-label="পেইন্টের রং" data-i18n-aria="paintColorAria" /></label>
+            <button class="switch" id="paintToggle" aria-pressed="false" aria-label="পেইন্ট মোড" data-i18n-aria="paintMode"></button>
+          </div>
+        </div>
+        <div class="rowline">
+          <div class="rlabel"><b data-i18n="paintClearH">রাঙানো কী মুছুন</b><span data-i18n="paintClearSub">সব কী আগের রঙে ফিরবে</span></div>
+          <button class="mini-btn" id="paintClear" disabled data-i18n="clearBtn">মুছুন</button>
+        </div>
+      </section>
+
+      <section class="panel rise d3" id="step-bg">
+        <div class="panel-head"><span class="step-badge" data-num="3">৩</span>
+          <h2><span data-i18n="bgH">ব্যাকগ্রাউন্ড ছবি</span> <span class="en">Background</span></h2></div>
+        <p class="sub" data-i18n="bgSub">নিজের ছবি পুরো কীবোর্ড জুড়ে বসান — সর্বোচ্চ ১ MB, বড় ছবি নিজে থেকে ছোট হয়ে যাবে। ছবি না চাইলে এই ধাপ বাদ দিন।</p>
+        <div class="btn-row">
+          <button class="btn" id="bgPick">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
+            <span data-i18n="bgPick">ছবি বাছুন</span>
+          </button>
+          <button class="btn hidden" id="bgRemove" data-i18n="bgRemove">ছবি সরান</button>
+        </div>
+        <input type="file" id="bgFile" accept="image/*" class="hidden" />
+        <div id="bgControls" class="hidden" style="margin-top:8px">
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="bgOpacity">ছবির ঘনত্ব</b><span data-i18n="bgOpacitySub">বাড়ালে ছবি স্পষ্ট, কমালে হালকা</span></div>
+            <span class="rval" id="bgOpacityVal">55%</span>
+            <input type="range" id="bgOpacity" min="10" max="100" step="5" value="55" aria-label="ছবির ঘনত্ব" data-i18n-aria="bgOpacity" />
+          </div>
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="keyOpacity">কী-এর স্বচ্ছতা</b><span data-i18n="keyOpacitySub">কমালে ছবি বেশি দেখা যাবে</span></div>
+            <span class="rval" id="keyOpacityVal">88%</span>
+            <input type="range" id="keyOpacity" min="35" max="100" step="1" value="88" aria-label="কী-এর স্বচ্ছতা" data-i18n-aria="keyOpacity" />
+          </div>
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="bgZoom">ছবি বড় করা</b><span data-i18n="bgZoomSub">জুম করে পছন্দের অংশ রাখুন</span></div>
+            <span class="rval" id="bgZoomVal">100%</span>
+            <input type="range" id="bgZoom" min="100" max="300" step="5" value="100" aria-label="ছবি বড় করা" data-i18n-aria="bgZoom" />
+          </div>
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="bgPosX">ছবি ডানে-বাঁয়ে</b><span data-i18n="bgPosXSub">অবস্থান ↔</span></div>
+            <span class="rval" id="bgPosXVal">50%</span>
+            <input type="range" id="bgPosX" min="0" max="100" step="1" value="50" aria-label="ছবি ডানে-বাঁয়ে" data-i18n-aria="bgPosX" />
+          </div>
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="bgPosY">ছবি উপরে-নিচে</b><span data-i18n="bgPosYSub">অবস্থান ↕</span></div>
+            <span class="rval" id="bgPosYVal">50%</span>
+            <input type="range" id="bgPosY" min="0" max="100" step="1" value="50" aria-label="ছবি উপরে-নিচে" data-i18n-aria="bgPosY" />
+          </div>
+          <p class="note" id="bgSizeNote"></p>
+        </div>
+        <button class="next-link" data-target="step-export" data-i18n="nextExport">শেষ ধাপ: থিম শেয়ার করুন ↓</button>
+      </section>
+
+      <section class="panel rise d4" id="step-export">
+        <div class="panel-head"><span class="step-badge" data-num="4">৪</span>
+          <h2><span data-i18n="exportH">থিম শেয়ার করুন</span> <span class="en">Export / Import</span></h2></div>
+        <p class="sub" data-i18n="exportSub">নাম দিন, ফাইল নামান, বন্ধুদের পাঠান — তারাও একই থিম ব্যবহার করতে পারবে।</p>
+        <div class="export-summary" id="exportSummary"></div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="themeName" data-i18n="themeNameLabel">থিমের নাম</label>
+            <input class="text-input" id="themeName" type="text" value="বৈশাখ" maxlength="40" />
+          </div>
+          <div class="field">
+            <label for="author" data-i18n="authorLabel">আপনার নাম</label>
+            <input class="text-input" id="author" type="text" placeholder="যেমন: Joy" data-i18n-ph="authorPh" maxlength="40" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn primary" id="exportBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
+            <span data-i18n="exportBtn">থিম নামান</span>
+          </button>
+          <button class="btn" id="copyBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span data-i18n="copyBtn">কোড কপি</span>
+          </button>
+          <button class="btn" id="importBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 19h16"/></svg>
+            <span data-i18n="importBtn">থিম খুলুন</span>
+          </button>
+        </div>
+        <input type="file" id="importFile" accept=".lipiktheme,.json,application/json" class="hidden" />
+        <p class="note" data-i18n="exportNote">থিমে শুধু রং আর ব্যাকগ্রাউন্ড ছবি যাবে। ইমপোর্ট করলে কী-এর আকার, কীবোর্ডের উচ্চতা বা অ্যাপের কোনো সেটিং বদলাবে না।</p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <b>Lipik</b> <span data-i18n="footerText">Studio · বাংলা লেখার নিজের কীবোর্ড, নিজের সাজে</span>
+    <p class="note" data-i18n="privacyNote">সবকিছু আপনার ফোনেই হয় — ছবি বা থিম কোথাও পাঠানো হয় না, কোনো tracker নেই।</p>
+  </footer>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(function(){
+"use strict";
+var $ = function(id){ return document.getElementById(id); };
+
+/* ---------------- data ---------------- */
+var PRESETS = [
+ {name:"বৈশাখ", nameBn:"বৈশাখ", nameEn:"Boishakh", tag:"light", style:"mechanical", colors:{board:"#fff3e2",board2:"#ffe3c2",key:"#fffdf8",func:"#ffe0bd",text:"#7a1f1f",hint:"#b07a5a",accent:"#d62828",shadow:"#e0a458",border:"#8a4b2a"}, gradient:true, angle:135},
+ {name:"বাংলাদেশ", nameBn:"বাংলাদেশ", nameEn:"Bangladesh", tag:"dark", style:"bordered", colors:{board:"#006a4e",board2:"#004d38",key:"#f4fff8",func:"#d9f2e3",text:"#073b2a",hint:"#5e8a76",accent:"#f42a41",shadow:"#003325",border:"#0b4a36"}, gradient:true, angle:140},
+ {name:"Lipik Light", nameBn:"লিপিক লাইট", nameEn:"Lipik Light", tag:"light", style:"flat", colors:{board:"#e8eaed",board2:"#dfe3e6",key:"#ffffff",func:"#d3d8dd",text:"#202124",hint:"#80868b",accent:"#0e9f5a",shadow:"#b9c0c7",border:"#c9ced4"}, gradient:false, angle:135},
+ {name:"Lipik Dark", nameBn:"লিপিক ডার্ক", nameEn:"Lipik Dark", tag:"dark", style:"flat", colors:{board:"#0e1512",board2:"#0a100d",key:"#1d2621",func:"#141e18",text:"#eaf2ec",hint:"#7e948a",accent:"#2fd67b",shadow:"#000000",border:"#2a3830"}, gradient:false, angle:135},
+ {name:"Ocean", nameBn:"ওশান", nameEn:"Ocean", tag:"dark", style:"rounded", colors:{board:"#0b3954",board2:"#087e8b",key:"#eaf6f9",func:"#cde9ef",text:"#0b3954",hint:"#5e8a99",accent:"#ff7f51",shadow:"#062a3e",border:"#0b3954"}, gradient:true, angle:150},
+ {name:"Sunset", nameBn:"সানসেট", nameEn:"Sunset", tag:"light", style:"rounded", colors:{board:"#ff9a8b",board2:"#ff6a88",key:"#fff5f2",func:"#ffe0d6",text:"#5a2333",hint:"#b07a86",accent:"#d62839",shadow:"#c75b6b",border:"#e8a0a8"}, gradient:true, angle:135},
+ {name:"Forest", nameBn:"ফরেস্ট", nameEn:"Forest", tag:"dark", style:"bordered", colors:{board:"#12291c",board2:"#0c1f14",key:"#1e3a2a",func:"#152e1f",text:"#e6f2e8",hint:"#87a892",accent:"#e9c46a",shadow:"#08170e",border:"#2c4a36"}, gradient:true, angle:160},
+ {name:"Sky", nameBn:"স্কাই", nameEn:"Sky", tag:"light", style:"flat", colors:{board:"#dceeff",board2:"#bfe3ff",key:"#ffffff",func:"#cfe7ff",text:"#14406b",hint:"#6e93b5",accent:"#1d7fe0",shadow:"#a9cfef",border:"#b9d9f5"}, gradient:true, angle:150},
+ {name:"Mono Ink", nameBn:"মনো ইঙ্ক", nameEn:"Mono Ink", tag:"dark", style:"bordered", colors:{board:"#111111",board2:"#0a0a0a",key:"#1e1e1e",func:"#151515",text:"#f5f5f5",hint:"#8a8a8a",accent:"#f5f5f5",shadow:"#000000",border:"#3a3a3a"}, gradient:false, angle:135}
+];
+
+var COLOR_FIELDS = [
+ {key:"board",  bn:"বোর্ড",        en:"Board",        hint:"কীবোর্ডের পেছনের রং", hintEn:"Colour behind the keyboard"},
+ {key:"board2", bn:"বোর্ডের দ্বিতীয় রং", en:"Board 2", hint:"গ্র্যাডিয়েন্টের অন্য প্রান্ত", hintEn:"Other end of the gradient"},
+ {key:"key",    bn:"কী",           en:"Key",          hint:"অক্ষরের কী-গুলোর রং", hintEn:"Colour of the letter keys"},
+ {key:"func",   bn:"ফাংশন কী",     en:"Function key", hint:"শিফট, মুছুন জাতীয় কী", hintEn:"Shift, delete and similar keys"},
+ {key:"text",   bn:"লেখা",         en:"Text",         hint:"কী-র উপর অক্ষরের রং", hintEn:"Letter colour on the keys"},
+ {key:"hint",   bn:"হিন্ট",        en:"Hint",         hint:"কী-র কোণার ছোট্ট লেখা", hintEn:"Small text in the key corner"},
+ {key:"accent", bn:"অ্যাকসেন্ট",   en:"Accent",       hint:"এন্টার কী-র রং", hintEn:"Colour of the Enter key"},
+ {key:"shadow", bn:"শ্যাডো",       en:"Shadow",       hint:"মেকানিক্যাল ছায়ার রং", hintEn:"Mechanical shadow colour"},
+ {key:"border", bn:"বর্ডার",       en:"Border",       hint:"কী-র ধারের রেখা", hintEn:"Line around each key"}
+];
+
+/* ---------------- language (বাংলা / English) ---------------- */
+var lang = "bn";
+var I18N = {
+ bn:{
+  headerSub:"নিজের পছন্দমতো কীবোর্ড সাজান — রং, ছবি, সব নিজের হাতে, মাত্র চার ধাপে",
+  langSegAria:"ভাষা বাছুন", langToast:"ভাষা: বাংলা",
+  themeSegAria:"পেজের রং — লাইট বা ডার্ক", light:"লাইট", dark:"ডার্ক",
+  lightTitle:"লাইট মোড", darkTitle:"ডার্ক মোড", lightOn:"লাইট মোড চালু হলো", darkOn:"ডার্ক মোড চালু হলো",
+  undo:"ফিরুন", undoTitle:"আগের অবস্থায় ফিরুন (Ctrl+Z)", undoAria:"আগের অবস্থায় ফিরুন",
+  stepsAria:"থিম বানানোর ধাপ", stepPreset:"প্রিসেট", stepColors:"রং", stepPhoto:"ছবি", stepShare:"শেয়ার",
+  boardAria:"বোর্ড", boardBangla:"বাংলা", boardPhonetic:"ফনেটিক", boardEnglish:"ইংরেজি",
+  fixText:"লেখা ঠিক করুন", shuffle:"শাফল", reset:"রিসেট",
+  presetsH:"প্রিসেট বাছুন",
+  presetsSub:"এক ট্যাপেই তৈরি থিম — তারপর নিজের মতো বদলে নিন। উপরে প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।",
+  all:"সব", mechanical:"মেকানিক্যাল", flat:"ফ্ল্যাট", bordered:"বর্ডারড", rounded:"রাউন্ডেড",
+  nextColors:"পরের ধাপ: রং বদলান ↓",
+  colorsH:"রং সাজান",
+  colorsSub:"রঙের বাক্সে ট্যাপ করলেই রং বাছা যাবে। লেখা পড়তে কষ্ট হলে প্রিভিউর নিচে সতর্কবার্তা আসবে।",
+  gradientBoard:"গ্র্যাডিয়েন্ট বোর্ড", gradientBoardSub:"বোর্ডে দুই রঙের মিশেল",
+  gradientAngle:"গ্র্যাডিয়েন্টের কোণ", gradientAngleSub:"মিশেলটা কোন দিক থেকে আসবে",
+  harmonyH:"মানানসই রঙের মিশেল", harmonyRefresh:"নতুন মিশেল",
+  harmonySub:"একসঙ্গে মানায় এমন রঙের সেট — পছন্দেরটায় ট্যাপ করলেই পুরো থিম বদলে যাবে।",
+  harmonyNames:["মিলিয়ে","বিপরীত","ত্রয়ী","নরম"],
+  harmonyAria:"{name} রঙের মিশেল প্রয়োগ করুন",
+  harmonyApplied:"{name} মিশেল বসানো হলো", harmonyNew:"নতুন মানানসই মিশেল দেখানো হলো",
+  styleH:"কী-স্টাইল দেখুন",
+  styleSub:"শুধু প্রিভিউতে দেখার জন্য — থিম ইমপোর্ট করলে অ্যাপের স্টাইল, কী-এর আকার বা কোনো সেটিং বদলাবে না।",
+  styleSegAria:"কী-স্টাইল",
+  paintH:"কী রাঙান",
+  paintSub:"পেইন্ট মোড চালু করে প্রিভিউর যেকোনো কী-তে ট্যাপ করুন — শুধু সেই কীটাই রঙিন হবে। আবার ট্যাপ করলে রং উঠে যাবে।",
+  paintMode:"পেইন্ট মোড", paintColorTitle:"রঙের পছন্দ", paintColorAria:"পেইন্টের রং",
+  paintClearH:"রাঙানো কী মুছুন", paintClearSub:"সব কী আগের রঙে ফিরবে", clearBtn:"মুছুন",
+  paintNone:"কোনো কী রাঙানো হয়নি", paintCount:"{n}টি কী রাঙানো হয়েছে", paintCountOne:"{n}টি কী রাঙানো হয়েছে",
+  paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
+  bgH:"ব্যাকগ্রাউন্ড ছবি",
+  bgSub:"নিজের ছবি পুরো কীবোর্ড জুড়ে বসান — সর্বোচ্চ ১ MB, বড় ছবি নিজে থেকে ছোট হয়ে যাবে। ছবি না চাইলে এই ধাপ বাদ দিন।",
+  bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান",
+  bgOpacity:"ছবির ঘনত্ব", bgOpacitySub:"বাড়ালে ছবি স্পষ্ট, কমালে হালকা",
+  keyOpacity:"কী-এর স্বচ্ছতা", keyOpacitySub:"কমালে ছবি বেশি দেখা যাবে",
+  bgZoom:"ছবি বড় করা", bgZoomSub:"জুম করে পছন্দের অংশ রাখুন",
+  bgPosX:"ছবি ডানে-বাঁয়ে", bgPosXSub:"অবস্থান ↔",
+  bgPosY:"ছবি উপরে-নিচে", bgPosYSub:"অবস্থান ↕",
+  bgSizeNote:"ছবির আকার {kb} KB (সীমা ১ MB) — থিম ফাইলের সঙ্গেই যাবে।",
+  nextExport:"শেষ ধাপ: থিম শেয়ার করুন ↓",
+  exportH:"থিম শেয়ার করুন",
+  exportSub:"নাম দিন, ফাইল নামান, বন্ধুদের পাঠান — তারাও একই থিম ব্যবহার করতে পারবে।",
+  themeNameLabel:"থিমের নাম", authorLabel:"আপনার নাম", authorPh:"যেমন: Joy",
+  exportBtn:"থিম নামান", copyBtn:"কোড কপি", importBtn:"থিম খুলুন",
+  exportNote:"থিমে শুধু রং আর ব্যাকগ্রাউন্ড ছবি যাবে। ইমপোর্ট করলে কী-এর আকার, কীবোর্ডের উচ্চতা বা অ্যাপের কোনো সেটিং বদলাবে না।",
+  footerText:"Studio · বাংলা লেখার নিজের কীবোর্ড, নিজের সাজে",
+  privacyNote:"সবকিছু আপনার ফোনেই হয় — ছবি বা থিম কোথাও পাঠানো হয় না, কোনো tracker নেই।",
+  variantDay:"দিনের রূপ", variantNight:"রাতের রূপ", variantNote:"চাইলে রাতের জন্য আলাদা রং রাখুন — একই ফাইলে দুটোই যাবে। না রাখলে দিনের রূপটাই সবসময় চলবে।", variantAria:"থিমের রূপ বাছুন",
+  myTheme:"নিজের থিম", shuffleTheme:"শাফল থিম", importedTheme:"আমদানি করা থিম",
+  typedPh:"কী-তে ট্যাপ করে এখানে টাইপ করে দেখুন…",
+  contrastWarnStrong:"সতর্কতা: লেখার রং কী-র রঙের খুব কাছাকাছি — অক্ষর পড়তে কষ্ট হবে।",
+  contrastWarnSoft:"লেখা পড়া যাবে, তবে আরেকটু গাঢ় বা হালকা হলে আরও পরিষ্কার হবে।",
+  contrastOk:"লেখা পরিষ্কার পড়া যাচ্ছে ✓", contrastFixed:"লেখার রং ঠিক করা হলো",
+  summaryTheme:"থিম: {name}", summaryStyled:"সাজানো হয়েছে: {style}",
+  summaryPhoto:"ছবি: {kb} KB", summaryNoPhoto:"ছবি: নেই",
+  summaryTextWarn:"লেখা: পড়তে কষ্ট হতে পারে", summaryTextOk:"লেখা: পরিষ্কার ✓",
+  summaryPainted:"রাঙানো কী: {n}টি",
+  presetApplied:"{name} থিম চালু হলো",
+  colorHexAria:"{name}-এর হেক্স কোড", colorPickAria:"{name}-এর রং বাছুন",
+  hexError:"ঠিক হেক্স রং দিন, যেমন #0E9F5A",
+  chooseImage:"ছবির ফাইল বাছুন", imageBad:"ছবিটা ঠিক নেই",
+  imageTooBig:"ছবিটা ১ MB-এর মধ্যে আনা গেল না",
+  imageSet:"ছবি বসানো হলো ({kb} KB)", imageOpenError:"ছবিটা খোলা গেল না",
+  shuffleToast:"নতুন রঙের মিশেল তৈরি", resetToast:"{name}-এ ফিরে গেল",
+  exportToast:"থিম ফাইল নামানো হলো", copyToast:"থিমের কোড কপি হলো", copyFail:"কপি করা গেল না",
+  importTooBig:"ফাইলটা বেশি বড় — এই থিম ঠিক নেই",
+  importOpened:"“{name}” থিম খোলা হলো",
+  importStyleNote:" — {style} স্টাইলে বানানো হয়েছিল, আপনার স্টাইল বদলায়নি",
+  importBad:"এই থিম ফাইলটা ঠিক নেই — আগের থিমই চলছে"
+ },
+ en:{
+  headerSub:"Style your keyboard your way — colours, photo and more, in just four steps",
+  langSegAria:"Choose language", langToast:"Language: English",
+  themeSegAria:"Page colour — light or dark", light:"Light", dark:"Dark",
+  lightTitle:"Light mode", darkTitle:"Dark mode", lightOn:"Light mode on", darkOn:"Dark mode on",
+  undo:"Undo", undoTitle:"Go back to the previous state (Ctrl+Z)", undoAria:"Undo last change",
+  stepsAria:"Steps to make a theme", stepPreset:"Presets", stepColors:"Colours", stepPhoto:"Photo", stepShare:"Share",
+  boardAria:"Board", boardBangla:"Bangla", boardPhonetic:"Phonetic", boardEnglish:"English",
+  fixText:"Fix text", shuffle:"Shuffle", reset:"Reset",
+  presetsH:"Pick a preset",
+  presetsSub:"A ready-made theme in one tap — then make it your own. See it instantly in the preview above.",
+  all:"All", mechanical:"Mechanical", flat:"Flat", bordered:"Bordered", rounded:"Rounded",
+  nextColors:"Next step: change the colours ↓",
+  colorsH:"Set your colours",
+  colorsSub:"Tap a colour box to pick a colour. If the text gets hard to read, a warning appears under the preview.",
+  gradientBoard:"Gradient board", gradientBoardSub:"Blend two colours across the board",
+  gradientAngle:"Gradient angle", gradientAngleSub:"Which direction the blend comes from",
+  harmonyH:"Colours that go together", harmonyRefresh:"New mixes",
+  harmonySub:"Sets of colours that match — tap one and the whole theme changes.",
+  harmonyNames:["Analogous","Complementary","Triad","Soft"],
+  harmonyAria:"Apply the {name} colour mix",
+  harmonyApplied:"{name} mix applied", harmonyNew:"New matching mixes shown",
+  styleH:"Preview key style",
+  styleSub:"For preview only — importing a theme will not change the app's style, key shape or any setting.",
+  styleSegAria:"Key style",
+  paintH:"Paint keys",
+  paintSub:"Turn on paint mode and tap any key in the preview — only that key gets coloured. Tap again to remove the colour.",
+  paintMode:"Paint mode", paintColorTitle:"Paint colour", paintColorAria:"Paint colour",
+  paintClearH:"Clear painted keys", paintClearSub:"All keys return to their usual colour", clearBtn:"Clear",
+  paintNone:"No keys painted", paintCount:"{n} keys painted", paintCountOne:"{n} key painted",
+  paintOn:"Paint mode on — tap a key", paintOff:"Paint mode off",
+  bgH:"Background photo",
+  bgSub:"Put your own photo across the whole keyboard — up to 1 MB, larger photos shrink automatically. Skip this step if you don't want a photo.",
+  bgPick:"Choose photo", bgRemove:"Remove photo",
+  bgOpacity:"Photo strength", bgOpacitySub:"Higher is clearer, lower is fainter",
+  keyOpacity:"Key opacity", keyOpacitySub:"Lower it to see more of the photo",
+  bgZoom:"Zoom photo", bgZoomSub:"Zoom in to keep the part you like",
+  bgPosX:"Photo left–right", bgPosXSub:"Position ↔",
+  bgPosY:"Photo up–down", bgPosYSub:"Position ↕",
+  bgSizeNote:"Photo size {kb} KB (limit 1 MB) — it travels with the theme file.",
+  nextExport:"Final step: share your theme ↓",
+  exportH:"Share your theme",
+  exportSub:"Give it a name, download the file, send it to friends — they can use the same theme.",
+  themeNameLabel:"Theme name", authorLabel:"Your name", authorPh:"e.g. Joy",
+  exportBtn:"Download theme", copyBtn:"Copy code", importBtn:"Open theme",
+  exportNote:"Only colours and the background photo go into the theme. Importing will not change key shape, keyboard height or any app setting.",
+  footerText:"Studio · your own Bangla keyboard, styled your way",
+  privacyNote:"Everything happens on your phone — photos and themes are never sent anywhere, and there are no trackers.",
+  variantDay:"Day variant", variantNight:"Night variant", variantNote:"Optionally keep separate colours for night — both travel in one file. Without it, the day variant is always used.", variantAria:"Choose theme variant",
+  myTheme:"My theme", shuffleTheme:"Shuffle theme", importedTheme:"Imported theme",
+  typedPh:"Tap the keys to try typing here…",
+  contrastWarnStrong:"Warning: the text colour is very close to the key colour — letters will be hard to read.",
+  contrastWarnSoft:"The text is readable, but a little darker or lighter would make it clearer.",
+  contrastOk:"Text is clear and readable ✓", contrastFixed:"Text colour fixed",
+  summaryTheme:"Theme: {name}", summaryStyled:"Styled in: {style}",
+  summaryPhoto:"Photo: {kb} KB", summaryNoPhoto:"Photo: none",
+  summaryTextWarn:"Text: may be hard to read", summaryTextOk:"Text: clear ✓",
+  summaryPainted:"Painted keys: {n}",
+  presetApplied:"{name} theme applied",
+  colorHexAria:"{name} hex code", colorPickAria:"Pick the {name} colour",
+  hexError:"Enter a valid hex colour, e.g. #0E9F5A",
+  chooseImage:"Choose an image file", imageBad:"That image doesn't look right",
+  imageTooBig:"Couldn't shrink the photo to within 1 MB",
+  imageSet:"Photo added ({kb} KB)", imageOpenError:"Couldn't open that photo",
+  shuffleToast:"New colour mix created", resetToast:"Back to {name}",
+  exportToast:"Theme file downloaded", copyToast:"Theme code copied", copyFail:"Couldn't copy",
+  importTooBig:"That file is too big — this theme isn't valid",
+  importOpened:"Opened the “{name}” theme",
+  importStyleNote:" — it was styled in {style}; your style is unchanged",
+  importBad:"This theme file isn't valid — your current theme stays"
+ }
+};
+function t(key){
+  var v = I18N[lang][key];
+  return v !== undefined ? v : (I18N.bn[key] !== undefined ? I18N.bn[key] : key);
+}
+function tf(key, vars){
+  var out = t(key);
+  Object.keys(vars || {}).forEach(function(k){ out = out.split("{" + k + "}").join(vars[k]); });
+  return out;
+}
+function numStr(n){
+  var out = String(n);
+  if(lang !== "bn") return out;
+  return out.replace(/[0-9]/g, function(d){ return "০১২৩৪৫৬৭৮৯"[+d]; });
+}
+function styleName(style){ return t(style); }
+function displayPresetName(p){ return lang === "en" ? (p.nameEn || p.name) : (p.nameBn || p.name); }
+var NAME_PAIRS = PRESETS.map(function(p){ return [p.nameBn || p.name, p.nameEn || p.name]; })
+  .concat([["নিজের থিম","My theme"],["শাফল থিম","Shuffle theme"],["আমদানি করা থিম","Imported theme"]]);
+function displayThemeName(name){
+  for(var i = 0; i < NAME_PAIRS.length; i++){
+    if(name === NAME_PAIRS[i][0] || name === NAME_PAIRS[i][1])
+      return lang === "en" ? NAME_PAIRS[i][1] : NAME_PAIRS[i][0];
+  }
+  return name;
+}
+
+var ICONS = {
+ shift:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5 20.5 12h-4.6v7.5H8.1V12H3.5Z"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 5H9.2L2.6 12l6.6 7H21a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Zm-6.6 8.6-1.4 1.4-2.5-2.5-2.5 2.5-1.4-1.4 2.5-2.5-2.5-2.5 1.4-1.4 2.5 2.5 2.5-2.5 1.4 1.4-2.5 2.5Z"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6Z"/></svg>',
+ enter:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 5h-9v5.6H5.6l4.7-4.7L8.9 4.5 2 11.4l6.9 6.9 1.4-1.4-4.7-4.7h11.2a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z" transform="scale(-1,1) translate(-24,0)"/></svg>'
+};
+
+/* key: {t:label, h:hint, w:width fraction, f:func, a:action, cls} */
+function K(t,h){ return {t:t, h:h||"", w:10}; }
+function F(t,a,w,cls){ return {t:t, f:true, a:a, w:w||10, cls:cls||""}; }
+var SPACER = {spacer:true, w:5};
+function bottomRow(sym, space, period){
+  return [
+    F(sym,"symbols",1.49,"sym wide"), F(",","char",0.92,"comma"),
+    {t:"globe",f:true,a:"globe",w:0.92,cls:"globe"},
+    {t:space,a:"space",w:4.19,cls:"space"},
+    F(period,"char",0.92,"period"),
+    {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}
+  ];
+}
+var BOARD_META = {
+  bangla:{sym:"?১২৩", space:"National", period:"।"},
+  phonetic:{sym:"?১২৩", space:"EN • BN", period:"।"},
+  english:{sym:"?123", space:"English", period:"."}
+};
+var LAYOUTS = {
+ bangla: [
+  [K("ঙ","১"),K("য","২"),K("ড","৩"),K("প","৪"),K("ট","৫"),K("চ","৬"),K("জ","৭"),K("হ","৮"),K("গ","৯"),K("ড়","০")],
+  [SPACER,K("ৃ","ঐ"),K("ু","উ"),K("ি","ই"),K("ব","ভ"),K("্","◌়"),K("া","আ"),K("ক","খ"),K("ত","ৎ"),K("দ","ধ"),SPACER],
+  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("ঁ","◌ঃ"),K("ো","ও"),K("ে","এ"),K("র","র‍্য"),K("ন","ণ"),K("স","ষ"),K("ম","শ"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+  bottomRow("?১২৩","National","।")
+ ],
+ phonetic: [
+  [K("q","1"),K("w","2"),K("e","3"),K("r","4"),K("t","5"),K("y","6"),K("u","7"),K("i","8"),K("o","9"),K("p","0")],
+  [SPACER,K("a","@"),K("s","#"),K("d","৳"),K("f","¯"),K("g","&"),K("h","-"),K("j","+"),K("k","("),K("l",")"),SPACER],
+  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("z","*"),K("x","\""),K("c","'"),K("v","◌ঃ"),K("b",";"),K("n","!"),K("m","?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+  bottomRow("?১২৩","EN • BN","।")
+ ],
+ english: [
+  [K("q","1"),K("w","2"),K("e","3"),K("r","4"),K("t","5"),K("y","6"),K("u","7"),K("i","8"),K("o","9"),K("p","0")],
+  [SPACER,K("a","@"),K("s","#"),K("d","$"),K("f","¯"),K("g","&"),K("h","-"),K("j","+"),K("k","("),K("l",")"),SPACER],
+  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("z","*"),K("x","\""),K("c","'"),K("v",":"),K("b",";"),K("n","!"),K("m","?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+  bottomRow("?123","English",".")
+ ],
+ symbols: [
+  [K("%"),K("\\"),K("|"),K("="),K("["),K("]"),K("<"),K(">"),K("{"),K("}")],
+  [K("@"),K("#"),K("$"),K("_"),K("&"),K("-"),K("+"),K("("),K(")"),K("/")],
+  [F("=\\<","noop",15,"wide"),K("*"),K("\""),K("'"),K(":"),K(";"),K("!"),K("?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+  [F("অ","letters",1.49,"sym wide"),F(",","char",0.92,"comma"),
+   {t:"globe",f:true,a:"globe",w:0.92,cls:"globe"},
+   {t:"National",a:"space",w:4.19,cls:"space"},
+   F("।","char",0.92,"period"),
+   {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}]
+ ]
+};
+
+var SUGGESTIONS = {
+ bangla:["আমি","<b>বাংলা</b>","লিখছি"],
+ phonetic:["ami","<b>বাংলা</b>","likhchi"],
+ english:["hello","<b>Lipik</b>","thanks"],
+ symbols:["১২৩","<b>৳৫০০</b>","২০২৬"]
+};
+
+/* ---------------- state ---------------- */
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+var state = {
+  name:PRESETS[0].name, author:"", style:PRESETS[0].style,
+  colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
+  painted:{}
+};
+/* background image lives outside undo history (it can be up to 1 MB) */
+var BG_MAX_BYTES = 1024 * 1024;
+var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:88, zoom:100, posX:50, posY:50 };
+var board = "bangla", prevBoard = "bangla", shifted = false;
+/* day/night variants: colours only; background photo is shared by both */
+var variantSlots = { day:null, night:null };
+var editingVariant = "day";
+function currentVariantData(){
+  return { colors:clone(state.colors), gradient:state.gradient, angle:state.angle, painted:clone(state.painted) };
+}
+function loadVariantData(v){
+  state.colors = clone(v.colors); state.gradient = v.gradient; state.angle = v.angle; state.painted = clone(v.painted);
+}
+function syncVariantSeg(){
+  Array.prototype.forEach.call($("variantSeg").children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.variant === editingVariant ? "true" : "false");
+  });
+}
+function switchVariant(to){
+  if(to === editingVariant) return;
+  variantSlots[editingVariant] = currentVariantData();
+  editingVariant = to;
+  if(variantSlots[to]) loadVariantData(variantSlots[to]);
+  else if(to === "night"){
+    /* first night variant starts as a darkened copy of day */
+    var c = clone(state.colors);
+    ["board","board2","key","func"].forEach(function(k){ c[k] = adjustLum(c[k], -0.32); });
+    c.text = adjustLum(c.text, 0.55); c.hint = adjustLum(c.hint, 0.25);
+    loadVariantData({ colors:c, gradient:state.gradient, angle:state.angle, painted:clone(state.painted) });
+  }
+  syncVariantSeg(); syncAll(); renderKeys(); pulsePreview();
+}
+var paintMode = false, typedText = "";
+var history = [];
+
+var kb = $("kb"), keysEl = $("keys"), stripEl = $("strip"), typedEl = $("typed");
+
+function toast(msg){
+  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+function prefersReduced(){
+  return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
+}
+function pulsePreview(){
+  if(prefersReduced() || !kb.animate) return;
+  kb.animate([{transform:"scale(.992)"},{transform:"scale(1)"}],
+    {duration:340, easing:"cubic-bezier(.22,1,.36,1)"});
+}
+/* soft tap ripple on page controls (never on keyboard keys) */
+document.addEventListener("pointerdown", function(e){
+  if(prefersReduced()) return;
+  var el = e.target.closest && e.target.closest(".btn,.chip,.step,.mini-btn,.undo-pill,.seg button,.preset,.harmony");
+  if(!el || el.disabled) return;
+  var r = el.getBoundingClientRect(), size = Math.max(r.width, r.height);
+  var ink = document.createElement("span"); ink.className = "ripple";
+  ink.style.width = ink.style.height = size + "px";
+  ink.style.left = (e.clientX - r.left - size/2) + "px";
+  ink.style.top = (e.clientY - r.top - size/2) + "px";
+  el.appendChild(ink);
+  setTimeout(function(){ ink.remove(); }, 600);
+});
+function snapshot(){
+  history.push(JSON.stringify({state:state, slots:variantSlots, editing:editingVariant}));
+  if(history.length > 40) history.shift();
+  $("undoBtn").disabled = false;
+}
+function luminance(hex){
+  var n = parseInt(hex.slice(1),16);
+  var r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+  return (0.299*r + 0.587*g + 0.114*b)/255;
+}
+function contrastInk(hex){ return luminance(hex) > 0.62 ? "#191919" : "#ffffff"; }
+function adjustLum(hex, amt){
+  var n = parseInt(hex.slice(1),16);
+  var r=((n>>16)&255)/255, g=((n>>8)&255)/255, b=(n&255)/255;
+  var mx=Math.max(r,g,b), mn=Math.min(r,g,b), l=(mx+mn)/2, h=0, sat=0;
+  if(mx!==mn){
+    var d=mx-mn;
+    sat = l>0.5 ? d/(2-mx-mn) : d/(mx+mn);
+    if(mx===r) h=((g-b)/d)%6; else if(mx===g) h=(b-r)/d+2; else h=(r-g)/d+4;
+    h*=60; if(h<0) h+=360;
+  }
+  l=Math.min(1,Math.max(0,l+amt));
+  var c=(1-Math.abs(2*l-1))*sat, x=c*(1-Math.abs((h/60)%2-1)), m=l-c/2, rp,gp,bp;
+  if(h<60){rp=c;gp=x;bp=0;} else if(h<120){rp=x;gp=c;bp=0;}
+  else if(h<180){rp=0;gp=c;bp=x;} else if(h<240){rp=0;gp=x;bp=c;}
+  else if(h<300){rp=x;gp=0;bp=c;} else {rp=c;gp=0;bp=x;}
+  function to(v){ return Math.round((v+m)*255).toString(16).padStart(2,"0"); }
+  return "#" + to(rp) + to(gp) + to(bp);
+}
+function adjustedColor(hex){
+  var n = parseInt(hex.slice(1),16);
+  var r=(n>>16)&255, g=(n>>8)&255, b=n&255;
+  var dark = r*r*0.241 + g*g*0.691 + b*b*0.068 < 2500;
+  if(!dark) return adjustLum(hex,-0.06);
+  return adjustLum(hex,(r<20 && g<15 && b<25) ? 0.09 : 0.06);
+}
+function hexToRgba(hex, alpha){
+  var n = parseInt(hex.slice(1),16);
+  return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + alpha + ")";
+}
+
+/* ---------------- render ---------------- */
+function applyVars(){
+  var c = state.colors;
+  kb.style.setProperty("--key", c.key);
+  kb.style.setProperty("--func", c.func);
+  kb.style.setProperty("--ktext", c.text);
+  kb.style.setProperty("--hint", c.hint);
+  kb.style.setProperty("--kaccent", c.accent);
+  kb.style.setProperty("--kshadow", c.shadow);
+  kb.style.setProperty("--kborder", c.border);
+  var keyAlpha = bg.dataUrl ? bg.keyOpacity / 100 : 1;
+  kb.style.setProperty("--keybg", hexToRgba(c.key, keyAlpha));
+  kb.style.setProperty("--funcbg", hexToRgba(c.func, keyAlpha));
+  kb.style.setProperty("--accentbg", hexToRgba(c.accent, keyAlpha));
+  /* strip + pressed faces use the app's adjusted-colour rule;
+     the strip is transparent over a background photo */
+  kb.style.setProperty("--strip", bg.dataUrl ? "transparent" : adjustedColor(c.board));
+  kb.style.setProperty("--strip-text",
+    contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board));
+  kb.style.setProperty("--key-pressed", adjustedColor(c.key));
+  kb.style.setProperty("--func-pressed", adjustedColor(c.func));
+  kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
+  kb.style.setProperty("--hint-weight",
+    (state.style === "mechanical" && luminance(c.board) > 0.55) ? "400" : "700");
+  kb.style.background = state.gradient
+    ? "linear-gradient(" + state.angle + "deg," + c.board + "," + c.board2 + ")"
+    : c.board;
+  kb.className = "kb style-" + state.style + (paintMode ? " painting" : "");
+  $("currentName").textContent = displayThemeName(state.name || t("myTheme"));
+  $("currentStyle").textContent = styleName(state.style);
+  updateContrast(); updateExportSummary();
+}
+
+function keyId(rowIdx, key){ return board + ":" + rowIdx + ":" + key.t; }
+
+function renderKeys(animateRows){
+  keysEl.innerHTML = "";
+  LAYOUTS[board].forEach(function(row, ri){
+    var rowEl = document.createElement("div");
+    rowEl.className = "krow" + (ri === LAYOUTS[board].length - 1 ? " bottom" : "");
+    if(animateRows && !prefersReduced()){
+      rowEl.classList.add("row-in");
+      rowEl.style.animationDelay = (ri * 30) + "ms";
+    }
+    row.forEach(function(key){
+      if(key.spacer){
+        var fill = document.createElement("div");
+        fill.className = "kfill"; fill.setAttribute("aria-hidden","true");
+        rowEl.appendChild(fill);
+        return;
+      }
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "key";
+      if(key.f) b.classList.add("func");
+      if(key.cls) key.cls.split(" ").forEach(function(c){ b.classList.add(c); });
+      b.style.flexGrow = key.w || 10;
+      var kid = keyId(ri, key);
+      b.dataset.kid = kid;
+      var label = key.t;
+      /* symbols board bottom row follows the board it came from */
+      if(board === "symbols" && ri === LAYOUTS[board].length - 1){
+        var meta = BOARD_META[prevBoard] || BOARD_META.bangla;
+        if(key.cls.indexOf("sym") >= 0) label = prevBoard === "english" ? "ABC" : "অ";
+        else if(key.cls === "space") label = meta.space;
+        else if(key.cls === "period") label = meta.period;
+      }
+      if(ICONS[key.t]) b.innerHTML = ICONS[key.t];
+      else {
+        var shown = label;
+        if(shifted && board === "bangla" && key.h) shown = key.h.replace("◌","");
+        else if(shifted && board !== "bangla" && label.length === 1) shown = label.toUpperCase();
+        var lb = document.createElement("span");
+        if(Array.from(shown).length > 2 && key.cls !== "space") lb.className = "lbl-x";
+        /* a lone vowel sign / combining mark takes an invisible base
+           so it draws as the bare sign, like the app board, instead
+           of with a dotted placeholder circle */
+        if(/^[\u0981-\u0983\u09BC\u09BE-\u09CC\u09CD\u09D7]$/.test(shown)){
+          shown = "\u00A0" + shown;
+          lb.style.transform = "translateX(-.14em)";
+        }
+        lb.textContent = shown;
+        b.appendChild(lb);
+      }
+      if(key.h){
+        var h = document.createElement("span"); h.className = "hint"; h.textContent = key.h;
+        b.appendChild(h);
+      }
+      if(state.painted[kid]){
+        b.classList.add("painted");
+        b.style.background = hexToRgba(state.painted[kid], bg.dataUrl ? bg.keyOpacity/100 : 1);
+        b.style.color = contrastInk(state.painted[kid]);
+        var hintEl = b.querySelector(".hint");
+        if(hintEl) hintEl.style.color = contrastInk(state.painted[kid]);
+      }
+      b.setAttribute("aria-label", label);
+      b.addEventListener("click", function(){ onKey(key, kid); });
+      rowEl.appendChild(b);
+    });
+    keysEl.appendChild(rowEl);
+  });
+  stripEl.innerHTML = SUGGESTIONS[board].map(function(s){ return "<div>" + s + "</div>"; }).join("");
+  if(animateRows && !prefersReduced()){
+    stripEl.classList.remove("row-in"); void stripEl.offsetWidth; stripEl.classList.add("row-in");
+  }
+  Array.prototype.forEach.call(stripEl.children, function(el){
+    el.addEventListener("click", function(){
+      typedText += el.textContent + " "; renderTyped();
+    });
+  });
+  applyVars();
+}
+
+function renderTyped(){
+  if(!typedText){
+    typedEl.innerHTML = '<span class="ph"></span><span class="caret"></span>';
+    typedEl.querySelector(".ph").textContent = t("typedPh");
+  } else {
+    typedEl.textContent = typedText;
+    var c = document.createElement("span"); c.className = "caret";
+    typedEl.appendChild(c);
+  }
+}
+
+function onKey(key, kid){
+  if(paintMode){
+    var color = $("paintColor").value.toLowerCase();
+    if(state.painted[kid] === color) delete state.painted[kid];
+    else state.painted[kid] = color;
+    renderKeys(); syncPaintUI();
+    return;
+  }
+  var a = key.a;
+  if(a === "back"){
+    var chars = Array.from(typedText); chars.pop(); typedText = chars.join("");
+  } else if(a === "space"){ typedText += " "; }
+  else if(a === "enter"){ typedText += "\n"; }
+  else if(a === "shift"){ shifted = !shifted; renderKeys(); return; }
+  else if(a === "globe"){
+    var order = ["bangla","phonetic","english"];
+    var next = order[(order.indexOf(board) + 1) % order.length];
+    setBoard(next); return;
+  }
+  else if(a === "symbols"){ prevBoard = board; setBoard("symbols", true); return; }
+  else if(a === "letters"){ setBoard(prevBoard); return; }
+  else if(a === "noop"){ return; }
+  else {
+    var ch = key.t;
+    if(shifted && ch.length === 1) ch = ch.toUpperCase();
+    typedText += ch;
+    if(shifted){ shifted = false; renderKeys(); }
+  }
+  renderTyped();
+}
+
+function setBoard(b, keepTabs){
+  board = b; shifted = false;
+  if(!keepTabs){
+    Array.prototype.forEach.call($("boardTabs").children, function(btn){
+      btn.setAttribute("aria-pressed", btn.dataset.board === b ? "true" : "false");
+    });
+  }
+  renderKeys(true);
+}
+
+
+
+/* ---------------- contrast + harmony + guide ---------------- */
+function relLum(hex){
+  var n = parseInt(hex.slice(1),16);
+  function ch(v){ v/=255; return v<=0.03928 ? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }
+  return 0.2126*ch((n>>16)&255) + 0.7152*ch((n>>8)&255) + 0.0722*ch(n&255);
+}
+function contrastRatio(a,b){
+  var l1=relLum(a), l2=relLum(b);
+  return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
+}
+var contrastBad = false;
+function updateContrast(){
+  var c = state.colors;
+  var worst = Math.min(contrastRatio(c.text,c.key), contrastRatio(c.text,c.func));
+  var bar = $("contrastBar"), txt = $("contrastText"), fix = $("contrastFix");
+  if(worst < 3){
+    contrastBad = true;
+    bar.classList.add("warn"); fix.classList.remove("hidden");
+    txt.textContent = t("contrastWarnStrong");
+  } else if(worst < 4.5){
+    contrastBad = true;
+    bar.classList.add("warn"); fix.classList.remove("hidden");
+    txt.textContent = t("contrastWarnSoft");
+  } else {
+    contrastBad = false;
+    bar.classList.remove("warn"); fix.classList.add("hidden");
+    txt.textContent = t("contrastOk");
+  }
+}
+$("contrastFix").addEventListener("click", function(){
+  snapshot();
+  var c = state.colors;
+  var dark = "#141414", light = "#ffffff";
+  var pick = function(bg){ return contrastRatio(dark,bg) >= contrastRatio(light,bg) ? dark : light; };
+  c.text = pick(c.key);
+  c.hint = luminance(c.key) > 0.55 ? "#5a5a5a" : "#c9c9c9";
+  markCustom(); syncColorRows(); applyVars();
+  toast(t("contrastFixed"));
+});
+function updateExportSummary(){
+  var el = $("exportSummary"); if(!el) return;
+  var parts = [
+    tf("summaryTheme", {name: displayThemeName(state.name || t("myTheme"))}),
+    tf("summaryStyled", {style: styleName(state.style)}),
+    bg.dataUrl ? tf("summaryPhoto", {kb: numStr(Math.max(1,Math.round(bg.bytes/1024)))}) : t("summaryNoPhoto"),
+    contrastBad ? t("summaryTextWarn") : t("summaryTextOk")
+  ];
+  var painted = Object.keys(state.painted).length;
+  if(painted) parts.push(tf("summaryPainted", {n: numStr(painted)}));
+  el.innerHTML = parts.map(function(p){
+    var s=document.createElement("span"); s.textContent=p; return s.outerHTML;
+  }).join("");
+}
+function hexHue(hex){
+  var n=parseInt(hex.slice(1),16), r=((n>>16)&255)/255, g=((n>>8)&255)/255, b=(n&255)/255;
+  var mx=Math.max(r,g,b), mn=Math.min(r,g,b), d=mx-mn;
+  if(!d) return 150;
+  var h = mx===r ? ((g-b)/d)%6 : mx===g ? (b-r)/d+2 : (r-g)/d+4;
+  return ((h*60)+360)%360;
+}
+function harmonyPalette(boardH, accentH, dark, sat){
+  boardH=((boardH%360)+360)%360; accentH=((accentH%360)+360)%360;
+  if(dark) return {
+    board:hsl(boardH,sat,13), board2:hsl(boardH+22,sat+4,9),
+    key:hsl(boardH,Math.max(12,sat-16),21), func:hsl(boardH,sat-6,16),
+    text:hsl(boardH,28,93), hint:hsl(boardH,16,63),
+    accent:hsl(accentH,78,58), shadow:hsl(accentH,68,34), border:hsl(boardH,28,6)};
+  return {
+    board:hsl(boardH,sat+24,88), board2:hsl(boardH+26,sat+18,80),
+    key:hsl(boardH,42,97), func:hsl(boardH,44,89),
+    text:hsl(boardH,34,16), hint:hsl(boardH,20,46),
+    accent:hsl(accentH,74,46), shadow:hsl(accentH,60,60), border:hsl(boardH,28,32)};
+}
+var harmonySeed = null;
+function renderHarmonies(animateCards){
+  var grid = $("harmonyGrid"); if(!grid) return;
+  var base = harmonySeed !== null ? harmonySeed : hexHue(state.colors.accent);
+  var dark = luminance(state.colors.board) < 0.42;
+  var hNames = t("harmonyNames");
+  var variants = [
+    {name:hNames[0], colors:harmonyPalette(base-42, base, dark, 38)},
+    {name:hNames[1], colors:harmonyPalette(base+180, base, dark, 34)},
+    {name:hNames[2], colors:harmonyPalette(base+120, base+240, dark, 36)},
+    {name:hNames[3], colors:harmonyPalette(base, base+24, dark, 18)}
+  ];
+  grid.innerHTML = "";
+  variants.forEach(function(v, vi){
+    var c=v.colors, b=document.createElement("button");
+    b.type="button"; b.className="harmony";
+    if(animateCards && !prefersReduced()){
+      b.classList.add("card-in");
+      b.style.animationDelay = (vi * 45) + "ms";
+    }
+    b.style.background="linear-gradient(140deg,"+c.board+","+c.board2+")";
+    b.style.color = luminance(c.board) > 0.55 ? "#1b2420" : "#f4f7f4";
+    b.innerHTML='<span class="hname"></span><span class="dots"><i style="background:'+c.key+
+      '"></i><i style="background:'+c.func+'"></i><i style="background:'+c.accent+
+      '"></i><i style="background:'+c.shadow+'"></i></span>';
+    b.querySelector(".hname").textContent=v.name;
+    b.setAttribute("aria-label", tf("harmonyAria", {name: v.name}));
+    b.addEventListener("click", function(){
+      snapshot();
+      state.colors = clone(c); state.gradient = true;
+      harmonySeed = null; markCustom(); syncAll(); renderKeys(); pulsePreview();
+      toast(tf("harmonyApplied", {name: v.name}));
+    });
+    grid.appendChild(b);
+  });
+}
+$("harmonyRefresh").addEventListener("click", function(){
+  harmonySeed = Math.floor(Math.random()*360);
+  renderHarmonies(true);
+  toast(t("harmonyNew"));
+});
+/* step guide navigation */
+function goStep(id){
+  var el=$(id); if(!el) return;
+  el.scrollIntoView({behavior: prefersReduced() ? "auto" : "smooth", block:"start"});
+  Array.prototype.forEach.call(document.querySelectorAll(".step"), function(s){
+    s.classList.toggle("active", s.dataset.target===id);
+  });
+}
+Array.prototype.forEach.call(document.querySelectorAll(".step,.next-link"), function(el){
+  el.addEventListener("click", function(){ goStep(el.dataset.target); });
+});
+if("IntersectionObserver" in window){
+  var stepObs = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        Array.prototype.forEach.call(document.querySelectorAll(".step"), function(s){
+          s.classList.toggle("active", s.dataset.target===en.target.id);
+        });
+      }
+    });
+  }, {rootMargin:"-30% 0px -55% 0px"});
+  ["step-preset","step-colors","step-bg","step-export"].forEach(function(id){
+    var el=$(id); if(el) stepObs.observe(el);
+  });
+}
+document.addEventListener("keydown", function(e){
+  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z" &&
+     !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    e.preventDefault(); $("undoBtn").click();
+  }
+});
+
+/* ---------------- presets ---------------- */
+var activePresetIdx = 0, presetFilter = "all";
+function renderPresets(animateCards){
+  var grid = $("presetGrid"); grid.innerHTML = ""; var shown = 0;
+  PRESETS.forEach(function(p, pi){
+    if(presetFilter === "light" && p.tag !== "light") return;
+    if(presetFilter === "dark" && p.tag !== "dark") return;
+    if(presetFilter === "mechanical" && p.style !== "mechanical") return;
+    var c = p.colors;
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "preset" + (pi === activePresetIdx ? " active" : "");
+    if(animateCards && !prefersReduced()){
+      b.classList.add("card-in");
+      b.style.animationDelay = (Math.min(shown, 8) * 35) + "ms";
+    }
+    shown++;
+    b.style.background = p.gradient
+      ? "linear-gradient(" + p.angle + "deg," + c.board + "," + c.board2 + ")" : c.board;
+    b.style.color = luminance(c.board) > 0.55 ? "#1b2420" : "#f4f7f4";
+    b.innerHTML =
+      '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>' +
+      '<span class="pname"></span><span class="ptag">' + styleName(p.style) + '</span>' +
+      '<span class="dots"><i style="background:' + c.key + '"></i><i style="background:' + c.func +
+      '"></i><i style="background:' + c.accent + '"></i><i style="background:' + c.shadow + '"></i></span>';
+    b.querySelector(".pname").textContent = displayPresetName(p);
+    b.addEventListener("click", function(){
+      snapshot();
+      state.name = displayPresetName(p); state.style = p.style;
+      state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
+      state.painted = {};
+      variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
+      clearBg();
+      activePresetIdx = pi;
+      syncAll(); renderKeys(); pulsePreview();
+      toast(tf("presetApplied", {name: displayPresetName(p)}));
+    });
+    grid.appendChild(b);
+  });
+}
+$("filterChips").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip"); if(!btn) return;
+  presetFilter = btn.dataset.filter;
+  Array.prototype.forEach.call(this.children, function(c){
+    c.setAttribute("aria-pressed", c === btn ? "true" : "false");
+  });
+  renderPresets(true);
+});
+
+/* ---------------- colour controls ---------------- */
+var colorInputs = {};
+function renderColorRows(){
+  var wrap = $("colorRows"); wrap.innerHTML = ""; colorInputs = {};
+  COLOR_FIELDS.forEach(function(f){
+    var row = document.createElement("div"); row.className = "color-row";
+    row.dataset.field = f.key;
+    var fLabel = lang === "en" ? f.en : f.bn;
+    var fHint = lang === "en" ? f.hintEn : f.hint;
+    row.innerHTML =
+      '<div class="clabel"><b></b><span></span></div>' +
+      '<input class="hex" type="text" maxlength="7" spellcheck="false" />' +
+      '<label class="swatch"><input type="color" /></label>';
+    row.querySelector(".clabel b").textContent = fLabel;
+    row.querySelector(".clabel span").textContent = fHint;
+    row.querySelector(".hex").setAttribute("aria-label", tf("colorHexAria", {name: fLabel}));
+    row.querySelector('input[type="color"]').setAttribute("aria-label", tf("colorPickAria", {name: fLabel}));
+    var hex = row.querySelector(".hex"), picker = row.querySelector('input[type="color"]');
+    colorInputs[f.key] = {hex:hex, picker:picker, row:row};
+    picker.addEventListener("input", function(){
+      state.colors[f.key] = picker.value.toLowerCase();
+      hex.value = picker.value.toUpperCase();
+      markCustom(); applyVars();
+    });
+    picker.addEventListener("change", function(){ snapshotBefore(); });
+    hex.addEventListener("change", function(){
+      var v = hex.value.trim();
+      if(v[0] !== "#") v = "#" + v;
+      if(/^#[0-9a-fA-F]{6}$/.test(v)){
+        snapshot();
+        state.colors[f.key] = v.toLowerCase();
+        picker.value = v; hex.value = v.toUpperCase();
+        markCustom(); applyVars();
+      } else { hex.value = state.colors[f.key].toUpperCase(); toast(t("hexError")); }
+    });
+    wrap.appendChild(row);
+  });
+}
+/* colour pickers stream 'input' then one 'change': keep one undo step per pick */
+var prePickState = null;
+function snapshotBefore(){
+  if(prePickState){ history.push(prePickState); if(history.length > 40) history.shift();
+    $("undoBtn").disabled = false; prePickState = null; }
+}
+document.addEventListener("pointerdown", function(e){
+  if(e.target.matches && e.target.matches('.swatch input[type="color"]'))
+    prePickState = JSON.stringify({state:state, slots:variantSlots, editing:editingVariant});
+}, true);
+
+function markCustom(){
+  if(activePresetIdx !== null){ activePresetIdx = null; renderPresets(); }
+  if(state.name && PRESETS.some(function(p){ return p.name === state.name; })){
+    /* keep name; user may rename below */
+  }
+}
+function syncColorRows(){
+  COLOR_FIELDS.forEach(function(f){
+    var c = colorInputs[f.key]; if(!c) return;
+    c.picker.value = state.colors[f.key];
+    c.hex.value = state.colors[f.key].toUpperCase();
+    if(f.key === "board2") c.row.classList.toggle("hidden", !state.gradient);
+  });
+  $("gradToggle").setAttribute("aria-pressed", state.gradient ? "true" : "false");
+  $("angleRow").classList.toggle("hidden", !state.gradient);
+  $("angleRange").value = state.angle;
+  $("angleVal").textContent = state.angle + "°";
+}
+
+/* ---------------- style + sliders ---------------- */
+$("variantSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  snapshot(); switchVariant(btn.dataset.variant);
+});
+$("styleSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  if(state.style === btn.dataset.style) return;
+  snapshot(); state.style = btn.dataset.style; syncStyleSeg(); applyVars();
+});
+function syncStyleSeg(){
+  Array.prototype.forEach.call($("styleSeg").children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.style === state.style ? "true" : "false");
+  });
+}
+function bindSlider(id, valId, get, set, fmt){
+  var el = $(id);
+  el.addEventListener("input", function(){ set(parseFloat(el.value)); $(valId).textContent = fmt(get()); applyVars(); });
+  el.addEventListener("change", function(){ /* undo step already taken on pointerdown below */ });
+  el.addEventListener("pointerdown", function(){ snapshot(); });
+}
+bindSlider("angleRange","angleVal",function(){return state.angle;},function(v){state.angle=v;},function(v){return v+"°";});
+
+$("gradToggle").addEventListener("click", function(){
+  snapshot(); state.gradient = !state.gradient; syncColorRows(); applyVars();
+});
+
+/* ---------------- board tabs ---------------- */
+$("boardTabs").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  setBoard(btn.dataset.board);
+});
+
+/* ---------------- paint ---------------- */
+function syncPaintUI(){
+  var n = Object.keys(state.painted).length;
+  $("paintCount").textContent = n ? tf(n === 1 ? "paintCountOne" : "paintCount", {n: numStr(n)}) : t("paintNone");
+  $("paintClear").disabled = !n;
+}
+$("paintToggle").addEventListener("click", function(){
+  paintMode = !paintMode;
+  this.setAttribute("aria-pressed", paintMode ? "true" : "false");
+  applyVars();
+  toast(paintMode ? t("paintOn") : t("paintOff"));
+});
+$("paintClear").addEventListener("click", function(){
+  snapshot(); state.painted = {}; renderKeys(); syncPaintUI();
+});
+
+/* ---------------- background image ---------------- */
+function applyBg(){
+  var img = $("bgimg");
+  if(bg.dataUrl){
+    img.style.backgroundImage = "url(" + bg.dataUrl + ")";
+    img.style.opacity = bg.opacity / 100;
+    img.style.backgroundSize = bg.zoom <= 100 ? "cover" : bg.zoom + "% auto";
+    img.style.backgroundPosition = bg.posX + "% " + bg.posY + "%";
+  } else {
+    img.style.backgroundImage = ""; img.style.opacity = 0;
+  }
+  applyVars();
+}
+function syncBgUI(){
+  var has = !!bg.dataUrl;
+  $("bgRemove").classList.toggle("hidden", !has);
+  $("bgControls").classList.toggle("hidden", !has);
+  $("bgOpacity").value = bg.opacity;   $("bgOpacityVal").textContent = bg.opacity + "%";
+  $("keyOpacity").value = bg.keyOpacity; $("keyOpacityVal").textContent = bg.keyOpacity + "%";
+  $("bgZoom").value = bg.zoom;         $("bgZoomVal").textContent = bg.zoom + "%";
+  $("bgPosX").value = bg.posX;         $("bgPosXVal").textContent = bg.posX + "%";
+  $("bgPosY").value = bg.posY;         $("bgPosYVal").textContent = bg.posY + "%";
+  $("bgSizeNote").textContent = has
+    ? tf("bgSizeNote", {kb: numStr(Math.max(1, Math.round(bg.bytes / 1024)))})
+    : "";
+}
+function clearBg(){
+  bg.dataUrl = null; bg.bytes = 0;
+  bg.opacity = 55; bg.keyOpacity = 88; bg.zoom = 100; bg.posX = 50; bg.posY = 50;
+  syncBgUI(); applyBg();
+}
+$("bgPick").addEventListener("click", function(){ $("bgFile").click(); });
+$("bgFile").addEventListener("change", function(){
+  var file = this.files && this.files[0]; this.value = "";
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast(t("chooseImage")); return; }
+  var url = URL.createObjectURL(file);
+  var image = new Image();
+  image.onload = function(){
+    URL.revokeObjectURL(url);
+    var w = image.naturalWidth, h = image.naturalHeight;
+    if(!w || !h || w > 12000 || h > 12000){ toast(t("imageBad")); return; }
+    /* downscale dimensions to keyboard needs, then compress until <= 1 MB */
+    var scale = Math.min(1, 1600 / w, 1200 / h);
+    var dataUrl = null, bytes = 0;
+    for(var attempt = 0; attempt < 24; attempt++){
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var canvas = document.createElement("canvas");
+      canvas.width = cw; canvas.height = ch;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = state.colors.board; ctx.fillRect(0, 0, cw, ch);
+      ctx.drawImage(image, 0, 0, cw, ch);
+      var quality = Math.max(0.45, 0.9 - attempt * 0.06);
+      dataUrl = canvas.toDataURL("image/jpeg", quality);
+      bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+      if(bytes <= BG_MAX_BYTES) break;
+      scale *= 0.85;
+    }
+    if(bytes > BG_MAX_BYTES){ toast(t("imageTooBig")); return; }
+    bg.dataUrl = dataUrl; bg.bytes = bytes;
+    bg.zoom = 100; bg.posX = 50; bg.posY = 50;
+    syncBgUI(); applyBg(); renderKeys();
+    toast(tf("imageSet", {kb: numStr(Math.max(1, Math.round(bytes / 1024)))}));
+  };
+  image.onerror = function(){ URL.revokeObjectURL(url); toast(t("imageOpenError")); };
+  image.src = url;
+});
+$("bgRemove").addEventListener("click", function(){ clearBg(); renderKeys(); });
+function bindBgSlider(id, valId, prop, rerender){
+  $(id).addEventListener("input", function(){
+    bg[prop] = parseFloat(this.value);
+    $(valId).textContent = this.value + "%";
+    applyBg();
+    if(rerender) renderKeys();
+  });
+}
+bindBgSlider("bgOpacity", "bgOpacityVal", "opacity", false);
+bindBgSlider("keyOpacity", "keyOpacityVal", "keyOpacity", true);
+bindBgSlider("bgZoom", "bgZoomVal", "zoom", false);
+bindBgSlider("bgPosX", "bgPosXVal", "posX", false);
+bindBgSlider("bgPosY", "bgPosYVal", "posY", false);
+
+/* ---------------- shuffle / reset / undo ---------------- */
+function hsl(h,s,l){
+  s/=100; l/=100;
+  var k=function(n){ return (n + h/30) % 12; };
+  var a=s*Math.min(l,1-l);
+  var f=function(n){ return l - a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1))); };
+  var to=function(x){ return Math.round(x*255).toString(16).padStart(2,"0"); };
+  return "#" + to(f(0)) + to(f(8)) + to(f(4));
+}
+$("shuffleBtn").addEventListener("click", function(){
+  snapshot();
+  var h = Math.floor(Math.random()*360);
+  var dark = Math.random() < 0.5;
+  var accentH = (h + 40 + Math.floor(Math.random()*80)) % 360;
+  if(dark){
+    state.colors = {
+      board:hsl(h,38,13), board2:hsl((h+24)%360,42,9),
+      key:hsl(h,20,20), func:hsl(h,30,16),
+      text:hsl(h,30,93), hint:hsl(h,18,62),
+      accent:hsl(accentH,78,58), shadow:hsl(accentH,70,34), border:hsl(h,30,6)
+    };
+  } else {
+    state.colors = {
+      board:hsl(h,62,88), board2:hsl((h+30)%360,58,80),
+      key:hsl(h,45,97), func:hsl(h,48,89),
+      text:hsl(h,32,16), hint:hsl(h,20,46),
+      accent:hsl(accentH,74,46), shadow:hsl(accentH,62,60), border:hsl(h,28,30)
+    };
+  }
+  state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
+  state.painted = {}; state.name = t("shuffleTheme");
+  activePresetIdx = null;
+  syncAll(); renderKeys(); pulsePreview();
+  toast(t("shuffleToast"));
+});
+$("resetBtn").addEventListener("click", function(){
+  snapshot();
+  var p = PRESETS[0];
+  state = { name:displayPresetName(p), author:state.author, style:p.style, colors:clone(p.colors),
+    gradient:p.gradient, angle:p.angle, painted:{} };
+  variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
+  clearBg();
+  activePresetIdx = 0;
+  syncAll(); renderKeys(); pulsePreview();
+  toast(tf("resetToast", {name: displayPresetName(p)}));
+});
+$("undoBtn").addEventListener("click", function(){
+  if(!history.length) return;
+  var snap = JSON.parse(history.pop());
+  if(snap && snap.state){ state = snap.state; variantSlots = snap.slots || {day:null,night:null}; editingVariant = snap.editing || "day"; }
+  else state = snap;
+  syncVariantSeg();
+  this.disabled = !history.length;
+  activePresetIdx = null;
+  PRESETS.forEach(function(p, pi){
+    if(state.name === p.name || state.name === p.nameBn || state.name === p.nameEn) activePresetIdx = pi;
+  });
+  syncAll(); renderKeys();
+});
+
+/* ---------------- export / import ---------------- */
+function themeJSON(){
+  variantSlots[editingVariant] = currentVariantData();
+  var day = variantSlots.day || currentVariantData();
+  return {
+    format:"lipik-theme", schemaVersion:1,
+    name:state.name || t("myTheme"), author:state.author || "",
+    suggestedStyle:state.style, colors:clone(day.colors),
+    gradient:day.gradient, angle:day.angle,
+    painted:clone(day.painted),
+    variants:{ day:clone(day), night: variantSlots.night ? clone(variantSlots.night) : null },
+    background: bg.dataUrl ? {
+      dataUrl:bg.dataUrl, opacity:bg.opacity, keyOpacity:bg.keyOpacity,
+      zoom:bg.zoom, posX:bg.posX, posY:bg.posY
+    } : null
+  };
+}
+$("themeName").addEventListener("input", function(){ state.name = this.value; applyVars(); });
+$("author").addEventListener("input", function(){ state.author = this.value; });
+
+$("exportBtn").addEventListener("click", function(){
+  var data = JSON.stringify(themeJSON(), null, 2);
+  var blob = new Blob([data], {type:"application/json"});
+  var a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = (state.name || "lipik-theme").replace(/[^\w\u0980-\u09FF-]+/g,"-") + ".lipiktheme";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+  toast(t("exportToast"));
+});
+$("copyBtn").addEventListener("click", function(){
+  var data = JSON.stringify(themeJSON());
+  function done(){ toast(t("copyToast")); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(data).then(done, function(){ fallback(); });
+  } else fallback();
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = data; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand("copy"); done(); }
+    catch(e){ toast(t("copyFail")); }
+    ta.remove();
+  }
+});
+$("importBtn").addEventListener("click", function(){ $("importFile").click(); });
+$("importFile").addEventListener("change", function(){
+  var file = this.files && this.files[0]; this.value = "";
+  if(!file) return;
+  /* 1 MB image cap, base64-inflated, plus room for the colour data */
+  if(file.size > 1600 * 1024){ toast(t("importTooBig")); return; }
+  var reader = new FileReader();
+  reader.onload = function(){
+    try{
+      var d = JSON.parse(reader.result);
+      var hexRe = /^#[0-9a-fA-F]{6}$/;
+      if(!d || typeof d !== "object" || Array.isArray(d)) throw new Error("bad");
+      if(d.format !== undefined && d.format !== "lipik-theme") throw new Error("bad");
+      if(d.schemaVersion !== undefined && (+d.schemaVersion !== 1)) throw new Error("bad version");
+      function validVariant(v){
+        if(!v || typeof v !== "object" || Array.isArray(v)) throw new Error("bad variant");
+        if(!v.colors || typeof v.colors !== "object") throw new Error("bad variant");
+        var vc = {};
+        COLOR_FIELDS.forEach(function(f){
+          if(!hexRe.test(v.colors[f.key] || "")) throw new Error("bad colour");
+          vc[f.key] = v.colors[f.key].toLowerCase();
+        });
+        if(v.gradient !== undefined && typeof v.gradient !== "boolean") throw new Error("bad");
+        var va = v.angle === undefined ? 135 : +v.angle;
+        if(!isFinite(va) || va < 0 || va > 360) throw new Error("bad");
+        var vp = {};
+        if(v.painted !== undefined){
+          if(!v.painted || typeof v.painted !== "object" || Array.isArray(v.painted)) throw new Error("bad");
+          var vk = Object.keys(v.painted);
+          if(vk.length > 200) throw new Error("bad");
+          vk.forEach(function(k){
+            if(k.length > 60 || !hexRe.test(v.painted[k])) throw new Error("bad paint");
+            vp[k] = v.painted[k].toLowerCase();
+          });
+        }
+        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp };
+      }
+      var impDay = null, impNight = null;
+      if(d.variants !== undefined){
+        if(!d.variants || typeof d.variants !== "object" || Array.isArray(d.variants)) throw new Error("bad variants");
+        impDay = validVariant(d.variants.day);
+        impNight = (d.variants.night === null || d.variants.night === undefined) ? null : validVariant(d.variants.night);
+      }
+      if(!d.colors || typeof d.colors !== "object") throw new Error("bad");
+      var colors = {};
+      COLOR_FIELDS.forEach(function(f){
+        if(!hexRe.test(d.colors[f.key] || "")) throw new Error("bad colour");
+        colors[f.key] = d.colors[f.key].toLowerCase();
+      });
+      if(d.gradient !== undefined && typeof d.gradient !== "boolean") throw new Error("bad");
+      var angle = d.angle === undefined ? 135 : +d.angle;
+      if(!isFinite(angle) || angle < 0 || angle > 360) throw new Error("bad");
+      var painted = {};
+      if(d.painted !== undefined){
+        if(!d.painted || typeof d.painted !== "object" || Array.isArray(d.painted)) throw new Error("bad");
+        var keys = Object.keys(d.painted);
+        if(keys.length > 200) throw new Error("bad");
+        keys.forEach(function(k){
+          if(k.length > 60 || !hexRe.test(d.painted[k])) throw new Error("bad paint");
+          painted[k] = d.painted[k].toLowerCase();
+        });
+      }
+      var newBg = null;
+      if(d.background){
+        var b = d.background;
+        if(typeof b !== "object" || typeof b.dataUrl !== "string") throw new Error("bad bg");
+        if(!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/.test(b.dataUrl)) throw new Error("bad bg");
+        var estBytes = Math.round((b.dataUrl.length - b.dataUrl.indexOf(",") - 1) * 3 / 4);
+        if(estBytes > BG_MAX_BYTES) throw new Error("bg too big");
+        function num(v, def, lo, hi){
+          var n = v === undefined ? def : +v;
+          if(!isFinite(n) || n < lo || n > hi) throw new Error("bad bg num");
+          return n;
+        }
+        newBg = { dataUrl:b.dataUrl, bytes:estBytes,
+          opacity:num(b.opacity,55,10,100), keyOpacity:num(b.keyOpacity,88,35,100),
+          zoom:num(b.zoom,100,100,300), posX:num(b.posX,50,0,100), posY:num(b.posY,50,0,100) };
+      }
+      var suggested = ["flat","bordered","rounded","mechanical"].indexOf(d.suggestedStyle || d.style) >= 0
+        ? (d.suggestedStyle || d.style) : null;
+      /* everything validated — only now apply, colours + background only.
+         Style, key shape/size and every app setting stay exactly as they are. */
+      snapshot();
+      if(impDay){
+        variantSlots = { day:impDay, night:impNight }; editingVariant = "day"; syncVariantSeg();
+        colors = impDay.colors; d.gradient = impDay.gradient; angle = impDay.angle; painted = impDay.painted;
+      } else { variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg(); }
+      state.colors = colors;
+      state.name = typeof d.name === "string" && d.name ? d.name.slice(0,40) : t("importedTheme");
+      state.author = typeof d.author === "string" ? d.author.slice(0,40) : "";
+      state.gradient = !!d.gradient;
+      state.angle = angle;
+      state.painted = painted;
+      if(newBg){ bg = newBg; } else { bg.dataUrl = null; bg.bytes = 0; }
+      activePresetIdx = null;
+      syncAll(); renderKeys();
+      toast(tf("importOpened", {name: displayThemeName(state.name)}) +
+        (suggested && suggested !== state.style
+          ? tf("importStyleNote", {style: styleName(suggested)}) : ""));
+    }catch(e){
+      toast(t("importBad"));
+    }
+  };
+  reader.readAsText(file);
+});
+
+/* ---------------- page light / dark ---------------- */
+var pageThemeManual = false;
+function setPageTheme(t, manual){
+  if(manual) pageThemeManual = true;
+  document.documentElement.dataset.theme = t;
+  document.documentElement.style.colorScheme = t;
+  Array.prototype.forEach.call($("themeSeg").children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.pageTheme === t ? "true" : "false");
+  });
+}
+$("themeSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  if(document.documentElement.dataset.theme === btn.dataset.pageTheme) return;
+  setPageTheme(btn.dataset.pageTheme, true);
+  toast(btn.dataset.pageTheme === "light" ? t("lightOn") : t("darkOn"));
+});
+if(window.matchMedia){
+  var schemeMq = matchMedia("(prefers-color-scheme: light)");
+  var onScheme = function(){ if(!pageThemeManual) setPageTheme(schemeMq.matches ? "light" : "dark", false); };
+  if(schemeMq.addEventListener) schemeMq.addEventListener("change", onScheme);
+  else if(schemeMq.addListener) schemeMq.addListener(onScheme);
+}
+setPageTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark", false);
+
+/* ---------------- language switch ---------------- */
+function applyLanguage(next, animate){
+  lang = next;
+  document.documentElement.lang = next;
+  Array.prototype.forEach.call($("langSeg").children, function(b){
+    b.setAttribute("aria-pressed", b.dataset.lang === next ? "true" : "false");
+  });
+  $("langSeg").setAttribute("aria-label", t("langSegAria"));
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function(el){
+    el.textContent = t(el.dataset.i18n);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function(el){
+    el.setAttribute("aria-label", t(el.dataset.i18nAria));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-title]"), function(el){
+    el.setAttribute("title", t(el.dataset.i18nTitle));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function(el){
+    el.setAttribute("placeholder", t(el.dataset.i18nPh));
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-num]"), function(el){
+    el.textContent = numStr(el.dataset.num);
+  });
+  /* a preset/generated theme name follows the language; a name the user
+     typed themselves is their own text and stays untouched */
+  state.name = displayThemeName(state.name);
+  renderColorRows();
+  syncAll();
+  renderTyped();
+  if(animate && !prefersReduced() && document.querySelector(".wrap").animate){
+    document.querySelector(".wrap").animate(
+      [{opacity:.35, transform:"translateY(3px)"},{opacity:1, transform:"none"}],
+      {duration:300, easing:"cubic-bezier(.22,1,.36,1)"});
+  }
+}
+$("langSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  if(btn.dataset.lang === lang) return;
+  applyLanguage(btn.dataset.lang, true);
+  toast(t("langToast"));
+});
+
+/* ---------------- sync + init ---------------- */
+function syncAll(){
+  renderPresets(); syncColorRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
+  $("themeName").value = state.name || "";
+  $("author").value = state.author || "";
+  applyVars();
+}
+renderColorRows();
+syncAll();
+renderKeys();
+renderTyped();
+applyLanguage("bn", false);
+})();
+</script>
+</body>
+</html>

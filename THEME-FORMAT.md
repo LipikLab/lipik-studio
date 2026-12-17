@@ -1,0 +1,131 @@
+# Lipik Theme Format (.lipiktheme) — Contract v1
+
+This document is the contract between **Lipik Studio** (web page, `index.html`)
+and the **Lipik Privacy Keyboard** app importer. Both sides must implement it
+identically so a theme made on the page looks exactly the same in the app
+(WYSIWYG). Any change here requires a `schemaVersion` bump.
+
+## File
+
+- Extension: `.lipiktheme`
+- Content: UTF-8 JSON, one object. No code, no external references.
+- Hard caps (importer must reject above these, never crash):
+  - Whole file ≤ 1,600 KB.
+  - Background image decoded bytes ≤ 1,048,576 (1 MB).
+  - `painted` entries ≤ 200 per variant; each key ≤ 60 chars.
+  - `name`, `author` ≤ 40 chars (truncate, do not reject).
+
+## Top-level fields
+
+| Field | Type | Meaning |
+|---|---|---|
+| `format` | string | Always `"lipik-theme"`. Reject if present and different. |
+| `schemaVersion` | number | `1`. Reject any other value. |
+| `name` | string | Theme name shown in the app theme list. |
+| `author` | string | Creator name, may be empty. |
+| `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. |
+| `colors` | object | Day variant colours (mirror of `variants.day.colors`, for simple readers). |
+| `gradient` | boolean | Day variant gradient on/off (mirror). |
+| `angle` | number 0–360 | Day variant gradient angle (mirror). |
+| `painted` | object | Day variant per-key colours (mirror). |
+| `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
+| `background` | object \| null | Shared by both variants. |
+
+Unknown fields: ignore. Missing optional fields: use defaults below.
+A file with no `variants` is a day-only theme built from the top-level
+`colors`/`gradient`/`angle`/`painted`.
+
+## Variant object
+
+```json
+{
+  "colors": {
+    "board":  "#rrggbb",
+    "board2": "#rrggbb",
+    "key":    "#rrggbb",
+    "func":   "#rrggbb",
+    "text":   "#rrggbb",
+    "hint":   "#rrggbb",
+    "accent": "#rrggbb",
+    "shadow": "#rrggbb",
+    "border": "#rrggbb"
+  },
+  "gradient": true,
+  "angle": 135,
+  "painted": { "<keyId>": "#rrggbb" }
+}
+```
+
+- All nine colour fields are required in a variant; each must match
+  `^#[0-9a-fA-F]{6}$`. Any invalid colour rejects the whole file.
+- `board` = keyboard background, `board2` = gradient other end,
+  `key` = letter keys, `func` = function keys (shift, delete, …),
+  `text` = letter colour, `hint` = corner hint colour,
+  `accent` = Enter key, `shadow` = Mechanical shadow, `border` = key border.
+- `gradient` default `false`; `angle` default `135`, range 0–360.
+- `painted` default `{}`. Keys are app key ids; unknown ids are ignored
+  by the app but must be preserved on re-export if possible.
+- Night variant: when `night` is null, the day variant is used always.
+  When present, the app uses it exactly where it would use its
+  Colour (night) choice. Importing never changes the day/night setting.
+
+## Gradient angle convention
+
+CSS `linear-gradient(<angle>deg, board, board2)` semantics:
+`0deg` = gradient runs bottom → top (board at bottom, board2 at top),
+`90deg` = left → right, increasing clockwise.
+Android importer: convert to a `LinearGradient` over the keyboard rect
+`(0,0,W,H)` with direction vector `(sin θ, −cos θ)` where θ is the angle
+in radians; start point = centre − dir × (diagonal/2),
+end point = centre + dir × (diagonal/2), colours `board` → `board2`.
+
+## Background object
+
+```json
+{
+  "dataUrl": "data:image/jpeg;base64,…",
+  "opacity": 55,
+  "keyOpacity": 88,
+  "zoom": 100,
+  "posX": 50,
+  "posY": 50
+}
+```
+
+- `dataUrl`: `data:image/(jpeg|png|webp);base64,…` only. Decoded ≤ 1 MB.
+  The page downscales before export (max dimension 1600×1200, then JPEG
+  quality/scale steps) so exported files already respect the cap.
+- `opacity` 10–100 (default 55): background image alpha = opacity/100,
+  composited over the board colour/gradient.
+- `keyOpacity` 35–100 (default 88): key face alpha = keyOpacity/100 when a
+  background image is present; 100 (opaque) when there is no image.
+- `zoom` 100–300 (default 100), `posX`/`posY` 0–100 (default 50):
+  CSS background mapping against the real keyboard rect `(W,H)`:
+  - `zoom == 100`: image scaled to **cover** the rect (fill both axes,
+    crop overflow, keep aspect).
+  - `zoom > 100`: image width = `W × zoom/100`, height keeps aspect.
+  - Position: CSS percentage positioning — the `posX%` point of the image
+    aligns with the `posX%` point of the rect; same for `posY`.
+    Offset = `(rectSize − imageSize) × pos/100` per axis.
+- Decode and scale the image **once** at import/apply time, never per
+  frame or per keystroke (typing must stay exactly as fast).
+
+## Import rules (app)
+
+1. Validate everything before applying anything. On any failure: show a
+   friendly error, keep the current theme untouched. Never crash,
+   never half-apply.
+2. Import changes **colours and background only**. Style, key shape/size,
+   keyboard height and every setting stay 100% as they were.
+3. Imported themes join the theme list with a delete icon; deleting one
+   returns everything exactly to before. Maximum 20 imported themes.
+4. Signature designs (Ivory Crimson/Mint, Midnight Teal/Crimson/Navy)
+   never export from the app and never appear on the page.
+5. No network, no tracking: the file is read on-device only.
+
+## Export rules (page and app)
+
+- Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
+  day variant into the top-level `colors`/`gradient`/`angle`/`painted`.
+- Colours lowercase `#rrggbb`. Angle as a plain number.
+- Round-trip: export → import → export must produce an identical theme.

@@ -1,0 +1,29 @@
+# Lipik Studio
+
+Premium web page for making Lipik keyboard themes — colours, per-key paint,
+background photo, day/night variants — and sharing them as `.lipiktheme`
+files.
+
+- `index.html` — the whole page, one self-contained file, no build step.
+  Drop it on GitHub Pages (or any static host) as-is.
+- `THEME-FORMAT.md` — the `.lipiktheme` format contract. The app importer
+  must implement it identically (WYSIWYG).
+
+## Rules baked in
+
+- Import/export changes colours and background only — never key shape/size,
+  keyboard height, style, or any app setting. `suggestedStyle` is info only.
+- Preview keyboard is built from the app's own measurements at fresh-install
+  defaults (100% height): Bangla / Phonetic / English boards, all four
+  styles (Flat, Bordered, Rounded, Mechanical) as preview only.
+- Generic presets only; signature designs stay inside the app.
+- Background photo capped at 1 MB, auto-downscaled on the page.
+- Import validates everything before applying; a bad file changes nothing.
+- Bangla/English UI, light/dark page modes, contrast warning, harmony
+  suggestions, undo, mobile sticky preview.
+
+## Privacy
+
+Everything runs on the visitor's device. Photos and themes are never sent
+anywhere; there are no trackers. The only external request is Google Fonts
+(Baloo Da 2, Hind Siliguri, Roboto, Noto Sans Bengali).
