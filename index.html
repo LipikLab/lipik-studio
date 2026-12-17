@@ -671,6 +671,18 @@ section.panel .seg.grow{background:var(--panel);border-radius:16px;padding:5px}
 .btn-row .btn{border-radius:16px}
 footer{text-align:center}
 @media(min-width:960px){.wrap{max-width:560px}.layout{display:block}.preview-col{top:0}}
+/* preset-apply polish: premium colour morph + applied toast */
+.morph-bg{position:absolute;inset:0;z-index:0;pointer-events:none;transition:opacity .55s cubic-bezier(.22,1,.36,1)}
+.kb.morphing .key{transition:background-color .5s cubic-bezier(.22,1,.36,1),color .5s cubic-bezier(.22,1,.36,1),border-color .5s cubic-bezier(.22,1,.36,1),box-shadow .5s cubic-bezier(.22,1,.36,1)}
+.kb.morphing .key .hint{transition:color .5s cubic-bezier(.22,1,.36,1)}
+.kb.morphing .strip{transition:background-color .5s cubic-bezier(.22,1,.36,1)}
+.kb.morphing .strip div{transition:color .5s cubic-bezier(.22,1,.36,1)}
+.toast{display:flex;align-items:center;justify-content:center;gap:9px}
+.toast .toast-check{width:22px;height:22px;border-radius:50%;background:#1db954;color:#fff;display:none;place-items:center;flex:none}
+.toast .toast-check svg{width:13px;height:13px}
+.toast.has-check .toast-check{display:grid;animation:toastCheck .38s cubic-bezier(.34,1.56,.64,1)}
+@keyframes toastCheck{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
+.preset.active.just .tick{animation:toastCheck .38s cubic-bezier(.34,1.56,.64,1)}
 </style>
 </head>
 <body>
@@ -1067,13 +1079,13 @@ var I18N = {
   summaryPhoto:"ছবি: {kb} KB", summaryNoPhoto:"ছবি: নেই",
   summaryTextWarn:"লেখা: পড়তে কষ্ট হতে পারে", summaryTextOk:"লেখা: পরিষ্কার ✓",
   summaryPainted:"রাঙানো কী: {n}টি",
-  presetApplied:"{name} থিম চালু হলো",
+  presetApplied:"{name} চালু হলো",
   colorHexAria:"{name}-এর হেক্স কোড", colorPickAria:"{name}-এর রং বাছুন",
   hexError:"ঠিক হেক্স রং দিন, যেমন #0E9F5A",
   chooseImage:"ছবির ফাইল বাছুন", imageBad:"ছবিটা ঠিক নেই",
   imageTooBig:"ছবিটা ১ MB-এর মধ্যে আনা গেল না",
   imageSet:"ছবি বসানো হলো ({kb} KB)", imageOpenError:"ছবিটা খোলা গেল না",
-  shuffleToast:"নতুন রঙের মিশেল তৈরি", resetToast:"{name}-এ ফিরে গেল",
+  shuffleToast:"নতুন রঙের মিশেল তৈরি", shadeToast:"নতুন shade চালু হলো", resetToast:"{name}-এ ফিরে গেল",
   exportToast:"থিম ফাইল নামানো হলো", copyToast:"থিমের কোড কপি হলো", copyFail:"কপি করা গেল না",
   importTooBig:"ফাইলটা বেশি বড় — এই থিম ঠিক নেই",
   importOpened:"“{name}” থিম খোলা হলো",
@@ -1137,13 +1149,13 @@ var I18N = {
   summaryPhoto:"Photo: {kb} KB", summaryNoPhoto:"Photo: none",
   summaryTextWarn:"Text: may be hard to read", summaryTextOk:"Text: clear ✓",
   summaryPainted:"Painted keys: {n}",
-  presetApplied:"{name} theme applied",
+  presetApplied:"{name} applied",
   colorHexAria:"{name} hex code", colorPickAria:"Pick the {name} colour",
   hexError:"Enter a valid hex colour, e.g. #0E9F5A",
   chooseImage:"Choose an image file", imageBad:"That image doesn't look right",
   imageTooBig:"Couldn't shrink the photo to within 1 MB",
   imageSet:"Photo added ({kb} KB)", imageOpenError:"Couldn't open that photo",
-  shuffleToast:"New colour mix created", resetToast:"Back to {name}",
+  shuffleToast:"New colour mix created", shadeToast:"New shade applied", resetToast:"Back to {name}",
   exportToast:"Theme file downloaded", copyToast:"Theme code copied", copyFail:"Couldn't copy",
   importTooBig:"That file is too big — this theme isn't valid",
   importOpened:"Opened the “{name}” theme",
@@ -1308,9 +1320,83 @@ var history = [];
 
 var kb = $("kb"), keysEl = $("keys"), stripEl = $("strip");
 
-function toast(msg){
-  var t = $("toast"); t.textContent = msg; t.classList.add("show");
+function toast(msg, check){
+  var t = $("toast");
+  t.innerHTML = '<span class="toast-check" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span class="toast-msg"></span>';
+  t.querySelector(".toast-msg").textContent = msg;
+  t.classList.toggle("has-check", !!check);
+  t.classList.add("show");
   clearTimeout(t._h); t._h = setTimeout(function(){ t.classList.remove("show"); }, 2400);
+}
+/* Premium preset-apply morph: keys are rebuilt on every render, so
+   capture each key's current computed colours, apply the change,
+   pin the new keys to the old colours, then release — CSS
+   transitions glide every key/board/strip to the new theme with a
+   gentle cascade. Board gradient crossfades via an overlay.
+   Transitions exist only during the morph, so scroll and key
+   presses stay jank-free. Reduced motion: instant apply. */
+var morphToken = 0;
+function morphApply(fn){
+  if(prefersReduced()){ fn(); return; }
+  var token = ++morphToken;
+  var old = {};
+  Array.prototype.forEach.call(kb.querySelectorAll(".key"), function(el){
+    var cs = getComputedStyle(el), hint = el.querySelector(".hint");
+    old[el.dataset.kid] = { bg:cs.backgroundColor, color:cs.color,
+      border:cs.borderTopColor, shadow:cs.boxShadow,
+      hint: hint ? getComputedStyle(hint).color : null };
+  });
+  var oldKbBg = getComputedStyle(kb).background;
+  var oldStripBg = getComputedStyle(stripEl).backgroundColor;
+  var oldStripInk = stripEl.children[1] ? getComputedStyle(stripEl.children[1]).color : null;
+  Array.prototype.forEach.call(kb.querySelectorAll(".morph-bg"), function(el){ el.remove(); });
+  fn();
+  var ov = document.createElement("div");
+  ov.className = "morph-bg"; ov.style.background = oldKbBg;
+  kb.insertBefore(ov, kb.firstChild);
+  var pinned = [];
+  Array.prototype.forEach.call(kb.querySelectorAll(".key"), function(el, i){
+    var o = old[el.dataset.kid]; if(!o) return;
+    var hint = el.querySelector(".hint");
+    pinned.push({ el:el, hint:hint,
+      bg:el.style.background, color:el.style.color,
+      hintColor: hint ? hint.style.color : "" });
+    el.style.background = o.bg; el.style.color = o.color;
+    el.style.borderColor = o.border; el.style.boxShadow = o.shadow;
+    if(hint && o.hint) hint.style.color = o.hint;
+    var parts = String(el.dataset.kid).split(":");
+    var delay = Math.min(150, (parseInt(parts[1],10)||0) * 26 + (i % 10) * 9);
+    el.style.transitionDelay = delay + "ms";
+    if(hint) hint.style.transitionDelay = delay + "ms";
+  });
+  var stripTargetBg = stripEl.style.background;
+  stripEl.style.background = oldStripBg;
+  var stripKids = [];
+  Array.prototype.forEach.call(stripEl.children, function(el){
+    stripKids.push({ el:el, color:el.style.color });
+    if(oldStripInk) el.style.color = oldStripInk;
+  });
+  void kb.offsetWidth;
+  kb.classList.add("morphing");
+  requestAnimationFrame(function(){
+    if(token !== morphToken) return;
+    ov.style.opacity = "0";
+    pinned.forEach(function(r){
+      r.el.style.background = r.bg; r.el.style.color = r.color;
+      r.el.style.borderColor = ""; r.el.style.boxShadow = "";
+      if(r.hint) r.hint.style.color = r.hintColor;
+    });
+    stripEl.style.background = stripTargetBg;
+    stripKids.forEach(function(r){ r.el.style.color = r.color; });
+  });
+  setTimeout(function(){
+    if(token !== morphToken) return;
+    ov.remove(); kb.classList.remove("morphing");
+    pinned.forEach(function(r){
+      r.el.style.transitionDelay = "";
+      if(r.hint) r.hint.style.transitionDelay = "";
+    });
+  }, 780);
 }
 function prefersReduced(){
   return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches);
@@ -1594,8 +1680,9 @@ function renderHarmonies(animateCards){
     b.addEventListener("click", function(){
       snapshot();
       state.colors = clone(c); state.gradient = true;
-      harmonySeed = null; markCustom(); syncAll(); renderKeys(); pulsePreview();
-      toast(tf("harmonyApplied", {name: v.name}));
+      harmonySeed = null; markCustom();
+      morphApply(function(){ syncAll(); renderKeys(); });
+      toast(tf("harmonyApplied", {name: v.name}), true);
     });
     grid.appendChild(b);
   });
@@ -1635,8 +1722,25 @@ function mixPainted(colors, seed){
 
 /* ---------------- presets ---------------- */
 var activePresetIdx = 0, presetFilter = "all";
+function clearActivePresetCard(){
+  Array.prototype.forEach.call($("presetGrid").children, function(card){
+    card.classList.remove("active", "just");
+  });
+}
+var lastPresetRenderKey = null;
 function renderPresets(animateCards){
-  var grid = $("presetGrid"); grid.innerHTML = ""; var shown = 0;
+  var grid = $("presetGrid");
+  /* cards only depend on filter + language: on preset apply just move
+     the selected check instead of rebuilding 109 cards (jank) */
+  var renderKey = presetFilter + "|" + lang;
+  if(!animateCards && renderKey === lastPresetRenderKey && grid.children.length){
+    Array.prototype.forEach.call(grid.children, function(card){
+      card.classList.toggle("active", Number(card.dataset.pi) === activePresetIdx);
+    });
+    return;
+  }
+  lastPresetRenderKey = renderKey;
+  grid.innerHTML = ""; var shown = 0;
   PRESETS.forEach(function(p, pi){
     if(presetFilter === "light" && p.tag !== "light") return;
     if(presetFilter === "dark" && p.tag !== "dark") return;
@@ -1644,7 +1748,7 @@ function renderPresets(animateCards){
     if(presetFilter === "gradient" && !p.gradient) return;
     var c = p.colors;
     var b = document.createElement("button");
-    b.type = "button";
+    b.type = "button"; b.dataset.pi = pi;
     b.className = "preset" + (pi === activePresetIdx ? " active" : "");
     if(animateCards && !prefersReduced()){
       b.classList.add("card-in");
@@ -1662,14 +1766,20 @@ function renderPresets(animateCards){
     b.querySelector(".pname").textContent = displayPresetName(p);
     b.addEventListener("click", function(){
       snapshot();
-      state.name = displayPresetName(p); state.style = p.style;
-      state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
-      state.painted = mixPainted(p.colors, p.nameEn||p.name);
-      variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
-      clearBg();
       activePresetIdx = pi;
-      syncAll(); renderKeys(); pulsePreview();
-      toast(tf("presetApplied", {name: displayPresetName(p)}));
+      Array.prototype.forEach.call(grid.children, function(card){
+        card.classList.remove("active", "just");
+      });
+      b.classList.add("active", "just");
+      morphApply(function(){
+        state.name = displayPresetName(p); state.style = p.style;
+        state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
+        state.painted = mixPainted(p.colors, p.nameEn||p.name);
+        variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
+        clearBg();
+        syncAll(); renderKeys();
+      });
+      toast(tf("presetApplied", {name: displayPresetName(p)}), true);
     });
     grid.appendChild(b);
   });
@@ -1914,8 +2024,9 @@ $("shuffleBtn").addEventListener("click", function(){
   state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
   state.painted = mixPainted(state.colors, "shuffle"+Date.now()); state.name = t("shuffleTheme");
   activePresetIdx = null;
-  syncAll(); renderKeys(); pulsePreview();
-  toast(t("shuffleToast"));
+  clearActivePresetCard();
+  morphApply(function(){ syncAll(); renderKeys(); });
+  toast(t("shuffleToast"), true);
 });
 
 function rotateHue(hex, deg){
@@ -1931,7 +2042,9 @@ $("shadeBtn").addEventListener("click", function(){
   Object.keys(state.colors).forEach(function(k){ state.colors[k]=rotateHue(state.colors[k],deg); });
   state.painted = mixPainted(state.colors, "shade"+Date.now());
   activePresetIdx = null;
-  syncAll(); renderKeys(); pulsePreview();
+  clearActivePresetCard();
+  morphApply(function(){ syncAll(); renderKeys(); });
+  toast(t("shadeToast"), true);
 });
 $("resetBtn").addEventListener("click", function(){
   snapshot();
@@ -1941,8 +2054,9 @@ $("resetBtn").addEventListener("click", function(){
   variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
   clearBg();
   activePresetIdx = 0;
-  syncAll(); renderKeys(); pulsePreview();
-  toast(tf("resetToast", {name: displayPresetName(p)}));
+  morphApply(function(){ syncAll(); renderKeys(); });
+  renderPresets(false);
+  toast(tf("resetToast", {name: displayPresetName(p)}), true);
 });
 $("undoBtn").addEventListener("click", function(){
   if(!history.length) return;
