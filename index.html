@@ -742,6 +742,12 @@ footer{text-align:center}
 .kb .strip{border-radius:16px 16px 0 0}
 .kb .morph-bg{border-radius:16px}
 .name-reset-row{padding:0 8px}
+/* preview a little wider still (user 2026-12-18): page gutter 6->4px,
+   box inset 6->5px; keyboard stays fully inside the white box,
+   corner radii concentric (21 = 16 + 5), no overflow */
+.wrap{padding-left:4px;padding-right:4px}
+.preview-card,.preview-card.sticky-part{padding:5px;border-radius:21px}
+.name-reset-row{padding:0 7px}
 </style>
 </head>
 <body>
