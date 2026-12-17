@@ -663,12 +663,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
         </div></div>
       </div>
       <div class="preview-card preview-extra">
-        <div class="contrast-bar hidden" id="contrastBar" role="status">
-          <span class="dot" aria-hidden="true"></span>
-          <p id="contrastText">লেখা পরিষ্কার পড়া যাচ্ছে</p>
-          <button id="contrastFix" class="hidden" data-i18n="fixText">লেখা ঠিক করুন</button>
-        </div>
-        <div class="seg grow" id="variantSeg" role="group" aria-label="থিমের রূপ বাছুন" data-i18n-aria="variantAria" style="margin-top:10px">
+        <div class="seg grow" id="variantSeg" role="group" aria-label="থিমের রূপ বাছুন" data-i18n-aria="variantAria">
           <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
           <button data-variant="night" aria-pressed="false" data-i18n="variantNight">রাতের রূপ</button>
         </div>
@@ -1252,7 +1247,6 @@ function applyVars(){
     : c.board;
   kb.className = "kb style-" + state.style + (paintMode ? " painting" : "");
   $("currentName").textContent = displayThemeName(state.name || t("myTheme"));
-  updateContrast(); updateExportSummary();
 }
 
 function keyId(rowIdx, key){ return board + ":" + rowIdx + ":" + key.t; }
@@ -1388,50 +1382,6 @@ function relLum(hex){
 function contrastRatio(a,b){
   var l1=relLum(a), l2=relLum(b);
   return (Math.max(l1,l2)+0.05)/(Math.min(l1,l2)+0.05);
-}
-var contrastBad = false;
-function updateContrast(){
-  var c = state.colors;
-  var worst = Math.min(contrastRatio(c.text,c.key), contrastRatio(c.text,c.func));
-  var bar = $("contrastBar"), txt = $("contrastText"), fix = $("contrastFix");
-  if(worst < 3){
-    contrastBad = true;
-    bar.classList.remove("hidden"); bar.classList.add("warn"); fix.classList.remove("hidden");
-    txt.textContent = t("contrastWarnStrong");
-  } else if(worst < 4.5){
-    contrastBad = true;
-    bar.classList.remove("hidden"); bar.classList.add("warn"); fix.classList.remove("hidden");
-    txt.textContent = t("contrastWarnSoft");
-  } else {
-    contrastBad = false;
-    bar.classList.add("hidden");
-    bar.classList.remove("warn"); fix.classList.add("hidden");
-    txt.textContent = t("contrastOk");
-  }
-}
-$("contrastFix").addEventListener("click", function(){
-  snapshot();
-  var c = state.colors;
-  var dark = "#141414", light = "#ffffff";
-  var pick = function(bg){ return contrastRatio(dark,bg) >= contrastRatio(light,bg) ? dark : light; };
-  c.text = pick(c.key);
-  c.hint = luminance(c.key) > 0.55 ? "#5a5a5a" : "#c9c9c9";
-  markCustom(); syncColorRows(); applyVars();
-  toast(t("contrastFixed"));
-});
-function updateExportSummary(){
-  var el = $("exportSummary"); if(!el) return;
-  var parts = [
-    tf("summaryTheme", {name: displayThemeName(state.name || t("myTheme"))}),
-    tf("summaryStyled", {style: styleName(state.style)}),
-    bg.dataUrl ? tf("summaryPhoto", {kb: numStr(Math.max(1,Math.round(bg.bytes/1024)))}) : t("summaryNoPhoto"),
-    contrastBad ? t("summaryTextWarn") : t("summaryTextOk")
-  ];
-  var painted = Object.keys(state.painted).length;
-  if(painted) parts.push(tf("summaryPainted", {n: numStr(painted)}));
-  el.innerHTML = parts.map(function(p){
-    var s=document.createElement("span"); s.textContent=p; return s.outerHTML;
-  }).join("");
 }
 function hexHue(hex){
   var n=parseInt(hex.slice(1),16), r=((n>>16)&255)/255, g=((n>>8)&255)/255, b=(n&255)/255;
