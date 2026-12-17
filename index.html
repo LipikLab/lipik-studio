@@ -619,6 +619,19 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .controls-col{margin-top:14px}
     .preview-extra{margin-top:0; margin-bottom:14px}
   }
+
+  /* === sticky preview, final clean layer (2026-12-18) ===
+     One rule, no conflicts: ancestors overflow visible, mobile
+     layout plain block, preview sticks. JS pin fallback below
+     engages only if sticky still fails on the device. */
+  html,body,.wrap,.layout{overflow:visible}
+  @media (max-width:959px){
+    .layout{display:block}
+    .preview-col{position:sticky; top:4px; z-index:60; align-self:start;
+      padding-top:0; background:var(--bg); border-radius:18px}
+    .preview-card.sticky-part{position:static; top:auto}
+    .preview-col.pinned{position:fixed; top:4px; z-index:60; margin:0}
+  }
 </style>
 </head>
 <body>
@@ -2000,6 +2013,67 @@ renderColorRows();
 syncAll();
 renderKeys();
 applyLanguage("en", false);
+})();
+</script>
+
+<script>
+/* Sticky fallback: if position:sticky fails on this browser
+   (preview scrolls past the top), pin it with position:fixed
+   and a spacer so layout never jumps. If sticky works, this
+   never engages. */
+(function(){
+  var col=document.querySelector('.preview-col');
+  if(!col) return;
+  var spacer=document.createElement('div');
+  spacer.setAttribute('aria-hidden','true');
+  spacer.style.display='none';
+  col.parentNode.insertBefore(spacer,col);
+  var mq=window.matchMedia('(max-width:959px)');
+  var pinned=false, ticking=false;
+  function anchorTop(){
+    var el=pinned?spacer:col;
+    return el.getBoundingClientRect().top+window.scrollY;
+  }
+  function pin(){
+    var r=col.getBoundingClientRect();
+    spacer.style.height=r.height+'px';
+    spacer.style.display='block';
+    col.style.left=r.left+'px';
+    col.style.width=r.width+'px';
+    col.classList.add('pinned');
+    pinned=true;
+  }
+  function unpin(){
+    col.classList.remove('pinned');
+    col.style.left=''; col.style.width='';
+    spacer.style.display='none';
+    pinned=false;
+  }
+  function check(){
+    ticking=false;
+    if(!mq.matches){ if(pinned) unpin(); return; }
+    if(!pinned){
+      if(col.getBoundingClientRect().top<3) pin();
+    }else{
+      if(window.scrollY<=anchorTop()-4) unpin();
+      else{
+        var r=col.getBoundingClientRect();
+        spacer.style.height=r.height+'px';
+      }
+    }
+  }
+  function onScroll(){
+    if(!ticking){ ticking=true; requestAnimationFrame(check); }
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});
+  window.addEventListener('resize',function(){
+    if(pinned){
+      var w=spacer.getBoundingClientRect();
+      col.style.left=w.left+'px'; col.style.width=w.width+'px';
+    }
+    onScroll();
+  },{passive:true});
+  check();
 })();
 </script>
 </body>
