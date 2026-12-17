@@ -1695,7 +1695,6 @@ function renderHarmonies(animateCards){
       state.colors = clone(c); state.gradient = true;
       harmonySeed = null; markCustom();
       morphApply(function(){ syncAll(); renderKeys(); });
-      toast(tf("harmonyApplied", {name: v.name}), true);
     });
     grid.appendChild(b);
   });
@@ -1792,7 +1791,6 @@ function renderPresets(animateCards){
         clearBg();
         syncAll(); renderKeys();
       });
-      toast(tf("presetApplied", {name: displayPresetName(p)}), true);
     });
     grid.appendChild(b);
   });
@@ -2033,7 +2031,6 @@ $("shuffleBtn").addEventListener("click", function(){
   activePresetIdx = null;
   clearActivePresetCard();
   morphApply(function(){ syncAll(); renderKeys(); });
-  toast(t("shuffleToast"), true);
 });
 
 function rotateHue(hex, deg){
@@ -2051,7 +2048,6 @@ $("shadeBtn").addEventListener("click", function(){
   activePresetIdx = null;
   clearActivePresetCard();
   morphApply(function(){ syncAll(); renderKeys(); });
-  toast(t("shadeToast"), true);
 });
 $("resetBtn").addEventListener("click", function(){
   snapshot();
@@ -2063,7 +2059,6 @@ $("resetBtn").addEventListener("click", function(){
   activePresetIdx = 0;
   morphApply(function(){ syncAll(); renderKeys(); });
   renderPresets(false);
-  toast(tf("resetToast", {name: displayPresetName(p)}), true);
 });
 function undoLast(){
   if(!history.length) return;
