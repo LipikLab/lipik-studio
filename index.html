@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
@@ -146,7 +146,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   /* layout + panels */
   .layout{display:grid; grid-template-columns:minmax(0,1fr); gap:20px; align-items:start}
   @media (min-width:960px){
-    .layout{grid-template-columns:510px minmax(0,1fr); gap:28px}
+    .layout{grid-template-columns:430px minmax(0,1fr); gap:28px}
     .preview-col{position:sticky; top:20px}
   }
   .panel{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
@@ -199,13 +199,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .current-name b{font-size:15px; max-width:112px}
     .current-name span{font-size:10px; letter-spacing:.04em}
   }
-  .typed{min-height:54px; border:1px solid var(--line); background:var(--inset);
-    transition:background-color .5s var(--ease), border-color .5s var(--ease);
-    border-radius:17px; padding:11px 15px; font-size:17px; line-height:1.45;
-    white-space:pre-wrap; word-break:break-word; margin-bottom:13px}
-  .typed .ph{color:var(--ink3)}
-  .typed .caret{display:inline-block; width:2px; height:1.05em; background:var(--accent);
-    vertical-align:-.18em; margin-left:1px; animation:blink 1.1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
   /* keyboard — geometry, styles and hint anchors from the Lipik app
@@ -326,7 +319,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.painting .key{cursor:crosshair}
   .kb.painting .key:hover{outline:2px dashed var(--accent); outline-offset:-2px}
   @media (max-width:560px){
-    .typed{min-height:42px; font-size:15px; padding:8px 13px; margin-bottom:10px}
     .preview-top{margin-bottom:10px}
     .seg button{min-height:40px}
     .style-seg button{font-size:12.5px; padding:8px 2px}
@@ -566,7 +558,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .preset,.harmony,.btn,.seg button,.step,.chip{transition:transform .16s var(--ease), border-color .16s var(--ease), background-color .16s var(--ease)}
   .preset:hover,.harmony:hover{box-shadow:none}
   .hidden{display:none !important}
-  /* sticky = essentials only (tabs + slim typed + keyboard), opaque */
+  /* sticky = essentials only (tabs + keyboard), opaque */
   .preview-extra{margin-top:12px}
   .contrast-bar{margin-top:0}
   .contrast-bar.hidden{display:none}
@@ -575,10 +567,24 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .preview-card.sticky-part{position:sticky; top:6px; z-index:40; padding:10px 10px 8px;
       box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
     .preview-top{margin-bottom:8px}
-    .typed{min-height:38px; padding:7px 12px; font-size:15px; margin-bottom:8px; border-radius:12px}
     .panel{scroll-margin-top:430px}
   }
 
+
+  /* compact preview (Borno-like): small chrome, keyboard proportions untouched */
+  .preview-card.sticky-part{padding:8px 8px 6px; border-radius:18px}
+  .preview-top{margin-bottom:6px; gap:8px}
+  .preview-top .seg{padding:2px; border-radius:11px}
+  .preview-top .seg button{min-height:32px; padding:4px 11px; font-size:13px; border-radius:9px}
+  .current-name b{font-size:14px; max-width:120px}
+  .current-name span{font-size:9.5px}
+  .kb-wrap{max-width:400px; margin:0 auto}
+  .preview-extra{padding:12px}
+  @media (max-width:959px){
+    .preview-card.sticky-part{top:4px; padding:7px 7px 5px}
+    .kb-wrap{max-width:min(340px,100%)}
+    .panel{scroll-margin-top:330px}
+  }
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; animation:none !important}
     html{scroll-behavior:auto}
@@ -600,8 +606,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     </div>
     <div class="header-actions">
       <div class="seg lang-seg" id="langSeg" role="group" aria-label="ভাষা বাছুন">
-        <button data-lang="bn" aria-pressed="true">বাংলা</button>
-        <button data-lang="en" aria-pressed="false">English</button>
+        <button data-lang="bn" aria-pressed="false">বাংলা</button>
+        <button data-lang="en" aria-pressed="true">English</button>
       </div>
       <div class="seg theme-seg" id="themeSeg" role="group" aria-label="পেজের রং — লাইট বা ডার্ক" data-i18n-aria="themeSegAria">
         <button data-page-theme="light" aria-pressed="false" title="লাইট মোড" data-i18n-title="lightTitle">
@@ -638,7 +644,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
           </div>
           <div class="current-name"><b id="currentName">বৈশাখ</b><span id="currentStyle">Mechanical</span></div>
         </div>
-        <div class="typed" id="typed" aria-live="polite"></div>
         <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
           <div class="bgimg" id="bgimg"></div>
           <div class="inner">
@@ -854,7 +859,7 @@ var COLOR_FIELDS = [
 ];
 
 /* ---------------- language (বাংলা / English) ---------------- */
-var lang = "bn";
+var lang = "en";
 var I18N = {
  bn:{
   headerSub:"নিজের পছন্দমতো কীবোর্ড সাজান — রং, ছবি, সব নিজের হাতে, মাত্র চার ধাপে",
@@ -906,7 +911,6 @@ var I18N = {
   privacyNote:"সবকিছু আপনার ফোনেই হয় — ছবি বা থিম কোথাও পাঠানো হয় না, কোনো tracker নেই।",
   variantDay:"দিনের রূপ", variantNight:"রাতের রূপ", variantNote:"চাইলে রাতের জন্য আলাদা রং রাখুন — একই ফাইলে দুটোই যাবে। না রাখলে দিনের রূপটাই সবসময় চলবে।", variantAria:"থিমের রূপ বাছুন",
   myTheme:"নিজের থিম", shuffleTheme:"শাফল থিম", importedTheme:"আমদানি করা থিম",
-  typedPh:"কী-তে ট্যাপ করে এখানে টাইপ করে দেখুন…",
   contrastWarnStrong:"সতর্কতা: লেখার রং কী-র রঙের খুব কাছাকাছি — অক্ষর পড়তে কষ্ট হবে।",
   contrastWarnSoft:"লেখা পড়া যাবে, তবে আরেকটু গাঢ় বা হালকা হলে আরও পরিষ্কার হবে।",
   contrastOk:"লেখা পরিষ্কার পড়া যাচ্ছে ✓", contrastFixed:"লেখার রং ঠিক করা হলো",
@@ -977,7 +981,6 @@ var I18N = {
   privacyNote:"Everything happens on your phone — photos and themes are never sent anywhere, and there are no trackers.",
   variantDay:"Day variant", variantNight:"Night variant", variantNote:"Optionally keep separate colours for night — both travel in one file. Without it, the day variant is always used.", variantAria:"Choose theme variant",
   myTheme:"My theme", shuffleTheme:"Shuffle theme", importedTheme:"Imported theme",
-  typedPh:"Tap the keys to try typing here…",
   contrastWarnStrong:"Warning: the text colour is very close to the key colour — letters will be hard to read.",
   contrastWarnSoft:"The text is readable, but a little darker or lighter would make it clearer.",
   contrastOk:"Text is clear and readable ✓", contrastFixed:"Text colour fixed",
@@ -1151,10 +1154,10 @@ function switchVariant(to){
   }
   syncVariantSeg(); syncAll(); renderKeys(); pulsePreview();
 }
-var paintMode = false, typedText = "";
+var paintMode = false;
 var history = [];
 
-var kb = $("kb"), keysEl = $("keys"), stripEl = $("strip"), typedEl = $("typed");
+var kb = $("kb"), keysEl = $("keys"), stripEl = $("strip");
 
 function toast(msg){
   var t = $("toast"); t.textContent = msg; t.classList.add("show");
@@ -1333,23 +1336,11 @@ function renderKeys(animateRows){
   }
   Array.prototype.forEach.call(stripEl.children, function(el){
     if(el.classList.contains("strip-expand")) return;
-    el.addEventListener("click", function(){
-      typedText += el.textContent + " "; renderTyped();
-    });
+    el.addEventListener("click", function(){});
   });
   applyVars();
 }
 
-function renderTyped(){
-  if(!typedText){
-    typedEl.innerHTML = '<span class="ph"></span><span class="caret"></span>';
-    typedEl.querySelector(".ph").textContent = t("typedPh");
-  } else {
-    typedEl.textContent = typedText;
-    var c = document.createElement("span"); c.className = "caret";
-    typedEl.appendChild(c);
-  }
-}
 
 function onKey(key, kid){
   if(paintMode){
@@ -1360,10 +1351,7 @@ function onKey(key, kid){
     return;
   }
   var a = key.a;
-  if(a === "back"){
-    var chars = Array.from(typedText); chars.pop(); typedText = chars.join("");
-  } else if(a === "space"){ typedText += " "; }
-  else if(a === "enter"){ typedText += "\n"; }
+  if(a === "back" || a === "space" || a === "enter"){ return; }
   else if(a === "shift"){ shifted = !shifted; renderKeys(); return; }
   else if(a === "globe"){
     var order = ["bangla","phonetic","english"];
@@ -1383,10 +1371,8 @@ function onKey(key, kid){
       if(found) ch = found;
     }
     else if(shifted && ch.length === 1) ch = ch.toUpperCase();
-    typedText += ch;
     if(shifted){ shifted = false; renderKeys(); }
   }
-  renderTyped();
 }
 
 function setBoard(b, keepTabs){
@@ -2059,7 +2045,6 @@ function applyLanguage(next, animate){
   state.name = displayThemeName(state.name);
   renderColorRows();
   syncAll();
-  renderTyped();
   if(animate && !prefersReduced() && document.querySelector(".wrap").animate){
     document.querySelector(".wrap").animate(
       [{opacity:.35, transform:"translateY(3px)"},{opacity:1, transform:"none"}],
@@ -2083,8 +2068,7 @@ function syncAll(){
 renderColorRows();
 syncAll();
 renderKeys();
-renderTyped();
-applyLanguage("bn", false);
+applyLanguage("en", false);
 })();
 </script>
 </body>
