@@ -496,6 +496,89 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .ripple{position:absolute; border-radius:50%; background:currentColor; opacity:.16;
     transform:scale(0); pointer-events:none; animation:ripple .55s var(--ease) forwards; z-index:2}
   @keyframes ripple{to{transform:scale(2.6); opacity:0}}
+
+  /* ---- accuracy + scroll pass (2026-12-18) ---- */
+  /* geometry from app formulas @100%: pitch 161, key 138, vgap 23,
+     hgap 11.76, strip 110, all /1080 as cqw; rows are exact slots */
+  .kb{border-radius:0; padding:0 0 2.87cqw; box-shadow:none; transition:none}
+  .strip{height:10.185cqw; margin:0 0 1.389cqw; border-radius:0; transition:none}
+  .strip div{font-size:4.583cqw; padding:0 1.528cqw}
+  .strip div:nth-child(2){flex:32} .strip div:nth-child(3){flex:36} .strip div:nth-child(4){flex:32}
+  .strip .strip-expand{flex:0 0 9.167cqw; margin-right:2.037cqw; cursor:default; padding:0}
+  .strip .strip-expand svg{width:4.6cqw; height:4.6cqw}
+  .strip div + div{box-shadow:none; position:relative}
+  .strip div:nth-child(3)::before,.strip div:nth-child(4)::before{content:""; position:absolute;
+    left:-.127cqw; top:50%; transform:translateY(-50%); width:.255cqw; height:6.111cqw; background:rgba(8,11,11,.15)}
+  .krow{display:grid; gap:0; height:12.778cqw; margin-bottom:2.13cqw; align-items:center}
+  .key{height:12.778cqw; margin:0 .5445cqw; font-size:6.944cqw; border-radius:1.273cqw; transition:none}
+  .key .hint{top:0; right:.255cqw}
+  .key.func{font-size:4.259cqw}
+  .key.comma,.key.period{font-size:6.944cqw}
+  .key.space{font-size:4.315cqw; color:color-mix(in srgb, var(--hint) 50%, transparent)}
+  .key.enter{color:var(--enter-ink,#fff)}
+  .key.globe{color:var(--globe-ink,var(--ktext))}
+  .krow.bottom .key.sym{width:13.796cqw; justify-self:center; margin:0}
+  .krow.bottom .key.space{width:38.796cqw; justify-self:center; margin:0}
+  .krow.bottom .key.enter{width:13.981cqw; justify-self:center; margin:0}
+  /* Flat/Rounded pressed: letters key colour unadjusted, bare keys nothing */
+  .kb.style-flat .key:active,.kb.style-rounded .key:active{background:var(--keybg)}
+  .kb.style-flat .key.func:active,.kb.style-rounded .key.func:active{background:var(--funcbg)}
+  .kb.style-flat .key.comma:active,.kb.style-flat .key.period:active,.kb.style-flat .key.globe:active,
+  .kb.style-rounded .key.comma:active,.kb.style-rounded .key.period:active,.kb.style-rounded .key.globe:active{background:transparent}
+  .kb.style-flat .krow.bottom .key.sym:active,.kb.style-rounded .krow.bottom .key.sym:active{background:var(--func-pressed)}
+  .kb.style-flat .krow.bottom .key.space:active,.kb.style-rounded .krow.bottom .key.space:active{background:var(--key-pressed)}
+  .kb.style-flat .krow.bottom .key.enter:active,.kb.style-rounded .krow.bottom .key.enter:active{background:var(--accent-pressed)}
+  /* Bordered: bevel 1dp multiply band, gone when pressed; bottom faces full height */
+  .kb.style-bordered .key::after{height:.255cqw; background:rgba(0,0,0,.33)}
+  .kb.style-bordered .key:active::after{display:none}
+  .kb.style-bordered .krow.bottom .key.sym,.kb.style-bordered .krow.bottom .key.space,
+  .kb.style-bordered .krow.bottom .key.enter{width:auto; justify-self:stretch; margin:0 .5445cqw; height:12.778cqw; border-radius:1.273cqw}
+  /* Rounded pill 93.5x142.1, circle = pill height, pressed darkens */
+  .kb.style-rounded .key{height:13.157cqw; margin:0 .671cqw; border-radius:42.8% / 32.2%}
+  .kb.style-rounded .krow:not(.bottom) .key.wide::before{height:13.157cqw}
+  .kb.style-rounded .krow:not(.bottom) .key.wide:active::before{background:var(--func-pressed)}
+  .kb.style-rounded .key .hint{top:.63cqw}
+  /* Mechanical face 93.8x128.7 (bottom 128), labels x0.81, enter = accent family */
+  .kb.style-mechanical .key{height:11.917cqw; margin:0 .657cqw; font-size:5.63cqw}
+  .kb.style-mechanical .key.func{font-size:3.454cqw}
+  .kb.style-mechanical .key.comma,.kb.style-mechanical .key.period{font-size:5.63cqw}
+  .kb.style-mechanical .key.sym{font-size:3.657cqw}
+  .kb.style-mechanical .krow.bottom .key{height:11.852cqw}
+  .kb.style-mechanical .krow.bottom .key.sym{width:13.796cqw; margin:0}
+  .kb.style-mechanical .krow.bottom .key.space{width:38.796cqw; margin:0; font-size:4.315cqw}
+  .kb.style-mechanical .krow.bottom .key.enter{width:13.981cqw; margin:0; background:var(--accentbg); color:var(--enter-ink,#fff)}
+  .kb.style-mechanical .key:active{background:var(--key-pressed)}
+  .kb.style-mechanical .key.func:active,.kb.style-mechanical .key.comma:active,
+  .kb.style-mechanical .key.period:active,.kb.style-mechanical .key.globe:active{background:var(--func-pressed)}
+  .kb.style-mechanical .key.enter:active{background:var(--accent-pressed)}
+  .kb.style-mechanical .key:active svg{transform:translate(-.528cqw,-.528cqw)}
+  .kb.style-mechanical .key .hint{top:.6cqw; right:.52cqw}
+  /* scroll performance: no fixed-attachment gradients, no backdrop blur,
+     solid panels, lighter shadows, no paint-heavy transitions */
+  body{background-attachment:scroll; transition:none}
+  .panel,.preview-card,.step,.undo-pill{backdrop-filter:none; -webkit-backdrop-filter:none}
+  :root{--panel:#111a14; --panel2:#16211a; --preview-grad:linear-gradient(180deg,#141f18,#101711);
+    --shadow:0 10px 28px -18px rgba(0,0,0,.7)}
+  :root[data-theme="light"]{--panel:#fffdf6; --panel2:#ffffff;
+    --preview-grad:linear-gradient(180deg,#fffdf8,#fdf6e9);
+    --shadow:0 10px 28px -18px rgba(96,78,44,.35)}
+  .panel,.preview-card{transition:none}
+  .preset,.harmony,.btn,.seg button,.step,.chip{transition:transform .16s var(--ease), border-color .16s var(--ease), background-color .16s var(--ease)}
+  .preset:hover,.harmony:hover{box-shadow:none}
+  .hidden{display:none !important}
+  /* sticky = essentials only (tabs + slim typed + keyboard), opaque */
+  .preview-extra{margin-top:12px}
+  .contrast-bar{margin-top:0}
+  .contrast-bar.hidden{display:none}
+  @media (max-width:959px){
+    .preview-col{position:static; padding-top:0}
+    .preview-card.sticky-part{position:sticky; top:6px; z-index:40; padding:10px 10px 8px;
+      box-shadow:0 14px 30px -18px rgba(0,0,0,.45)}
+    .preview-top{margin-bottom:8px}
+    .typed{min-height:38px; padding:7px 12px; font-size:15px; margin-bottom:8px; border-radius:12px}
+    .panel{scroll-margin-top:430px}
+  }
+
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important; animation:none !important}
     html{scroll-behavior:auto}
@@ -546,7 +629,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 
   <div class="layout">
     <div class="preview-col rise d1">
-      <div class="preview-card">
+      <div class="preview-card sticky-part">
         <div class="preview-top">
           <div class="seg" id="boardTabs" role="group" aria-label="বোর্ড" data-i18n-aria="boardAria">
             <button data-board="bangla" aria-pressed="true" data-i18n="boardBangla">বাংলা</button>
@@ -563,7 +646,9 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
             <div id="keys"></div>
           </div>
         </div></div>
-        <div class="contrast-bar" id="contrastBar" role="status">
+      </div>
+      <div class="preview-card preview-extra">
+        <div class="contrast-bar hidden" id="contrastBar" role="status">
           <span class="dot" aria-hidden="true"></span>
           <p id="contrastText">লেখা পরিষ্কার পড়া যাচ্ছে</p>
           <button id="contrastFix" class="hidden" data-i18n="fixText">লেখা ঠিক করুন</button>
@@ -941,10 +1026,12 @@ function displayThemeName(name){
 }
 
 var ICONS = {
- shift:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5 20.5 12h-4.6v7.5H8.1V12H3.5Z"/></svg>',
- back:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 5H9.2L2.6 12l6.6 7H21a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Zm-6.6 8.6-1.4 1.4-2.5-2.5-2.5 2.5-1.4-1.4 2.5-2.5-2.5-2.5 1.4-1.4 2.5 2.5 2.5-2.5 1.4 1.4-2.5 2.5Z"/></svg>',
- globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="8.6"/><path d="M3.4 12h17.2M12 3.4c2.4 2.4 3.6 5.3 3.6 8.6s-1.2 6.2-3.6 8.6c-2.4-2.4-3.6-5.3-3.6-8.6s1.2-6.2 3.6-8.6Z"/></svg>',
- enter:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.5 5h-9v5.6H5.6l4.7-4.7L8.9 4.5 2 11.4l6.9 6.9 1.4-1.4-4.7-4.7h11.2a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1Z" transform="scale(-1,1) translate(-24,0)"/></svg>'
+ shift:'<svg viewBox="0 0 960 960" fill="currentColor"><path d="M320,840L320,520L120,520L480,80L840,520L640,520L640,840L320,840ZM400,760L560,760L560,440L671,440L480,206L289,440L400,440L400,760Z"/></svg>',
+ shiftShifted:'<svg viewBox="0 0 960 960" fill="currentColor"><path d="M320,840L320,520L120,520L480,80L840,520L640,520L640,840L320,840Z"/></svg>',
+ back:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M22,3L7,3c-0.69,0 -1.23,0.35 -1.59,0.88L0,12l5.41,8.11c0.36,0.53 0.9,0.89 1.59,0.89h15c1.1,0 2,-0.9 2,-2L24,5c0,-1.1 -0.9,-2 -2,-2zM22,19L7.07,19L2.4,12l4.66,-7L22,5v14zM10.41,17L14,13.41 17.59,17 19,15.59 15.41,12 19,8.41 17.59,7 14,10.59 10.41,7 9,8.41 12.59,12 9,15.59z"/></svg>',
+ globe:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3c-0.3-1.3-0.8-2.5-1.4-3.6A8 8 0 0 1 18.9 8zm-7-4a14 14 0 0 1 2 4h-4a14 14 0 0 1 2-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4H4.3zm0.8 2h3c0.3 1.3 0.7 2.5 1.3 3.6A8 8 0 0 1 5.1 16zm3-8H5a8 8 0 0 1 4.3-3.6C8.8 5.5 8.4 6.7 8 8zM12 20a14 14 0 0 1-2-4h4a14 14 0 0 1-2 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4zm0.3 5.6c0.6-1.2 1-2.4 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4h-3.3z"/></svg>',
+ numpad:'<svg viewBox="0 0 1350 1350" fill="currentColor"><path d="M809.9,195c-18.5,3.7 -35.4,10.9 -48.1,20.6 -9.4,7.1 -22.7,20.9 -28.4,29.4 -6.8,10.3 -13.4,24 -13.4,28 0,2.1 3.9,4.1 21,10.5 5.2,2 10.9,4.2 12.5,4.9 7.6,3.4 10.3,4 11.9,2.7 0.9,-0.8 1.6,-2.1 1.6,-3 0,-3.2 6.9,-15.7 11.9,-21.5 21.9,-25.6 55.4,-32.7 86.2,-18.4 15.9,7.4 26.9,19.7 32.3,36.1 2.1,6.3 2.1,25.1 0.1,33.2 -4.3,16.8 -11.9,29.3 -32.4,53 -17.4,20.1 -22.6,25.5 -92.3,96.4l-53.7,54.6 0.2,24.5 0.2,24.5 117.4,0.3c93.3,0.2 117.6,-0 118.3,-1 0.4,-0.7 0.8,-10.6 0.8,-22.1 0,-19.4 -0.1,-20.8 -2,-22.7 -2,-2 -3.3,-2 -84,-2 -70,-0 -82,-0.2 -82,-1.4 0,-0.8 25.8,-27.5 57.3,-59.3 59.4,-60 60.6,-61.3 72.9,-77.8 15.6,-21.1 23.2,-36.4 30.4,-61.5 2.9,-9.9 2.7,-38.6 -0.3,-49 -6,-20.5 -13.8,-33.8 -28.7,-48.2 -22.6,-22 -51.5,-32.9 -86.6,-32.7 -9.4,0.1 -17.5,0.7 -23.1,1.9z"/><path d="M508,202c-4.2,0.9 -8,2.5 -23,9.7 -6.3,3 -14.2,6.8 -17.5,8.3 -3.3,1.6 -10.4,4.9 -15.7,7.4 -5.4,2.5 -10,4.6 -10.2,4.6 -0.3,-0 -7.6,3.4 -16.3,7.6 -8.7,4.1 -17.7,8.4 -20,9.5 -6.6,3.2 -7,4.1 -4.1,10.2 4.9,10.2 8.8,18.7 8.8,19.1 0,0.3 1.6,3.9 3.5,8 4.1,8.9 4.4,9 14.2,4.5 3.8,-1.7 10.6,-4.7 15.3,-6.6 9.4,-3.9 15,-6.4 22.5,-9.8 2.8,-1.3 7.9,-3.5 11.5,-5 3.6,-1.5 7.1,-3.2 7.7,-3.7 0.7,-0.6 2,-0.8 2.8,-0.4 1.3,0.5 1.5,18.1 1.7,152.8l0.3,152.3 24.8,0.3 24.7,0.2 -0.2,-184.7 -0.3,-184.7 -13.5,-0.1c-7.4,-0.1 -15.1,0.1 -17,0.5z"/><path d="M462 708a108 108 0 0 0-68 41c-8 10-19 29-18 33 0 1 24 12 40 18 6 2 5 3 10-8 7-13 15-23 27-30 10-6 36-10 47-7l8 2c14 3 28 13 36 26 7 13 8 35 1 49-3 7-4 9-10 15-7 7-13 12-24 16-7 3-13 3-34 4l-21 1v46h20c26 1 31 2 44 7s31 21 36 33c4 7 7 19 7 26 0 6-3 18-6 26-9 18-29 33-53 37-17 4-32 2-48-6-8-4-11-5-18-13a79 79 0 0 1-21-33c-1-5-3-8-4-8-2-1-41 15-44 17-1 2-1 3 1 8a138 138 0 0 0 55 67c14 9 15 9 28 13s16 4 37 4c20 0 28 0 40-4 33-11 62-34 74-62 14-30 13-66-2-93-9-16-26-32-43-40-7-4-8-5-2-8s18-12 23-18c10-11 16-22 20-38 3-13 2-39-3-53-10-30-38-55-72-65-19-5-46-7-63-3z"/><path d="M884 715c-3 0-3 0-34 46a1465 1465 0 0 1-24 36l-85 126-23 35-8 11v17l1 19c2 2 10 2 87 2l87 1 1 39v36l25 1h24l1-37 1-39 22-1 23-1c2-1 2-2 2-22l-1-23c-1-1-5-2-23-2l-23-1-1-122-1-121h-51zm2 160c0 81 0 83-2 84a1172 1172 0 0 1-114-1l5-9a2963 2963 0 0 0 44-64l18-26 18-27 18-26c9-15 11-16 12-15l1 84z"/></svg>',
+ enter:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,7v4H5.83l3.58,-3.59L8,6l-6,6 6,6 1.41,-1.41L5.83,13H21V7z"/></svg>'
 };
 
 /* key: {t:label, h:hint, w:width fraction, f:func, a:action, cls} */
@@ -968,34 +1055,56 @@ var BOARD_META = {
 var LAYOUTS = {
  bangla: [
   [K("ঙ","১"),K("য","২"),K("ড","৩"),K("প","৪"),K("ট","৫"),K("চ","৬"),K("জ","৭"),K("হ","৮"),K("গ","৯"),K("ড়","০")],
-  [SPACER,K("ৃ","ঐ"),K("ু","উ"),K("ি","ই"),K("ব","ভ"),K("্","◌়"),K("া","আ"),K("ক","খ"),K("ত","ৎ"),K("দ","ধ"),SPACER],
-  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("ঁ","◌ঃ"),K("ো","ও"),K("ে","এ"),K("র","র‍্য"),K("ন","ণ"),K("স","ষ"),K("ম","শ"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+  [SPACER,K("ৃ","ঐ"),K("ু","উ"),K("ি","ই"),K("ব","ভ"),K("্","়"),K("া","আ"),K("ক","খ"),K("ত","ৎ"),K("দ","ধ"),SPACER],
+  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("ঁ","ঃ"),K("ো","ও"),K("ে","এ"),K("র","র‍্য"),K("ন","ণ"),K("স","ষ"),K("ম","শ"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
   bottomRow("?১২৩","National","।")
  ],
  phonetic: [
   [K("q","1"),K("w","2"),K("e","3"),K("r","4"),K("t","5"),K("y","6"),K("u","7"),K("i","8"),K("o","9"),K("p","0")],
-  [SPACER,K("a","@"),K("s","#"),K("d","৳"),K("f","¯"),K("g","&"),K("h","-"),K("j","+"),K("k","("),K("l",")"),SPACER],
-  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("z","*"),K("x","\""),K("c","'"),K("v","◌ঃ"),K("b",";"),K("n","!"),K("m","?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+  [SPACER,K("a","@"),K("s","#"),K("d","৳"),K("f","_"),K("g","&"),K("h","-"),K("j","+"),K("k","("),K("l",")"),SPACER],
+  [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("z","*"),K("x","\""),K("c","'"),K("v",":"),K("b",";"),K("n","!"),K("m","?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
   bottomRow("?১২৩","EN • BN","।")
  ],
  english: [
   [K("q","1"),K("w","2"),K("e","3"),K("r","4"),K("t","5"),K("y","6"),K("u","7"),K("i","8"),K("o","9"),K("p","0")],
-  [SPACER,K("a","@"),K("s","#"),K("d","$"),K("f","¯"),K("g","&"),K("h","-"),K("j","+"),K("k","("),K("l",")"),SPACER],
+  [SPACER,K("a","@"),K("s","#"),K("d","$"),K("f","_"),K("g","&"),K("h","-"),K("j","+"),K("k","("),K("l",")"),SPACER],
   [{t:"shift",f:true,a:"shift",w:15,cls:"wide"},K("z","*"),K("x","\""),K("c","'"),K("v",":"),K("b",";"),K("n","!"),K("m","?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
   bottomRow("?123","English",".")
  ],
- symbols: [
-  [K("%"),K("\\"),K("|"),K("="),K("["),K("]"),K("<"),K(">"),K("{"),K("}")],
-  [K("@"),K("#"),K("$"),K("_"),K("&"),K("-"),K("+"),K("("),K(")"),K("/")],
-  [F("=\\<","noop",15,"wide"),K("*"),K("\""),K("'"),K(":"),K(";"),K("!"),K("?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
-  [F("অ","letters",1.49,"sym wide"),F(",","char",0.92,"comma"),
-   {t:"globe",f:true,a:"globe",w:0.92,cls:"globe"},
-   {t:"National",a:"space",w:4.19,cls:"space"},
-   F("।","char",0.92,"period"),
-   {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}]
- ]
+ symbols: [],
+ moreSymbols: []
 };
+function symbolRows(){
+  var bn = prevBoard !== "english";
+  var digits = bn ? "১২৩৪৫৬৭৮৯০" : "1234567890";
+  var sup = "¹²³⁴⁵⁶⁷⁸⁹⁰";
+  var row1 = Array.from(digits).map(function(d,i){ return K(d, sup[i]); });
+  return [
+    row1,
+    [K("@"),K("#"),K(bn ? "৳" : "$"),K("_","%"),K("&"),K("-","–"),K("+","±"),K("(","⁽"),K(")","⁾"),K("/")],
+    [F("= \\ <","moreSymbols",15,"wide"),K("*","†"),K("\""),K("'"),K(":"),K(";"),K("!"),K("?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+    [F(bn ? "কখগ" : "ABC","letters",1.49,"sym wide"),F(",","char",0.92,"comma"),
+     {t:"numpad",f:true,a:"noop",w:0.92,cls:"globe"},
+     {t:(BOARD_META[prevBoard]||BOARD_META.bangla).space,a:"space",w:4.19,cls:"space"},
+     F(".","char",0.92,"period"),
+     {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}]
+  ];
+}
+function moreSymbolRows(){
+  var bn = prevBoard !== "english";
+  return [
+    [K("~"),K("`"),K("|"),K("•"),K("√"),K("π"),K("÷"),K("×"),K("¶"),K("∆")],
+    [K("£"),K("€"),K("$"),K("^"),K("°"),K("="),K("{"),K("}"),K("\\"),K("©")],
+    [F(bn ? "?১২৩" : "?123","symbols",15,"wide"),K("®"),K("™"),K("%"),K("["),K("]"),K("<"),K(">"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+    symbolRows()[3]
+  ];
+}
 
+var NATIONAL_SHIFTED = [
+ ["ং","য়","ঢ","ফ","ঠ","ছ","ঝ","ঞ","ঘ","ঢ়"],
+ ["ঋ","ূ","ী","ভ","র্","অ","খ","থ","ধ"],
+ ["ঃ","ৌ","ৈ","্র","ণ","ষ","শ"]
+];
 var SUGGESTIONS = {
  bangla:["আমি","<b>বাংলা</b>","লিখছি"],
  phonetic:["ami","<b>বাংলা</b>","likhchi"],
@@ -1135,6 +1244,11 @@ function applyVars(){
   kb.style.setProperty("--key-pressed", adjustedColor(c.key));
   kb.style.setProperty("--func-pressed", adjustedColor(c.func));
   kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
+  var accN = parseInt(c.accent.slice(1),16);
+  var accBright = 0.299*((accN>>16)&255) + 0.587*((accN>>8)&255) + 0.114*(accN&255);
+  kb.style.setProperty("--enter-ink", accBright >= 210 ? "#444444" : "#ffffff");
+  kb.style.setProperty("--globe-ink",
+    (state.style === "mechanical" && luminance(c.board) > 0.55) ? "#4d4d4d" : c.text);
   kb.style.setProperty("--hint-weight",
     (state.style === "mechanical" && luminance(c.board) > 0.55) ? "400" : "700");
   kb.style.background = state.gradient
@@ -1150,9 +1264,11 @@ function keyId(rowIdx, key){ return board + ":" + rowIdx + ":" + key.t; }
 
 function renderKeys(animateRows){
   keysEl.innerHTML = "";
-  LAYOUTS[board].forEach(function(row, ri){
+  var rows = board === "symbols" ? symbolRows() : board === "moreSymbols" ? moreSymbolRows() : LAYOUTS[board];
+  rows.forEach(function(row, ri){
     var rowEl = document.createElement("div");
-    rowEl.className = "krow" + (ri === LAYOUTS[board].length - 1 ? " bottom" : "");
+    rowEl.className = "krow" + (ri === rows.length - 1 ? " bottom" : "");
+    rowEl.style.gridTemplateColumns = row.map(function(k){ return (k.w||10) + "fr"; }).join(" ");
     if(animateRows && !prefersReduced()){
       rowEl.classList.add("row-in");
       rowEl.style.animationDelay = (ri * 30) + "ms";
@@ -1172,17 +1288,13 @@ function renderKeys(animateRows){
       var kid = keyId(ri, key);
       b.dataset.kid = kid;
       var label = key.t;
-      /* symbols board bottom row follows the board it came from */
-      if(board === "symbols" && ri === LAYOUTS[board].length - 1){
-        var meta = BOARD_META[prevBoard] || BOARD_META.bangla;
-        if(key.cls.indexOf("sym") >= 0) label = prevBoard === "english" ? "ABC" : "অ";
-        else if(key.cls === "space") label = meta.space;
-        else if(key.cls === "period") label = meta.period;
-      }
-      if(ICONS[key.t]) b.innerHTML = ICONS[key.t];
+      if(ICONS[key.t]) b.innerHTML = (key.t === "shift" && shifted) ? ICONS.shiftShifted : ICONS[key.t];
       else {
         var shown = label;
-        if(shifted && board === "bangla" && key.h) shown = key.h.replace("◌","");
+        if(shifted && board === "bangla" && NATIONAL_SHIFTED[ri]){
+          var idx = row.slice(0, row.indexOf(key)).filter(function(k){ return !k.spacer && !k.f; }).length;
+          if(NATIONAL_SHIFTED[ri][idx]) shown = NATIONAL_SHIFTED[ri][idx];
+        }
         else if(shifted && board !== "bangla" && label.length === 1) shown = label.toUpperCase();
         var lb = document.createElement("span");
         if(Array.from(shown).length > 2 && key.cls !== "space") lb.className = "lbl-x";
@@ -1196,7 +1308,7 @@ function renderKeys(animateRows){
         lb.textContent = shown;
         b.appendChild(lb);
       }
-      if(key.h){
+      if(key.h && !(shifted && board === "bangla")){
         var h = document.createElement("span"); h.className = "hint"; h.textContent = key.h;
         b.appendChild(h);
       }
@@ -1213,11 +1325,14 @@ function renderKeys(animateRows){
     });
     keysEl.appendChild(rowEl);
   });
-  stripEl.innerHTML = SUGGESTIONS[board].map(function(s){ return "<div>" + s + "</div>"; }).join("");
+  var sug = SUGGESTIONS[board] || SUGGESTIONS.symbols;
+  stripEl.innerHTML = '<div class="strip-expand" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7.41,8.59L12,13.17l4.59,-4.58L18,10l-6,6 -6,-6z"/></svg></div>' +
+    sug.map(function(s){ return "<div>" + s + "</div>"; }).join("");
   if(animateRows && !prefersReduced()){
     stripEl.classList.remove("row-in"); void stripEl.offsetWidth; stripEl.classList.add("row-in");
   }
   Array.prototype.forEach.call(stripEl.children, function(el){
+    if(el.classList.contains("strip-expand")) return;
     el.addEventListener("click", function(){
       typedText += el.textContent + " "; renderTyped();
     });
@@ -1255,12 +1370,19 @@ function onKey(key, kid){
     var next = order[(order.indexOf(board) + 1) % order.length];
     setBoard(next); return;
   }
-  else if(a === "symbols"){ prevBoard = board; setBoard("symbols", true); return; }
+  else if(a === "symbols"){ if(board !== "moreSymbols") prevBoard = board; setBoard("symbols", true); return; }
+  else if(a === "moreSymbols"){ setBoard("moreSymbols", true); return; }
   else if(a === "letters"){ setBoard(prevBoard); return; }
   else if(a === "noop"){ return; }
   else {
     var ch = key.t;
-    if(shifted && ch.length === 1) ch = ch.toUpperCase();
+    if(shifted && board === "bangla"){
+      var rows2 = LAYOUTS.bangla, found = null;
+      rows2.forEach(function(r,ri2){ var i2 = r.filter(function(k){ return !k.spacer && !k.f; }).indexOf(key);
+        if(i2 >= 0 && NATIONAL_SHIFTED[ri2]) found = NATIONAL_SHIFTED[ri2][i2]; });
+      if(found) ch = found;
+    }
+    else if(shifted && ch.length === 1) ch = ch.toUpperCase();
     typedText += ch;
     if(shifted){ shifted = false; renderKeys(); }
   }
@@ -1296,14 +1418,15 @@ function updateContrast(){
   var bar = $("contrastBar"), txt = $("contrastText"), fix = $("contrastFix");
   if(worst < 3){
     contrastBad = true;
-    bar.classList.add("warn"); fix.classList.remove("hidden");
+    bar.classList.remove("hidden"); bar.classList.add("warn"); fix.classList.remove("hidden");
     txt.textContent = t("contrastWarnStrong");
   } else if(worst < 4.5){
     contrastBad = true;
-    bar.classList.add("warn"); fix.classList.remove("hidden");
+    bar.classList.remove("hidden"); bar.classList.add("warn"); fix.classList.remove("hidden");
     txt.textContent = t("contrastWarnSoft");
   } else {
     contrastBad = false;
+    bar.classList.add("hidden");
     bar.classList.remove("warn"); fix.classList.add("hidden");
     txt.textContent = t("contrastOk");
   }
