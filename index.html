@@ -683,6 +683,13 @@ footer{text-align:center}
 .toast.has-check .toast-check{display:grid;animation:toastCheck .38s cubic-bezier(.34,1.56,.64,1)}
 @keyframes toastCheck{from{transform:scale(.4);opacity:0}to{transform:scale(1);opacity:1}}
 .preset.active.just .tick{animation:toastCheck .38s cubic-bezier(.34,1.56,.64,1)}
+/* layout 2026-12-18: tabs scroll away; sticky = keyboard + name/Reset row */
+.preview-top-scroll{margin-bottom:8px}
+.name-reset-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;min-height:40px}
+.name-reset-row .current-name{margin-left:0;text-align:left;min-width:0}
+.name-reset-row .current-name b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+.name-reset-row .btn{flex:none;border-radius:14px;padding:8px 18px;min-height:40px;font-size:14.5px;font-weight:700;border:0;background:var(--panel);color:var(--ink);box-shadow:0 2px 10px rgba(20,26,46,.06);white-space:nowrap;gap:6px;line-height:1.15}
+.shuffle-row{margin:12px 0 2px}
 </style>
 </head>
 <body>
@@ -721,16 +728,15 @@ footer{text-align:center}
 
 
   <div class="layout">
+    <div class="preview-top preview-top-scroll">
+      <div class="seg" id="boardTabs" role="group" aria-label="বোর্ড" data-i18n-aria="boardAria">
+        <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
+        <button data-board="bangla" aria-pressed="true" data-i18n="boardBangla">বাংলা</button>
+        <button data-board="phonetic" aria-pressed="false" data-i18n="boardPhonetic">ফনেটিক</button>
+      </div>
+    </div>
     <div class="preview-col">
       <div class="preview-card sticky-part">
-        <div class="preview-top">
-          <div class="seg" id="boardTabs" role="group" aria-label="বোর্ড" data-i18n-aria="boardAria">
-            <button data-board="english" aria-pressed="false" data-i18n="boardEnglish">ইংরেজি</button>
-            <button data-board="bangla" aria-pressed="true" data-i18n="boardBangla">বাংলা</button>
-            <button data-board="phonetic" aria-pressed="false" data-i18n="boardPhonetic">ফনেটিক</button>
-          </div>
-          <div class="current-name"><b id="currentName">বৈশাখ</b></div>
-        </div>
         <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
           <div class="bgimg" id="bgimg"></div>
           <div class="inner">
@@ -738,9 +744,8 @@ footer{text-align:center}
             <div id="keys"></div>
           </div>
         </div></div>
-        <div class="preview-actions borno-actions">
-          <button class="btn primary" id="shuffleBtn"><span aria-hidden="true">🔀</span><span data-i18n="shuffle">Shuffle</span></button>
-          <button class="btn primary shade" id="shadeBtn"><span aria-hidden="true">🎨</span><span data-i18n="newShade">New shade</span></button>
+        <div class="name-reset-row">
+          <div class="current-name"><b id="currentName">বৈশাখ</b></div>
           <button class="btn" id="resetBtn"><span aria-hidden="true">↺</span><span data-i18n="reset">Reset</span></button>
         </div>
       </div>
@@ -752,6 +757,11 @@ footer{text-align:center}
           <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
           <button data-variant="night" aria-pressed="false" data-i18n="variantNight">রাতের রূপ</button>
         </div>
+      </div>
+
+      <div class="borno-actions shuffle-row">
+        <button class="btn primary" id="shuffleBtn"><span aria-hidden="true">🔀</span><span data-i18n="shuffle">Shuffle</span></button>
+        <button class="btn primary shade" id="shadeBtn"><span aria-hidden="true">🎨</span><span data-i18n="newShade">New shade</span></button>
       </div>
 
       <section class="panel rise d2" id="step-preset">
