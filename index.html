@@ -1107,60 +1107,8 @@ header .header-actions{top:20px;right:2px}
 @media(min-width:700px){header{padding-top:2px}header .header-actions{top:22px}}
 </style>
 
-<style>
-/* Pohela Boishakh FULL decoration TEST — only ?date=2026-04-14.
-   Normal days and other occasions: card ordering only, unchanged. */
-body.boishakh-test{--accent:#c1272d;--accent2:#e07a1f;--accent-line:rgba(193,39,45,.55);
-  --glow-a:rgba(244,162,33,.28);--glow-b:rgba(193,39,45,.16);--glow-c:rgba(23,185,106,.14);
-  --focus-ring:0 0 0 4px rgba(193,39,45,.18)}
-body.boishakh-test header{position:relative;margin-bottom:7px}
-body.boishakh-test header .titles{position:relative;z-index:2}
-body.boishakh-test header .header-actions{z-index:4}
-.boishakh-doodle{position:absolute;inset:-14px -10px auto -10px;height:118px;pointer-events:none;z-index:1;overflow:hidden;border-radius:0 0 28px 28px}
-.boishakh-doodle .sun{position:absolute;right:92px;top:-38px;width:58px;height:58px;border-radius:50%;
-  background:radial-gradient(circle at 38% 38%,#ffd98a,#f42a41 62%,#c1272d);opacity:.9;
-  box-shadow:0 0 0 10px rgba(244,162,33,.16),0 0 44px rgba(244,42,65,.35);animation:boishakh-sun 5s ease-in-out infinite}
-@keyframes boishakh-sun{50%{transform:scale(1.045)}}
-.boishakh-doodle svg{position:absolute;inset:0;width:100%;height:100%}
-/* Greeting pill: flexible for longer / multiple messages — text wraps
-   inside a capped width, never overflows the header on narrow screens. */
-.boishakh-greeting{position:relative;z-index:3;display:inline-flex;flex-wrap:wrap;align-items:flex-start;
-  column-gap:7px;row-gap:2px;max-width:min(100%,34rem);box-sizing:border-box;
-  margin-top:11px;padding:7px 14px;border-radius:18px;
-  background:linear-gradient(135deg,#fffaf0,#fff1dc);
-  box-shadow:0 2px 10px rgba(122,31,31,.14),inset 0 1px 0 rgba(255,255,255,.85);
-  border:1px solid rgba(193,39,45,.4);color:#7a1f1f;font-size:12.5px;font-weight:700;
-  letter-spacing:.02em;line-height:1.45}
-:root[data-theme="dark"] .boishakh-greeting{background:linear-gradient(135deg,#3d1a20,#33161a);color:#ffd9a8;border-color:rgba(244,162,33,.45);
-  box-shadow:0 2px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,217,168,.14)}
-.boishakh-greeting i{flex:0 0 auto;width:7px;height:7px;margin-top:5px;border-radius:50%;background:#f42a41;box-shadow:0 0 0 3px rgba(244,42,65,.18)}
-.boishakh-greeting .greeting-msg{min-width:0;overflow-wrap:break-word}
-.boishakh-greeting .greeting-sep{opacity:.55;margin-left:7px}
-@media(max-width:480px){.boishakh-greeting{max-width:100%;padding:6px 12px;border-radius:16px;font-size:12px}}
-body.boishakh-test .cat-head .cat-num{background:linear-gradient(145deg,#f42a41,#e07a1f);color:#fff}
-@media(prefers-reduced-motion:reduce){.boishakh-doodle .sun{animation:none}}
-</style>
 
 
-<style>
-/* Eid FULL decoration TEST — only ?date=2026-03-20. */
-body.eid-test{--accent:#0a7a4d;--accent2:#c99700;--accent-line:rgba(10,122,77,.5);--glow-a:rgba(201,151,0,.25);--glow-b:rgba(10,122,77,.16);--focus-ring:0 0 0 4px rgba(10,122,77,.18)}
-body.eid-test header{position:relative;margin-bottom:7px}
-body.eid-test header .titles{position:relative;z-index:2}
-body.eid-test header .header-actions{z-index:4}
-.eid-doodle{position:absolute;inset:-14px -10px auto -10px;height:118px;pointer-events:none;z-index:1;overflow:hidden;border-radius:0 0 28px 28px}
-.eid-doodle svg{position:absolute;inset:0;width:100%;height:100%}
-.eid-doodle .lantern{animation:eid-sway 4s ease-in-out infinite;transform-origin:top center}
-@keyframes eid-sway{50%{transform:rotate(3deg)}}
-.eid-greeting{position:relative;z-index:3;display:inline-flex;flex-wrap:wrap;align-items:flex-start;column-gap:7px;row-gap:2px;max-width:min(100%,34rem);box-sizing:border-box;margin-top:11px;padding:7px 14px;border-radius:18px;background:linear-gradient(135deg,#f2fff6,#fff7dd);box-shadow:0 2px 10px rgba(6,80,50,.16),inset 0 1px 0 rgba(255,255,255,.9);border:1px solid rgba(10,122,77,.45);color:#064e33;font-size:12.5px;font-weight:700;letter-spacing:.02em;line-height:1.45}
-:root[data-theme="dark"] .eid-greeting{background:linear-gradient(135deg,#0b2e21,#2e2a10);color:#ffe9a8;border-color:rgba(201,151,0,.55)}
-.eid-greeting i{flex:0 0 auto;width:7px;height:7px;margin-top:5px;border-radius:50%;background:#c99700;box-shadow:0 0 0 3px rgba(201,151,0,.2)}
-.eid-greeting .greeting-msg{min-width:0;overflow-wrap:break-word}
-.eid-greeting .greeting-sep{opacity:.55;margin-left:7px}
-@media(max-width:480px){.eid-greeting{max-width:100%;padding:6px 12px;border-radius:16px;font-size:12px}}
-body.eid-test .cat-head .cat-num{background:linear-gradient(145deg,#0a7a4d,#c99700);color:#fff}
-@media(prefers-reduced-motion:reduce){.eid-doodle .lantern{animation:none}}
-</style>
 
 <style>
 /* Preset cards: exactly equal width/height in every row (user 2026-12-18).
@@ -2985,64 +2933,7 @@ var OCCASION=(function(){
   var now=q?new Date(q+"T12:00:00"):new Date();
   return isNaN(now)?null:occasionFor(now);
 })();
-/* Full Boishakh decoration is a TEST gated to the exact test date only. */
-(function(){
-  var q=new URLSearchParams(location.search).get("date");
-  if(q!=="2026-04-14"||!OCCASION||OCCASION.id!=="boishakh") return;
-  document.body.classList.add("boishakh-test");
-  var header=document.querySelector("header"); if(!header) return;
-  var petals="",i,a,x,y;
-  for(i=0;i<12;i++){a=i*Math.PI/6;x=348+Math.cos(a)*18;y=88+Math.sin(a)*18;
-    petals+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="9" ry="4.5" transform="rotate('+(i*30)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}
-  var d=document.createElement("div"); d.className="boishakh-doodle"; d.setAttribute("aria-hidden","true");
-  d.innerHTML='<span class="sun"></span><svg viewBox="0 0 390 118" preserveAspectRatio="none">'
-    +'<g fill="none" stroke="#c1272d" stroke-width="1.4" opacity=".32"><circle cx="348" cy="88" r="11"/><circle cx="348" cy="88" r="23" stroke-dasharray="3 6"/></g>'
-    +'<g fill="rgba(244,162,33,.20)" stroke="rgba(193,39,45,.55)" stroke-width="1">'+petals+'</g>'
-    +'<path d="M292 112 Q316 102 340 112 T390 112" fill="none" stroke="#0a8a4d" stroke-width="2.2" opacity=".55"/>'
-    +'<path d="M292 117 Q316 108 340 117 T390 117" fill="none" stroke="#f4a221" stroke-width="2.2" opacity=".65"/></svg>';
-  header.insertBefore(d,header.firstChild);
-  var titles=header.querySelector(".titles");
-  if(titles){var g=document.createElement("div");g.className="boishakh-greeting";
-    /* Add more strings here for extra greeting messages — the pill
-       wraps them (with · separators) and never overflows. */
-    var greetings=["Shubho Noboborsho","Pohela Boishakh"];
-    g.appendChild(document.createElement("i"));
-    greetings.forEach(function(msg,idx){
-      var s=document.createElement("span");s.className="greeting-msg";s.textContent=msg;
-      if(idx<greetings.length-1){var sep=document.createElement("span");sep.className="greeting-sep";sep.textContent="·";s.appendChild(sep);}
-      g.appendChild(s);
-    });
-    titles.appendChild(g);}
-})();
 
-/* Full Eid decoration TEST gated to exact test date only. */
-(function(){
-  var q=new URLSearchParams(location.search).get("date");
-  if(q!=="2026-03-20"||!OCCASION||OCCASION.id!=="eid") return;
-  document.body.classList.add("eid-test");
-  var header=document.querySelector("header"); if(!header) return;
-  var d=document.createElement("div"); d.className="eid-doodle"; d.setAttribute("aria-hidden","true");
-  d.innerHTML='<svg viewBox="0 0 390 118" preserveAspectRatio="none">'
-    +'<defs><radialGradient id="eidMoon"><stop offset="0" stop-color="#ffeeb0"/><stop offset="1" stop-color="#e6b800"/></radialGradient></defs>'
-    +'<path d="M330 8a30 30 0 1 0 18 52 24 24 0 1 1-18-52z" fill="url(#eidMoon)" opacity=".95"/>'
-    +'<path d="M352 18l2.2 5.4 5.8.5-4.4 3.8 1.4 5.7-5-3-5 3 1.4-5.7-4.4-3.8 5.8-.5z" fill="#f4c542"/>'
-    +'<g fill="#e6b800" opacity=".8"><circle cx="300" cy="24" r="1.8"/><circle cx="318" cy="52" r="1.4"/><circle cx="368" cy="66" r="1.6"/><circle cx="282" cy="44" r="1.3"/></g>'
-    +'<g class="lantern"><line x1="262" y1="0" x2="262" y2="22" stroke="#0a7a4d" stroke-width="1.4"/><rect x="254" y="22" width="16" height="5" rx="2" fill="#0a7a4d"/><path d="M252 27h20l-3 22h-14z" fill="rgba(255,214,90,.85)" stroke="#c99700"/><rect x="257" y="49" width="10" height="4" rx="2" fill="#0a7a4d"/></g>'
-    +'<g class="lantern"><line x1="228" y1="0" x2="228" y2="14" stroke="#0a7a4d" stroke-width="1.2"/><rect x="221" y="14" width="14" height="4" rx="2" fill="#0a7a4d"/><path d="M219 18h18l-3 18h-12z" fill="rgba(255,214,90,.7)" stroke="#c99700"/><rect x="224" y="36" width="8" height="3" rx="1.5" fill="#0a7a4d"/></g>'
-    +'<path d="M230 112 Q270 100 310 112 T390 112" fill="none" stroke="#0a7a4d" stroke-width="2.2" opacity=".5"/>'
-    +'<path d="M230 117 Q270 106 310 117 T390 117" fill="none" stroke="#c99700" stroke-width="2.2" opacity=".65"/></svg>';
-  header.insertBefore(d,header.firstChild);
-  var titles=header.querySelector(".titles");
-  if(titles){var g=document.createElement("div");g.className="eid-greeting";
-    var greetings=["Eid Mubarak","ঈদ মোবারক"];
-    g.appendChild(document.createElement("i"));
-    greetings.forEach(function(msg,idx){
-      var sp=document.createElement("span");sp.className="greeting-msg";sp.textContent=msg;
-      if(idx<greetings.length-1){var sep=document.createElement("span");sep.className="greeting-sep";sep.textContent="·";sp.appendChild(sep);}
-      g.appendChild(sp);
-    });
-    titles.appendChild(g);}
-})();
 function occasionOrder(){
   var idx=PRESETS.map(function(_,i){return i;});
   if(!OCCASION) return idx;
