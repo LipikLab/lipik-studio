@@ -2,7 +2,7 @@
 
 Premium web page for making Lipik keyboard themes — colours, per-key paint,
 background photo, spacebar photo,
-special-key colours (spacebar / Enter / ?123), day/night variants — and sharing them as `.lipiktheme`
+special-key colours (spacebar / Enter / ?123), letter font picker, day/night variants — and sharing them as `.lipiktheme`
 files.
 
 - `index.html` — the whole page, one self-contained file, no build step.
@@ -12,7 +12,7 @@ files.
 
 ## Rules baked in
 
-- Import/export changes colours and background only — never key shape/size,
+- Import/export changes colours, background and letter font only — never key shape/size,
   keyboard height, style, or any app setting. `suggestedStyle` is info only.
 - Preview keyboard is built from the app's own measurements at fresh-install
   defaults (100% height): Bangla / Phonetic / English boards, all four
@@ -29,4 +29,4 @@ files.
 Everything runs on the visitor's device. Photos and themes are never sent
 anywhere; there are no trackers. The only external request is Google Fonts
 (Tenor Sans, Allura, Baloo Da 2, Hind Siliguri, Roboto,
-Noto Sans Bengali).
+Noto Sans Bengali, Tiro Bangla, Galada, Atma, Mina, Poppins, Comfortaa).

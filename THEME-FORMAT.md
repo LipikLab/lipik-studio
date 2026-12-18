@@ -24,6 +24,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `schemaVersion` | number | `1`. Reject any other value. |
 | `name` | string | Theme name shown in the app theme list. |
 | `author` | string | Creator name, may be empty. |
+| `font` | string | Letter font, shared by both variants (see Font). |
 | `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. |
 | `colors` | object | Day variant colours (mirror of `variants.day.colors`, for simple readers). |
 | `gradient` | boolean | Day variant gradient on/off (mirror). |
@@ -135,6 +136,24 @@ A file with no `variants` is a day-only theme built from the top-level
   When present, the app uses it exactly where it would use its
   Colour (night) choice. Importing never changes the day/night setting.
 
+## Font
+
+`font` default `"default"`. Optional letter font for key labels, hints
+and the suggestion strip, shared by both variants. One of exactly:
+`"default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
+`"Galada"`, `"Atma"`, `"Mina"`, `"Poppins"`, `"Comfortaa"`.
+Any other value (including non-strings) rejects the whole file.
+Missing/`null` imports as `"default"`; older readers ignore it.
+
+- The app bundles these OFL fonts; no font file travels in the theme.
+- Apply the chosen font first, then fall back per glyph to the app's
+  usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
+  `Poppins` and `Comfortaa` have no Bangla glyphs, so Bangla letters
+  fall back while Latin letters use the chosen font — exactly as the
+  page preview shows.
+- Font choice never changes key size, shape, height or any setting.
+  Load once at apply time, never per keystroke.
+
 ## Gradient angle convention
 
 CSS `linear-gradient(<angle>deg, board, board2)` semantics:
@@ -205,7 +224,7 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 1. Validate everything before applying anything. On any failure: show a
    friendly error, keep the current theme untouched. Never crash,
    never half-apply.
-2. Import changes **colours and background only**. Style, key shape/size,
+2. Import changes **colours, background and letter font only**. Style, key shape/size,
    keyboard height and every setting stay 100% as they were.
 3. Imported themes join the theme list with a delete icon; deleting one
    returns everything exactly to before. Maximum 20 imported themes.
@@ -217,9 +236,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit` and `labelPainted` are optional additions within
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted` and `font` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
-  board pattern, `textExplicit`/`hintExplicit: false` and no `labelPainted`.
+  board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
+  and `font: "default"`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.

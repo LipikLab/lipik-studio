@@ -15,7 +15,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 <title>Lipik Studio — নিজের কীবোর্ড নিজের সাজে</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Allura&family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Allura&family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&family=Tiro+Bangla&family=Galada&family=Atma:wght@500;600;700&family=Mina:wght@400;700&family=Poppins:wght@500;600;700&family=Comfortaa:wght@500;600;700&display=swap" rel="stylesheet" />
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -196,6 +196,17 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .current-name b{font-size:15px; max-width:112px}
     .current-name span{font-size:10px; letter-spacing:.04em}
   }
+
+  /* font picker */
+  .font-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  @media(max-width:560px){.font-grid{grid-template-columns:repeat(2,1fr)}}
+  .font-card{border:1px solid var(--line);background:var(--panel2);border-radius:14px;
+    padding:10px 8px 8px;text-align:center;color:var(--ink);min-height:64px;
+    transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .15s var(--spring)}
+  .font-card:active{transform:scale(.97)}
+  .font-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-line)}
+  .font-card .fsample{display:block;font-size:21px;line-height:1.35;white-space:nowrap;overflow:hidden}
+  .font-card .fname{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin-top:3px}
   @keyframes blink{50%{opacity:0}}
 
   /* keyboard — geometry, styles and hint anchors from the Lipik app
@@ -204,7 +215,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
      fractions of the 1080-wide board on the phone */
   .kb-wrap{container-type:inline-size}
   .kb{position:relative; border-radius:14px; padding:0 .65cqw 2.87cqw; overflow:hidden;
-    font-family:"Roboto","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif;
+    font-family:var(--kb-font,"Roboto","Noto Sans Bengali","Hind Siliguri",system-ui,sans-serif);
     --keybg:#fbf6ec; --funcbg:#effdec; --accentbg:#c1272d; --ktext:#191919; --hint:#7d7468;
     --kaccent:#c1272d; --kshadow:#c1272d; --kborder:#33302c; --strip:transparent;
     --key-pressed:#eee5d4; --func-pressed:#e2f2df; --accent-pressed:#a81f26; --hint-weight:700;
@@ -968,6 +979,12 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
         </div>
       </section>
 
+      <section class="panel" id="step-font">
+        <div class="panel-head"><h2><span data-i18n="fontH">Letter font</span></h2></div>
+        <p class="sub" data-i18n="fontSub">Pick a font for the key letters. It travels with the theme.</p>
+        <div class="font-grid" id="fontGrid" role="group" aria-label="Letter font"></div>
+      </section>
+
       <section class="panel">
         <div class="panel-head"><h2><span data-i18n="paintH">কী রাঙান</span></h2></div>
         <p class="sub" data-i18n="paintSub">পেইন্ট মোড চালু করে কী-তে ট্যাপ করুন। আবার ট্যাপে রং উঠবে।</p>
@@ -1239,6 +1256,7 @@ var I18N = {
   harmonyNames:["মিলিয়ে","বিপরীত","ত্রয়ী","নরম"],
   harmonyAria:"{name} রঙের মিশেল প্রয়োগ করুন",
   harmonyApplied:"{name} মিশেল বসানো হলো", harmonyNew:"নতুন মানানসই মিশেল দেখানো হলো",
+  fontH:"অক্ষরের ফন্ট", fontSub:"কী-এর অক্ষরের ফন্ট বাছুন — থিমের সঙ্গেই যাবে।", fontDefault:"আগের মতো", fontEnglishOnly:"শুধু English",
   styleH:"কী-স্টাইল দেখুন",
   styleSub:"শুধু প্রিভিউতে দেখার জন্য — থিম ইমপোর্ট করলে অ্যাপের স্টাইল, কী-এর আকার বা কোনো সেটিং বদলাবে না।",
   styleSegAria:"কী-স্টাইল",
@@ -1318,6 +1336,7 @@ var I18N = {
   harmonyNames:["Analogous","Complementary","Triad","Soft"],
   harmonyAria:"Apply the {name} colour mix",
   harmonyApplied:"{name} mix applied", harmonyNew:"New matching mixes shown",
+  fontH:"Letter font", fontSub:"Pick a font for the key letters — it travels with the theme.", fontDefault:"Default", fontEnglishOnly:"English only",
   styleH:"Preview key style",
   styleSub:"For preview only — importing a theme will not change the app's style, key shape or any setting.",
   styleSegAria:"Key style",
@@ -1489,11 +1508,35 @@ var SUGGESTIONS = {
  symbols:["১২৩","<b>৳৫০০</b>","২০২৬"]
 };
 
+
+/* ---- letter fonts: name travels in the theme file ("font"); the
+   app bundles these OFL fonts and applies the same stack. Poppins /
+   Comfortaa have no Bangla glyphs, so Bangla falls back to Noto. */
+var FONTS = [
+  {id:"default", name:"Default", stack:null},
+  {id:"Hind Siliguri", name:"Hind Siliguri", stack:'"Hind Siliguri","Roboto","Noto Sans Bengali",sans-serif'},
+  {id:"Baloo Da 2", name:"Baloo Da 2", stack:'"Baloo Da 2","Hind Siliguri","Noto Sans Bengali",sans-serif'},
+  {id:"Tiro Bangla", name:"Tiro Bangla", stack:'"Tiro Bangla","Noto Sans Bengali",serif'},
+  {id:"Galada", name:"Galada", stack:'"Galada","Noto Sans Bengali",cursive'},
+  {id:"Atma", name:"Atma", stack:'"Atma","Noto Sans Bengali",cursive'},
+  {id:"Mina", name:"Mina", stack:'"Mina","Noto Sans Bengali",sans-serif'},
+  {id:"Poppins", name:"Poppins", stack:'"Poppins","Roboto","Noto Sans Bengali",sans-serif', enOnly:true},
+  {id:"Comfortaa", name:"Comfortaa", stack:'"Comfortaa","Roboto","Noto Sans Bengali",sans-serif', enOnly:true}
+];
+function validFont(v){
+  if(v === undefined || v === null || v === "default") return "default";
+  for(var i=0;i<FONTS.length;i++) if(FONTS[i].id === v) return v;
+  return null;
+}
+function fontStack(id){
+  for(var i=0;i<FONTS.length;i++) if(FONTS[i].id === id) return FONTS[i].stack;
+  return null;
+}
 /* ---------------- state ---------------- */
 function clone(o){ return JSON.parse(JSON.stringify(o)); }
 var state = {
   name:PRESETS[0].name, author:"", style:PRESETS[0].style,
-  suggestedStyle:PRESETS[0].style,
+  suggestedStyle:PRESETS[0].style, font:"default",
   colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
   mixSeed:PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name, handPainted:{},
   textExplicit:false, hintExplicit:false, labelPainted:{},
@@ -1923,6 +1966,9 @@ function applyVars(){
   kb.style.background = state.gradient
     ? "linear-gradient(" + state.angle + "deg," + c.board + "," + c.board2 + ")"
     : c.board;
+  var fStack = fontStack(state.font);
+  if(fStack) kb.style.setProperty("--kb-font", fStack);
+  else kb.style.removeProperty("--kb-font");
   kb.className = "kb style-" + state.style + (paintMode ? " painting" : "") +
     (state.textExplicit ? " text-explicit" : "");
   var patEl = $("patternLayer"), patStyle = patternLayerStyle(clonePattern(state.pattern));
@@ -2876,7 +2922,7 @@ $("resetBtn").addEventListener("click", function(){
   snapshot();
   var p = PRESETS[0];
   state = { name:displayPresetName(p), author:state.author, style:p.style,
-    suggestedStyle:p.style, colors:clone(p.colors),
+    suggestedStyle:p.style, font:"default", colors:clone(p.colors),
     gradient:p.gradient, angle:p.angle, mixSeed:p.seed||p.nameEn||p.name, handPainted:{},
     special:emptySpecial(), pattern:null, mixPalette:null, mixAccentChance:null,
     textExplicit:false, hintExplicit:false, labelPainted:{},
@@ -2914,7 +2960,8 @@ function themeJSON(){
   return {
     format:"lipik-theme", schemaVersion:1,
     name:state.name || t("myTheme"), author:state.author || "",
-    suggestedStyle:state.suggestedStyle || state.style, colors:clone(day.colors),
+    suggestedStyle:state.suggestedStyle || state.style,
+    font:validFont(state.font) || "default", colors:clone(day.colors),
     gradient:day.gradient, angle:day.angle,
     painted:clone(day.painted), special:cloneSpecial(day.special),
     textExplicit:!!day.textExplicit, hintExplicit:!!day.hintExplicit,
@@ -3108,6 +3155,8 @@ $("importFile").addEventListener("change", function(){
         newSpaceImg = { dataUrl:sb.dataUrl, bytes:sbBytes,
           zoom:sbNum(sb.zoom,100,100,300), posX:sbNum(sb.posX,50,0,100), posY:sbNum(sb.posY,50,0,100) };
       }
+      var impFont = validFont(d.font);
+      if(impFont === null) throw new Error("bad font");
       var suggested = ["flat","bordered","rounded","mechanical"].indexOf(d.suggestedStyle || d.style) >= 0
         ? (d.suggestedStyle || d.style) : null;
       /* everything validated — only now apply, colours + background only.
@@ -3160,6 +3209,7 @@ $("importFile").addEventListener("change", function(){
       if(variantSlots.night){ variantSlots.night.handPainted = {};
         variantSlots.night.mixSeed = state.mixSeed + "-night"; }
       if(suggested) state.suggestedStyle = suggested;
+      state.font = impFont;
       if(newBg){ bg = newBg; } else { bg.dataUrl = null; bg.bytes = 0; }
       spaceImg = newSpaceImg || { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
       activePresetIdx = null;
@@ -3241,8 +3291,35 @@ $("langSeg").addEventListener("click", function(e){
 });
 
 /* ---------------- sync + init ---------------- */
+
+function renderFontPicker(){
+  var grid = $("fontGrid"); if(!grid) return;
+  grid.innerHTML = "";
+  FONTS.forEach(function(f){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "font-card";
+    b.setAttribute("aria-pressed", (state.font || "default") === f.id ? "true" : "false");
+    var sample = document.createElement("span");
+    sample.className = "fsample";
+    sample.textContent = f.enOnly ? "a b c d" : "অ আ ক খ";
+    if(f.stack) sample.style.fontFamily = f.stack;
+    var name = document.createElement("span");
+    name.className = "fname";
+    name.textContent = f.id === "default" ? t("fontDefault")
+      : f.name + (f.enOnly ? " · " + t("fontEnglishOnly") : "");
+    b.appendChild(sample); b.appendChild(name);
+    b.addEventListener("click", function(){
+      if((state.font || "default") === f.id) return;
+      snapshot(); state.font = f.id;
+      renderFontPicker(); applyVars();
+      if(document.fonts && document.fonts.load && f.stack)
+        document.fonts.load('20px "' + f.id + '"', "অআকখabcd");
+    });
+    grid.appendChild(b);
+  });
+}
 function syncAll(){
-  renderPresets(); renderMyThemes(); syncColorRows(); renderSpecialRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
+  renderPresets(); renderMyThemes(); renderFontPicker(); syncColorRows(); renderSpecialRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
   $("themeName").value = state.name || "";
   $("author").value = state.author || "";
   applyVars();
@@ -3451,6 +3528,7 @@ function restoreDraft(){
     editingVariant = d.editing || "day";
     if(d.bg) bg = d.bg;
     if(d.spaceImg && typeof d.spaceImg.dataUrl === "string") spaceImg = d.spaceImg;
+    state.font = validFont(state.font) || "default";
     state.special = cloneSpecial(state.special);
     state.pattern = clonePattern(state.pattern);
     activePresetIdx = null;
