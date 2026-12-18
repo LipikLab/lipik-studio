@@ -25,6 +25,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `name` | string | Theme name shown in the app theme list. |
 | `author` | string | Creator name, may be empty. |
 | `font` | string | Letter font, shared by both variants (see Font). |
+| `numberRow` | boolean | Show the 1–0 row above the letters (see Number row). |
 | `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. |
 | `colors` | object | Day variant colours (mirror of `variants.day.colors`, for simple readers). |
 | `gradient` | boolean | Day variant gradient on/off (mirror). |
@@ -142,11 +143,17 @@ A file with no `variants` is a day-only theme built from the top-level
 and the suggestion strip, shared by both variants. One of exactly:
 `"default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
 `"Galada"`, `"Atma"`, `"Mina"`, `"Poppins"`, `"Comfortaa"`,
-`"Press Start 2P"`.
+`"Press Start 2P"`, `"Hadi"`, `"Hadi Rounded"`, `"Hadi Matra"`,
+`"Hadi 3D"`, `"Hadi Rough"`, `"Hadi Sketch"`, `"FN Rakib Bornomala"`,
+`"SolaimanLipi"`, `"Anek Bangla"`, `"Noto Serif Bengali"`, `"Alkatra"`.
 Any other value (including non-strings) rejects the whole file.
 Missing/`null` imports as `"default"`; older readers ignore it.
 
-- The app bundles these OFL fonts; no font file travels in the theme.
+- The app bundles these fonts; no font file travels in the theme.
+  Hadi family: SIL OFL 1.1 (Codepotro). SolaimanLipi: SIL OFL 1.0
+  (Ekushey). Anek Bangla / Noto Serif Bengali / Alkatra: SIL OFL 1.1
+  (Google Fonts). FN Rakib Bornomala: licence not stated by its
+  source — bundle only with the author's permission.
 - Apply the chosen font first, then fall back per glyph to the app's
   usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
   `Poppins`, `Comfortaa` and `Press Start 2P` (pixel/arcade Latin)
@@ -155,6 +162,20 @@ have no Bangla glyphs, so Bangla letters
   page preview shows.
 - Font choice never changes key size, shape, height or any setting.
   Load once at apply time, never per keystroke.
+
+## Number row
+
+`numberRow` default `false`. When `true`, the app shows its number
+row (1–0; ১–০ on the Bangla board) above the letter rows while this
+theme is active, exactly as the page preview shows; when `false` or
+missing, the row is hidden. Any non-boolean value rejects the whole
+file. Number-key colours come from `painted` keys `symbols:0:1` …
+`symbols:0:0` (the same entries as the symbols board digit row),
+falling back to the normal key colour; label colours from the same
+`labelPainted` keys. Removing the theme restores the user's own
+number-row setting. This is the one layout element a theme may
+request; it never changes key size, shape, height or any other
+setting, and adds no typing-path cost (row built once at apply).
 
 ## Gradient angle convention
 
@@ -226,7 +247,7 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 1. Validate everything before applying anything. On any failure: show a
    friendly error, keep the current theme untouched. Never crash,
    never half-apply.
-2. Import changes **colours, background and letter font only**. Style, key shape/size,
+2. Import changes **colours, background, letter font and the number-row request only**. Style, key shape/size,
    keyboard height and every setting stay 100% as they were.
 3. Imported themes join the theme list with a delete icon; deleting one
    returns everything exactly to before. Maximum 20 imported themes.
@@ -238,10 +259,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted` and `font` are optional additions within
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font` and `numberRow` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
-  and `font: "default"`.
+  `font: "default"` and `numberRow: false`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
