@@ -149,22 +149,22 @@ A file with no `variants` is a day-only theme built from the top-level
 
 `font` default `"default"`. Optional letter font for key labels, hints
 and the suggestion strip, shared by both variants. One of exactly:
-`"default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
-`"Galada"`, `"Atma"`, `"Mina"`, `"Poppins"`, `"Comfortaa"`,
-`"Press Start 2P"`, `"DotGothic16"`, `"Hadi"`, `"Hadi Rounded"`, `"Hadi Matra"`,
-`"Hadi 3D"`, `"Hadi Rough"`, `"Hadi Sketch"`, `"FN Rakib Bornomala"`,
-`"SolaimanLipi"`, `"Anek Bangla"`, `"Noto Serif Bengali"`, `"Alkatra"`.
+"default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
+`"Galada"`, `"Atma"`, `"Poppins"`, `"Press Start 2P"`, `"DotGothic16"`,
+`"Hadi Rounded"`, `"Hadi Matra"`, `"Hadi 3D"`, `"Hadi Sketch"`,
+`"SolaimanLipi"`.
+Removed near-duplicate names (`"Mina"`, `"Comfortaa"`, `"Hadi"`,
+`"Hadi Rough"`, `"FN Rakib Bornomala"`, `"Anek Bangla"`,
+`"Noto Serif Bengali"`, `"Alkatra"`) import as `"default"`.
 Any other value (including non-strings) rejects the whole file.
 Missing/`null` imports as `"default"`; older readers ignore it.
 
 - The app bundles these fonts; no font file travels in the theme.
   Hadi family: SIL OFL 1.1 (Codepotro). SolaimanLipi: SIL OFL 1.0
-  (Ekushey). Anek Bangla / Noto Serif Bengali / Alkatra: SIL OFL 1.1
-  (Google Fonts). FN Rakib Bornomala: licence not stated by its
-  source — bundle only with the author's permission.
+  (Ekushey).
 - Apply the chosen font first, then fall back per glyph to the app's
   usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
-  `Poppins`, `Comfortaa`, `Press Start 2P` (pixel/arcade Latin) and `DotGothic16` (dotted Latin, SIL OFL 1.1)
+  `Poppins`, `Press Start 2P` (pixel/arcade Latin) and `DotGothic16` (dotted Latin, SIL OFL 1.1)
 have no Bangla glyphs, so Bangla letters
   fall back while Latin letters use the chosen font — exactly as the
   page preview shows.

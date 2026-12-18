@@ -15,7 +15,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 <title>Lipik Studio — নিজের কীবোর্ড নিজের সাজে</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Allura&family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&family=Tiro+Bangla&family=Galada&family=Atma:wght@500;600;700&family=Mina:wght@400;700&family=Poppins:wght@500;600;700&family=Comfortaa:wght@500;600;700&family=Press+Start+2P&family=DotGothic16&family=Anek+Bangla:wght@500;600;700&family=Noto+Serif+Bengali:wght@500;600;700&family=Alkatra:wght@500;600;700&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Allura&family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&family=Tiro+Bangla&family=Galada&family=Atma:wght@500;600;700&family=Poppins:wght@500;600;700&family=Press+Start+2P&family=DotGothic16&display=swap" rel="stylesheet" />
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -197,13 +197,10 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     .current-name span{font-size:10px; letter-spacing:.04em}
   }
 
-@font-face{font-family:"Hadi";src:url("fonts/hadi.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Hadi Rounded";src:url("fonts/hadi-rounded.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Hadi Matra";src:url("fonts/hadi-matra.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Hadi 3D";src:url("fonts/hadi-3d.woff2") format("woff2");font-display:swap}
-@font-face{font-family:"Hadi Rough";src:url("fonts/hadi-rough.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Hadi Sketch";src:url("fonts/hadi-sketch.woff2") format("woff2");font-display:swap}
-@font-face{font-family:"FN Rakib Bornomala";src:url("fonts/fn-rakib-bornomala.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Press Start 2P";src:url("fonts/press-start-2p.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"DotGothic16";src:url("fonts/dotgothic16.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"SolaimanLipi";src:url("fonts/solaimanlipi.woff2") format("woff2");font-display:swap}
@@ -1607,8 +1604,7 @@ var SUGGESTIONS = {
 
 
 /* ---- letter fonts: name travels in the theme file ("font"); the
-   app bundles these OFL fonts and applies the same stack. Poppins /
-   Comfortaa have no Bangla glyphs, so Bangla falls back to Noto. */
+   app bundles these OFL fonts and applies the same stack. Poppins has no Bangla glyphs, so Bangla falls back to Noto. */
 var FONTS = [
   {id:"default", name:"Default", stack:null},
   {id:"Hind Siliguri", name:"Hind Siliguri", stack:'"Hind Siliguri","Roboto","Noto Sans Bengali",sans-serif'},
@@ -1616,25 +1612,19 @@ var FONTS = [
   {id:"Tiro Bangla", name:"Tiro Bangla", stack:'"Tiro Bangla","Noto Sans Bengali",serif'},
   {id:"Galada", name:"Galada", stack:'"Galada","Noto Sans Bengali",cursive'},
   {id:"Atma", name:"Atma", stack:'"Atma","Noto Sans Bengali",cursive'},
-  {id:"Mina", name:"Mina", stack:'"Mina","Noto Sans Bengali",sans-serif'},
   {id:"Poppins", name:"Poppins", stack:'"Poppins","Roboto","Noto Sans Bengali",sans-serif', enOnly:true},
-  {id:"Comfortaa", name:"Comfortaa", stack:'"Comfortaa","Roboto","Noto Sans Bengali",sans-serif', enOnly:true},
   {id:"Press Start 2P", name:"Press Start 2P", stack:'"Press Start 2P","Roboto","Noto Sans Bengali",monospace', enOnly:true},
   {id:"DotGothic16", name:"DotGothic16", stack:'"DotGothic16","Roboto","Noto Sans Bengali",monospace', enOnly:true},
-  {id:"Hadi", name:"Hadi", stack:'"Hadi","Noto Sans Bengali",sans-serif'},
   {id:"Hadi Rounded", name:"Hadi Rounded", stack:'"Hadi Rounded","Noto Sans Bengali",sans-serif'},
   {id:"Hadi Matra", name:"Hadi Matra", stack:'"Hadi Matra","Noto Sans Bengali",sans-serif'},
   {id:"Hadi 3D", name:"Hadi 3D", stack:'"Hadi 3D","Noto Sans Bengali",sans-serif'},
-  {id:"Hadi Rough", name:"Hadi Rough", stack:'"Hadi Rough","Noto Sans Bengali",sans-serif'},
   {id:"Hadi Sketch", name:"Hadi Sketch", stack:'"Hadi Sketch","Noto Sans Bengali",sans-serif'},
-  {id:"FN Rakib Bornomala", name:"FN Rakib Bornomala", stack:'"FN Rakib Bornomala","Noto Sans Bengali",sans-serif'},
-  {id:"SolaimanLipi", name:"SolaimanLipi", stack:'"SolaimanLipi","Noto Sans Bengali",sans-serif'},
-  {id:"Anek Bangla", name:"Anek Bangla", stack:'"Anek Bangla","Noto Sans Bengali",sans-serif'},
-  {id:"Noto Serif Bengali", name:"Noto Serif Bengali", stack:'"Noto Serif Bengali",serif'},
-  {id:"Alkatra", name:"Alkatra", stack:'"Alkatra","Noto Sans Bengali",cursive'}
+  {id:"SolaimanLipi", name:"SolaimanLipi", stack:'"SolaimanLipi","Noto Sans Bengali",sans-serif'}
 ];
+var REMOVED_FONTS = ["Mina","Comfortaa","Hadi","Hadi Rough","FN Rakib Bornomala","Anek Bangla","Noto Serif Bengali","Alkatra"];
 function validFont(v){
   if(v === undefined || v === null || v === "default") return "default";
+  if(REMOVED_FONTS.indexOf(v) >= 0) return "default";
   for(var i=0;i<FONTS.length;i++) if(FONTS[i].id === v) return v;
   return null;
 }
