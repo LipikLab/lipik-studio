@@ -116,8 +116,12 @@ A file with no `variants` is a day-only theme built from the top-level
   a square tile of boardWidth/4.5 (240 units on the 1080-wide board),
   anchored at the keyboard rect's top-left, motif centred in the tile
   as drawn by the page's `patternMotif()` in `index.html`, which is
-  the reference implementation both sides must match. Draw once into
-  the board background at apply time, never per frame or keystroke.
+  the reference implementation both sides must match. It is an
+  **overlay above keys and strip** (not baked into the background,
+  where opaque faces would hide it): pre-render one tile at apply
+  time and draw it tiled after the keys, never per frame/keystroke
+  beyond that single tiled draw. It does not cover popup keys,
+  emoji/clipboard panels or the toolbar.
 - `textExplicit` default `false`. Label ink rule, both modes:
   - `false` (preset/generated themes): on a `painted` or `special` key
     face, the label is `text` when contrast(text, face) ≥ 3, otherwise
@@ -126,7 +130,7 @@ A file with no `variants` is a day-only theme built from the top-level
     suggestion strip follows the same rule against the effective
     strip colour (`board` over a photo or in Bordered). Enter ink
     is `#444444` when the effective Enter colour brightness
-    sqrt(0.299R² + 0.587G² + 0.114B²) ≥ 210, else `#ffffff` — the
+    sqrt(0.241R² + 0.691G² + 0.068B²) ≥ 210, else `#ffffff` — the
     app's exact formula, applied to special > painted > `accent`.
     Spacebar label ink is `hint` (unless `textExplicit`); globe ink
     is `text`. Pressed faces: Flat shows the `key` colour unadjusted
@@ -206,7 +210,8 @@ have no Bangla glyphs, so Bangla letters
 ## Number row
 
 `numberRow` default `false`. When `true`, the app shows its number
-row (1–0; ১–০ on the Bangla board) above the letter rows while this
+row (1–0 English; ১–০ on Bangla and Phonetic boards) above the
+letter rows while this
 theme is active, exactly as the page preview shows; when `false` or
 missing, the row is hidden. Any non-boolean value rejects the whole
 file. Number-key colours come from `painted` keys `symbols:0:1` …
@@ -224,8 +229,9 @@ CSS `linear-gradient(<angle>deg, board, board2)` semantics:
 `90deg` = left → right, increasing clockwise.
 Android importer: convert to a `LinearGradient` over the keyboard rect
 `(0,0,W,H)` with direction vector `(sin θ, −cos θ)` where θ is the angle
-in radians; start point = centre − dir × (diagonal/2),
-end point = centre + dir × (diagonal/2), colours `board` → `board2`.
+in radians; gradient-line length L = |W·sin θ| + |H·cos θ| (CSS semantics);
+start point = centre − dir × (L/2), end point = centre + dir × (L/2),
+colours `board` → `board2`, over the whole keyboard rect incl. strip.
 
 ## Background object
 
@@ -355,3 +361,24 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
   `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), strip = adjusted board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
+
+## Importer precedence and surfaces
+
+- An imported theme wins over the user's custom background image and
+  custom font file while it is active (removing it restores both);
+  a theme without a photo shows its board colour/gradient, never the
+  user's photo underneath.
+- Theme colours apply to: letter/function/special keys, suggestion
+  strip (background + ink + expand/more icons), popup keys and key
+  preview (same face/ink rules), toolbar icons (`text`), gesture
+  trail (`accent`). Emoji/clipboard panels keep the board/strip/key
+  colours; pattern and snow caps do not draw there.
+- Photo decode: honour EXIF orientation, reject animated images,
+  sample down to at most 2× the keyboard rect before compositing
+  (a ≤500 KB file can still be huge in pixels); zoom/position map
+  against that sampled bitmap exactly as CSS cover/percentage.
+- Fonts: bundle each named font at the weights the page ships
+  (label weight and hint weight); fallback for missing glyphs is
+  Roboto → Noto Sans Bengali → Hind Siliguri, in that order.
+- Pressed painted/special faces show the adjusted colour at the
+  same alpha, like every other faced key.

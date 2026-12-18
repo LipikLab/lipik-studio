@@ -266,7 +266,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     background:var(--board,#f6e7d8);
     box-shadow:var(--kb-shadow);
     transition:background-color .45s var(--ease), box-shadow .5s var(--ease)}
-  .kb .bgimg{position:absolute; inset:0; background-size:cover; background-position:center;
+  .kb .bgimg{position:absolute; inset:0; background-size:cover; background-position:center; background-repeat:no-repeat;
     opacity:0; pointer-events:none; transition:opacity .45s var(--ease)}
   .kb .inner{position:relative; z-index:1}
   /* suggestion strip: 40dp tall, board colour adjusted once
@@ -288,7 +288,9 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     user-select:none; min-height:0; border-radius:1.27cqw;
     transition:background-color .3s var(--ease), color .3s var(--ease),
       border-radius .3s var(--ease), box-shadow .12s var(--ease), transform .1s ease-out}
-  .key .lbl-x{display:inline-block; transform:scaleX(.8)}
+  .key .lbl-x{display:inline-block}
+  .kb .krow .key.faced{background:var(--face) !important}
+  .kb .krow .key.faced:active{background:var(--face-pressed) !important}
   .key .kar-lbl{font-size:1em; -webkit-text-stroke:.025em currentColor}
   .key .hint{position:absolute; top:.6cqw; right:.25cqw; font-size:calc(3.15cqw * var(--kb-font-scale,1)); line-height:1;
     color:var(--hint); font-weight:var(--hint-weight); pointer-events:none}
@@ -298,6 +300,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .key.space{background:var(--keybg); font-size:4.355cqw; color:var(--hint)}
   .key.enter{background:var(--accentbg); color:#fff}
   .key svg{width:6.11cqw; height:6.11cqw; pointer-events:none}
+  .key.icon-big svg{width:8.15cqw; height:8.15cqw}
+  .key.icon-space svg{width:8.15cqw; height:6.62cqw}
   /* pressed face = the app's adjusted colour (HSL lightness ±0.06) */
   .key:active{background:var(--key-pressed)}
   .key.func:active,.key.comma:active,.key.period:active,.key.globe:active{background:var(--func-pressed)}
@@ -560,19 +564,19 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
      hgap 11.76, strip 110, all /1080 as cqw; rows are exact slots */
   .kb{border-radius:0; padding:0 0 2.87cqw; box-shadow:none; transition:none}
   .strip{height:10.185cqw; margin:0 0 1.389cqw; border-radius:0; transition:none}
-  .strip div{font-size:calc(4.2cqw * var(--kb-font-scale,1)); padding:0 1.528cqw}
+  .strip div{font-size:calc(4.58cqw * var(--kb-font-scale,1)); padding:0 1.528cqw}
   .strip div:nth-child(2){flex:32} .strip div:nth-child(3){flex:36} .strip div:nth-child(4){flex:32}
-  .strip .strip-expand{flex:0 0 9.167cqw; margin-right:2.037cqw; cursor:default; padding:0}
-  .strip .strip-expand svg{width:4.6cqw; height:4.6cqw}
+  .strip .strip-expand{flex:0 0 9.167cqw; margin-left:2.037cqw; cursor:default; padding:0; border-radius:50%}
+  .strip .strip-expand svg{width:6.11cqw; height:6.11cqw; transform:rotate(-90deg)}
   .strip div + div{box-shadow:none; position:relative}
   .strip div:nth-child(3)::before,.strip div:nth-child(4)::before{content:""; position:absolute;
     left:-.127cqw; top:50%; transform:translateY(-50%); width:.255cqw; height:6.111cqw; background:rgba(8,11,11,.15)}
   .krow{display:grid; gap:0; height:12.778cqw; margin-bottom:2.13cqw; align-items:center}
-  .key{height:12.778cqw; margin:0 .5445cqw; font-size:calc(6.25cqw * var(--kb-font-scale,1)); border-radius:1.273cqw; transition:none}
-  .key .hint{top:0; right:.255cqw}
-  .key.func{font-size:calc(3.9cqw * var(--kb-font-scale,1))}
-  .key.comma,.key.period{font-size:calc(6.25cqw * var(--kb-font-scale,1))}
-  .key.space{font-size:calc(3.95cqw * var(--kb-font-scale,1)); color:var(--hint)}
+  .key{height:12.778cqw; margin:0 .5445cqw; font-size:calc(7cqw * var(--kb-font-scale,1)); border-radius:1.273cqw; transition:none}
+  .key .hint{top:0; right:.255cqw; font-size:calc(3.18cqw * var(--kb-font-scale,1))}
+  .key.func{font-size:calc(4.33cqw * var(--kb-font-scale,1))}
+  .key.comma,.key.period{font-size:calc(7cqw * var(--kb-font-scale,1))}
+  .key.space{font-size:calc(4.3cqw * var(--kb-font-scale,1)); color:var(--hint)}
   .kb.text-explicit .key.space{color:var(--ktext)}
   .key.enter{color:var(--enter-ink,#fff)}
   .key.globe{color:var(--globe-ink,var(--ktext))}
@@ -601,13 +605,13 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.style-rounded .krow:not(.bottom) .key.wide:active::before{background:var(--func-pressed)}
   .kb.style-rounded .key .hint{top:.63cqw}
   /* Mechanical face 93.8x128.7 (bottom 128), labels x0.81, enter = accent family */
-  .kb.style-mechanical .key{height:11.85cqw; margin:0 .657cqw; font-size:calc(5.1cqw * var(--kb-font-scale,1))}
-  .kb.style-mechanical .key.func{font-size:calc(3.2cqw * var(--kb-font-scale,1))}
-  .kb.style-mechanical .key.comma,.kb.style-mechanical .key.period{font-size:calc(5.1cqw * var(--kb-font-scale,1))}
-  .kb.style-mechanical .key.sym{font-size:calc(3.35cqw * var(--kb-font-scale,1))}
+  .kb.style-mechanical .key{height:11.85cqw; margin:0 .657cqw; font-size:calc(5.67cqw * var(--kb-font-scale,1))}
+  .kb.style-mechanical .key.func{font-size:calc(3.51cqw * var(--kb-font-scale,1))}
+  .kb.style-mechanical .key.comma,.kb.style-mechanical .key.period{font-size:calc(5.67cqw * var(--kb-font-scale,1))}
+  .kb.style-mechanical .key.sym{font-size:calc(3.72cqw * var(--kb-font-scale,1))}
   .kb.style-mechanical .krow.bottom .key{height:11.78cqw}
   .kb.style-mechanical .krow.bottom .key.sym{width:13.796cqw; margin:0}
-  .kb.style-mechanical .krow.bottom .key.space{width:38.796cqw; margin:0; font-size:calc(3.95cqw * var(--kb-font-scale,1))}
+  .kb.style-mechanical .krow.bottom .key.space{width:38.796cqw; margin:0; font-size:calc(4.3cqw * var(--kb-font-scale,1))}
   .kb.style-mechanical .krow.bottom .key.enter{width:13.981cqw; margin:0; background:var(--accentbg); color:var(--enter-ink,#fff)}
   .kb.style-mechanical .key:active{background:var(--key-pressed)}
   .kb.style-mechanical .key.func:active,.kb.style-mechanical .key.comma:active,
@@ -1040,10 +1044,12 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
 @keyframes boardIn{from{opacity:0;transform:translateX(1cqw) scale(.997)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.kb .inner{transition:none}.kb .inner.board-in{animation:none}}
 /* Numpad (app layout): numeric keys key-face, side/bottom function */
-.kb .krow.numpad .key{font-size:calc(6.8cqw * var(--kb-font-scale,1))}
-.kb .krow.numpad .key.func{font-size:calc(4.6cqw * var(--kb-font-scale,1))}
+.kb .krow.numpad .key{font-size:calc(7cqw * var(--kb-font-scale,1))}
+  .kb .krow.numpad .key.numeric{font-size:calc(11.46cqw * var(--kb-font-scale,1))}
+.kb .krow.numpad .key.func{font-size:calc(7cqw * var(--kb-font-scale,1))}
+  .kb .krow.numpad .key.alpha{font-size:calc(4.33cqw * var(--kb-font-scale,1))}
 .kb .krow.numpad .key.enter{background:var(--enterbg,var(--accentbg));color:var(--enter-ink,#fff)}
-.kb .krow.numpad .key.sym{font-size:calc(3.4cqw * var(--kb-font-scale,1));white-space:nowrap}
+.kb .krow.numpad .key.sym{font-size:calc(4.33cqw * var(--kb-font-scale,1));white-space:nowrap}
 .kb.style-mechanical .krow.numpad .key.enter{background:var(--enterbg,var(--accentbg))}
 .kb.style-flat .krow.numpad .key.func,.kb.style-rounded .krow.numpad .key.func{background:var(--funcbg)}
 .kb.style-flat .krow.numpad .key.enter,.kb.style-rounded .krow.numpad .key.enter{background:var(--enterbg,var(--accentbg));border-radius:1.27cqw;height:12.778cqw}
@@ -1322,8 +1328,8 @@ var PRESETS = [
  {"name":"Pixel Arcade","nameBn":"পিক্সেল আর্কেড","nameEn":"Pixel Arcade","seed":"Pixel Arcade","tag":"dark","style":"mechanical","font":"Press Start 2P","numberRow":true,"fontScale":1.2,"showHints":false,"uppercase":true,"colors":{"board":"#1b1b20","board2":"#1b1b20","strip":"#1b1b20","key":"#d9d7cb","func":"#9ea1ad","text":"#1a1a20","hint":"#6d6f78","accent":"#e5362d","shadow":"#0a0a0e","border":"#101016"},"gradient":false,"angle":135,"special":{"space":"#4e5161","enter":"#29b564","symbols":"#9ea2ae"},"painted":{"english:0:q":"#d9d7cc","english:0:w":"#d9d7cc","english:0:e":"#d9d7cc","english:0:r":"#d9d7cc","english:0:t":"#d9d7cc","english:0:y":"#d9d7cc","english:0:u":"#d9d7cc","english:0:i":"#d9d7cc","english:0:o":"#d9d7cc","english:0:p":"#d9d7cc","english:1:a":"#d9d7cc","english:1:s":"#d9d7cc","english:1:d":"#d9d7cc","english:1:f":"#d9d7cc","english:1:g":"#d9d7cc","english:1:h":"#d9d7cc","english:1:j":"#d9d7cc","english:1:k":"#d9d7cc","english:1:l":"#d9d7cc","english:2:shift":"#e5be23","english:2:z":"#d9d7cc","english:2:x":"#d9d7cc","english:2:c":"#d9d7cc","english:2:v":"#d9d7cc","english:2:b":"#d9d7cc","english:2:n":"#d9d7cc","english:2:m":"#d9d7cc","english:2:back":"#e5362d","english:3:?123":"#9ea2ae","english:3:,":"#9fa2af","english:3:globe":"#9fa2ae","english:3:English":"#4e5161","english:3:.":"#d9d7cc","english:3:enter":"#29b564","phonetic:0:q":"#d9d7cc","phonetic:0:w":"#d9d7cc","phonetic:0:e":"#d9d7cc","phonetic:0:r":"#d9d7cc","phonetic:0:t":"#d9d7cc","phonetic:0:y":"#d9d7cc","phonetic:0:u":"#d9d7cc","phonetic:0:i":"#d9d7cc","phonetic:0:o":"#d9d7cc","phonetic:0:p":"#d9d7cc","phonetic:1:a":"#d9d7cc","phonetic:1:s":"#d9d7cc","phonetic:1:d":"#d9d7cc","phonetic:1:f":"#d9d7cc","phonetic:1:g":"#d9d7cc","phonetic:1:h":"#d9d7cc","phonetic:1:j":"#d9d7cc","phonetic:1:k":"#d9d7cc","phonetic:1:l":"#d9d7cc","phonetic:2:shift":"#e5be23","phonetic:2:z":"#d9d7cc","phonetic:2:x":"#d9d7cc","phonetic:2:c":"#d9d7cc","phonetic:2:v":"#d9d7cc","phonetic:2:b":"#d9d7cc","phonetic:2:n":"#d9d7cc","phonetic:2:m":"#d9d7cc","phonetic:2:back":"#e5362d","phonetic:3:?১২৩":"#9ea2ae","phonetic:3:,":"#9fa2af","phonetic:3:globe":"#9fa2ae","phonetic:3:EN • BN":"#4e5161","phonetic:3:।":"#d9d7cc","phonetic:3:enter":"#29b564","bangla:0:ঙ":"#d9d7cc","bangla:0:য":"#d9d7cc","bangla:0:ড":"#d9d7cc","bangla:0:প":"#d9d7cc","bangla:0:ট":"#d9d7cc","bangla:0:চ":"#d9d7cc","bangla:0:জ":"#d9d7cc","bangla:0:হ":"#d9d7cc","bangla:0:গ":"#d9d7cc","bangla:0:ড়":"#d9d7cc","bangla:1:ৃ":"#d9d7cc","bangla:1:ু":"#d9d7cc","bangla:1:ি":"#d9d7cc","bangla:1:ব":"#d9d7cc","bangla:1:্":"#d9d7cc","bangla:1:া":"#d9d7cc","bangla:1:ক":"#d9d7cc","bangla:1:ত":"#d9d7cc","bangla:1:দ":"#d9d7cc","bangla:2:shift":"#e5be23","bangla:2:ঁ":"#d9d7cc","bangla:2:ো":"#d9d7cc","bangla:2:ে":"#d9d7cc","bangla:2:র":"#d9d7cc","bangla:2:ন":"#d9d7cc","bangla:2:স":"#d9d7cc","bangla:2:ম":"#d9d7cc","bangla:2:back":"#e5362d","bangla:3:?১২৩":"#9ea2ae","bangla:3:,":"#9fa2af","bangla:3:globe":"#9fa2ae","bangla:3:National":"#4e5161","bangla:3:।":"#d9d7cc","bangla:3:enter":"#29b564","symbols:0:1":"#d9d7cc","symbols:0:2":"#d9d7cc","symbols:0:3":"#d9d7cd","symbols:0:4":"#d9d7cd","symbols:0:5":"#d9d7cd","symbols:0:6":"#d8d6cc","symbols:0:7":"#d9d6cc","symbols:0:8":"#d9d7cd","symbols:0:9":"#d9d7cc","symbols:0:0":"#d8d7cd"},"labelPainted":{"english:2:back":"#ffffff","english:3:enter":"#ffffff","english:3:English":"#f2f0e9","phonetic:2:back":"#ffffff","phonetic:3:enter":"#ffffff","phonetic:3:EN • BN":"#f2f0e9","bangla:2:back":"#ffffff","bangla:3:enter":"#ffffff","bangla:3:National":"#f2f0e9"},"bg":null },
  {"name":"Pastel Reverie","nameBn":"প্যাস্টেল স্বপ্ন","nameEn":"Pastel Reverie","seed":"Pastel Reverie","tag":"light","style":"mechanical","font":"Poppins","numberRow":true,"fontScale":1.02,"showHints":true,"uppercase":false,"colors":{"board":"#bab1c9","board2":"#bab1c9","strip":"#bab1c9","key":"#f4edd9","func":"#c9bade","text":"#453b36","hint":"#8a7f78","accent":"#9ccdca","shadow":"#9a8fb0","border":"#a79bb8"},"gradient":false,"angle":135,"special":{"space":"#e89d94","enter":"#9acdca","symbols":"#c8b8df"},"painted":{"english:0:q":"#f5eedc","english:0:w":"#f5eedc","english:0:e":"#f5eedc","english:0:r":"#f5eedc","english:0:t":"#f5eedc","english:0:y":"#f5eedc","english:0:u":"#f5eedc","english:0:i":"#f5eedc","english:0:o":"#f5eedc","english:0:p":"#f5eedc","english:1:a":"#f5eedc","english:1:s":"#f5eedc","english:1:d":"#f5eedc","english:1:f":"#f5eedc","english:1:g":"#f5eedc","english:1:h":"#f5eedc","english:1:j":"#f5eedc","english:1:k":"#f5eedc","english:1:l":"#f5eedc","english:2:shift":"#f2e19d","english:2:z":"#f5eedc","english:2:x":"#f5eedc","english:2:c":"#f5eedc","english:2:v":"#f5eedc","english:2:b":"#f5eedc","english:2:n":"#f5eedc","english:2:m":"#f5eedc","english:2:back":"#9bcdc9","english:3:?123":"#c8b8df","english:3:,":"#f6eeda","english:3:globe":"#f6eedc","english:3:English":"#e89d94","english:3:.":"#f5eedb","english:3:enter":"#9acdca","phonetic:0:q":"#f5eedc","phonetic:0:w":"#f5eedc","phonetic:0:e":"#f5eedc","phonetic:0:r":"#f5eedc","phonetic:0:t":"#f5eedc","phonetic:0:y":"#f5eedc","phonetic:0:u":"#f5eedc","phonetic:0:i":"#f5eedc","phonetic:0:o":"#f5eedc","phonetic:0:p":"#f5eedc","phonetic:1:a":"#f5eedc","phonetic:1:s":"#f5eedc","phonetic:1:d":"#f5eedc","phonetic:1:f":"#f5eedc","phonetic:1:g":"#f5eedc","phonetic:1:h":"#f5eedc","phonetic:1:j":"#f5eedc","phonetic:1:k":"#f5eedc","phonetic:1:l":"#f5eedc","phonetic:2:shift":"#f2e19d","phonetic:2:z":"#f5eedc","phonetic:2:x":"#f5eedc","phonetic:2:c":"#f5eedc","phonetic:2:v":"#f5eedc","phonetic:2:b":"#f5eedc","phonetic:2:n":"#f5eedc","phonetic:2:m":"#f5eedc","phonetic:2:back":"#9bcdc9","phonetic:3:?১২৩":"#c8b8df","phonetic:3:,":"#f6eeda","phonetic:3:globe":"#f6eedc","phonetic:3:EN • BN":"#e89d94","phonetic:3:।":"#f5eedb","phonetic:3:enter":"#9acdca","bangla:0:ঙ":"#f5eedc","bangla:0:য":"#f5eedc","bangla:0:ড":"#f5eedc","bangla:0:প":"#f5eedc","bangla:0:ট":"#f5eedc","bangla:0:চ":"#f5eedc","bangla:0:জ":"#f5eedc","bangla:0:হ":"#f5eedc","bangla:0:গ":"#f5eedc","bangla:0:ড়":"#f5eedc","bangla:1:ৃ":"#f5eedc","bangla:1:ু":"#f5eedc","bangla:1:ি":"#f5eedc","bangla:1:ব":"#f5eedc","bangla:1:্":"#f5eedc","bangla:1:া":"#f5eedc","bangla:1:ক":"#f5eedc","bangla:1:ত":"#f5eedc","bangla:1:দ":"#f5eedc","bangla:2:shift":"#f2e19d","bangla:2:ঁ":"#f5eedc","bangla:2:ো":"#f5eedc","bangla:2:ে":"#f5eedc","bangla:2:র":"#f5eedc","bangla:2:ন":"#f5eedc","bangla:2:স":"#f5eedc","bangla:2:ম":"#f5eedc","bangla:2:back":"#9bcdc9","bangla:3:?১২৩":"#c8b8df","bangla:3:,":"#f6eeda","bangla:3:globe":"#f6eedc","bangla:3:National":"#e89d94","bangla:3:।":"#f5eedb","bangla:3:enter":"#9acdca","symbols:0:1":"#f1bfcb","symbols:0:2":"#f3e19b","symbols:0:3":"#c7b8df","symbols:0:4":"#b0dfb8","symbols:0:5":"#a6cae4","symbols:0:6":"#f1bc97","symbols:0:7":"#e69c91","symbols:0:8":"#edbcd4","symbols:0:9":"#a6d7d4","symbols:0:0":"#f4edd9"},"labelPainted":{},"bg":null },
  {"name":"Blush Petal","nameBn":"গোলাপি পাপড়ি","nameEn":"Blush Petal","seed":"Blush Petal","tag":"light","style":"mechanical","font":"Baloo Da 2","numberRow":false,"fontScale":1.08,"showHints":false,"uppercase":true,"colors":{"board":"#fbeef5","board2":"#f4c9dc","strip":"#fbf0f6","key":"#fdf8fc","func":"#f9d9e6","text":"#63454f","hint":"#b58ba0","accent":"#e77da3","shadow":"#e3b3c8","border":"#f0d3e0"},"gradient":true,"angle":180,"special":{"space":"#f1a3bd","enter":"#e77da3","symbols":"#f9dae7"},"painted":{"english:0:q":"#fdf9fc","english:0:w":"#fdf9fc","english:0:e":"#fdf9fc","english:0:r":"#fdf9fc","english:0:t":"#fdf9fc","english:0:y":"#fdf9fc","english:0:u":"#fdf9fc","english:0:i":"#fdf9fc","english:0:o":"#fdf9fc","english:0:p":"#fdf9fc","english:1:a":"#fdf9fc","english:1:s":"#fdf9fc","english:1:d":"#fdf9fc","english:1:f":"#fdf9fc","english:1:g":"#fdf9fc","english:1:h":"#fdf9fc","english:1:j":"#fdf9fc","english:1:k":"#fdf9fc","english:1:l":"#fdf9fc","english:2:shift":"#ef81af","english:2:z":"#fdf9fc","english:2:x":"#fdf9fc","english:2:c":"#fdf9fc","english:2:v":"#fdf9fc","english:2:b":"#fdf9fc","english:2:n":"#fdf9fc","english:2:m":"#fdf9fc","english:2:back":"#f1969a","english:3:?123":"#f9dae7","english:3:,":"#f8dae6","english:3:globe":"#f9d9e6","english:3:English":"#f4a3be","english:3:.":"#fefafb","english:3:enter":"#e87ea4","phonetic:0:q":"#fdf9fc","phonetic:0:w":"#fdf9fc","phonetic:0:e":"#fdf9fc","phonetic:0:r":"#fdf9fc","phonetic:0:t":"#fdf9fc","phonetic:0:y":"#fdf9fc","phonetic:0:u":"#fdf9fc","phonetic:0:i":"#fdf9fc","phonetic:0:o":"#fdf9fc","phonetic:0:p":"#fdf9fc","phonetic:1:a":"#fdf9fc","phonetic:1:s":"#fdf9fc","phonetic:1:d":"#fdf9fc","phonetic:1:f":"#fdf9fc","phonetic:1:g":"#fdf9fc","phonetic:1:h":"#fdf9fc","phonetic:1:j":"#fdf9fc","phonetic:1:k":"#fdf9fc","phonetic:1:l":"#fdf9fc","phonetic:2:shift":"#ef81af","phonetic:2:z":"#fdf9fc","phonetic:2:x":"#fdf9fc","phonetic:2:c":"#fdf9fc","phonetic:2:v":"#fdf9fc","phonetic:2:b":"#fdf9fc","phonetic:2:n":"#fdf9fc","phonetic:2:m":"#fdf9fc","phonetic:2:back":"#f1969a","phonetic:3:?১২৩":"#f9dae7","phonetic:3:,":"#f8dae6","phonetic:3:globe":"#f9d9e6","phonetic:3:EN • BN":"#f4a3be","phonetic:3:।":"#fefafb","phonetic:3:enter":"#e87ea4","bangla:0:ঙ":"#fdf9fc","bangla:0:য":"#fdf9fc","bangla:0:ড":"#fdf9fc","bangla:0:প":"#fdf9fc","bangla:0:ট":"#fdf9fc","bangla:0:চ":"#fdf9fc","bangla:0:জ":"#fdf9fc","bangla:0:হ":"#fdf9fc","bangla:0:গ":"#fdf9fc","bangla:0:ড়":"#fdf9fc","bangla:1:ৃ":"#fdf9fc","bangla:1:ু":"#fdf9fc","bangla:1:ি":"#fdf9fc","bangla:1:ব":"#fdf9fc","bangla:1:্":"#fdf9fc","bangla:1:া":"#fdf9fc","bangla:1:ক":"#fdf9fc","bangla:1:ত":"#fdf9fc","bangla:1:দ":"#fdf9fc","bangla:2:shift":"#ef81af","bangla:2:ঁ":"#fdf9fc","bangla:2:ো":"#fdf9fc","bangla:2:ে":"#fdf9fc","bangla:2:র":"#fdf9fc","bangla:2:ন":"#fdf9fc","bangla:2:স":"#fdf9fc","bangla:2:ম":"#fdf9fc","bangla:2:back":"#f1969a","bangla:3:?১২৩":"#f9dae7","bangla:3:,":"#f8dae6","bangla:3:globe":"#f9d9e6","bangla:3:National":"#f4a3be","bangla:3:।":"#fefafb","bangla:3:enter":"#e87ea4","symbols:0:1":"#fdf9fc","symbols:0:2":"#fdf9fc","symbols:0:3":"#fdf9fc","symbols:0:4":"#fdf9fc","symbols:0:5":"#fdf9fc","symbols:0:6":"#fdf9fc","symbols:0:7":"#fdf9fc","symbols:0:8":"#fdf9fc","symbols:0:9":"#fdf9fc","symbols:0:0":"#fdf9fc"},"labelPainted":{"english:2:shift":"#ffffff","english:2:back":"#ffffff","english:3:English":"#ffffff","english:3:enter":"#ffffff","phonetic:2:shift":"#ffffff","phonetic:2:back":"#ffffff","phonetic:3:EN • BN":"#ffffff","phonetic:3:enter":"#ffffff","bangla:2:shift":"#ffffff","bangla:2:back":"#ffffff","bangla:3:National":"#ffffff","bangla:3:enter":"#ffffff"},"bg":null },
- {"name":"Watercolor Dawn","nameBn":"জলরঙের ভোর","nameEn":"Watercolor Dawn","seed":"Watercolor Dawn","tag":"light","style":"bordered","font":"Hind Siliguri","numberRow":true,"fontScale":1.03,"showHints":true,"uppercase":false,"colors":{"board":"#faf6ea","board2":"#faf6ea","strip":"#faf6ea","key":"#fdfcf7","func":"#dcebe0","text":"#1e3a2c","hint":"#5f7a6a","accent":"#c52e40","shadow":"#c9dccd","border":"#d8e6da"},"gradient":false,"angle":135,"special":{"space":"#eef2ea","enter":"#c52e40","symbols":"#cfe4d6"},"painted":{"english:0:q":"#fdfcf7","english:0:w":"#fdfcf7","english:0:e":"#fdfcf7","english:0:r":"#fdfcf7","english:0:t":"#fdfcf7","english:0:y":"#fdfcf7","english:0:u":"#fdfcf7","english:0:i":"#fdfcf7","english:0:o":"#fdfcf7","english:0:p":"#fdfcf7","english:1:a":"#fdfcf7","english:1:s":"#fdfcf7","english:1:d":"#fdfcf7","english:1:f":"#fdfcf7","english:1:g":"#fdfcf7","english:1:h":"#fdfcf7","english:1:j":"#fdfcf7","english:1:k":"#fdfcf7","english:1:l":"#fdfcf7","english:2:shift":"#dcebe0","english:2:z":"#fdfcf7","english:2:x":"#fdfcf7","english:2:c":"#fdfcf7","english:2:v":"#fdfcf7","english:2:b":"#fdfcf7","english:2:n":"#fdfcf7","english:2:m":"#fdfcf7","english:2:back":"#dcebe0","english:3:?123":"#d1e8da","english:3:,":"#e6efe7","english:3:globe":"#e6efe7","english:3:English":"#e7ede7","english:3:.":"#eef2ea","english:3:enter":"#c52e40","phonetic:0:q":"#fdfcf7","phonetic:0:w":"#fdfcf7","phonetic:0:e":"#fdfcf7","phonetic:0:r":"#fdfcf7","phonetic:0:t":"#fdfcf7","phonetic:0:y":"#fdfcf7","phonetic:0:u":"#fdfcf7","phonetic:0:i":"#fdfcf7","phonetic:0:o":"#fdfcf7","phonetic:0:p":"#fdfcf7","phonetic:1:a":"#fdfcf7","phonetic:1:s":"#fdfcf7","phonetic:1:d":"#fdfcf7","phonetic:1:f":"#fdfcf7","phonetic:1:g":"#fdfcf7","phonetic:1:h":"#fdfcf7","phonetic:1:j":"#fdfcf7","phonetic:1:k":"#fdfcf7","phonetic:1:l":"#fdfcf7","phonetic:2:shift":"#dcebe0","phonetic:2:z":"#fdfcf7","phonetic:2:x":"#fdfcf7","phonetic:2:c":"#fdfcf7","phonetic:2:v":"#fdfcf7","phonetic:2:b":"#fdfcf7","phonetic:2:n":"#fdfcf7","phonetic:2:m":"#fdfcf7","phonetic:2:back":"#dcebe0","phonetic:3:?১২৩":"#d1e8da","phonetic:3:,":"#e6efe7","phonetic:3:globe":"#e6efe7","phonetic:3:EN • BN":"#e7ede7","phonetic:3:।":"#eef2ea","phonetic:3:enter":"#c52e40","bangla:0:ঙ":"#fdfcf7","bangla:0:য":"#fdfcf7","bangla:0:ড":"#fdfcf7","bangla:0:প":"#fdfcf7","bangla:0:ট":"#fdfcf7","bangla:0:চ":"#fdfcf7","bangla:0:জ":"#fdfcf7","bangla:0:হ":"#fdfcf7","bangla:0:গ":"#fdfcf7","bangla:0:ড়":"#fdfcf7","bangla:1:ৃ":"#fdfcf7","bangla:1:ু":"#fdfcf7","bangla:1:ি":"#fdfcf7","bangla:1:ব":"#fdfcf7","bangla:1:্":"#fdfcf7","bangla:1:া":"#fdfcf7","bangla:1:ক":"#fdfcf7","bangla:1:ত":"#fdfcf7","bangla:1:দ":"#fdfcf7","bangla:2:shift":"#dcebe0","bangla:2:ঁ":"#fdfcf7","bangla:2:ো":"#fdfcf7","bangla:2:ে":"#fdfcf7","bangla:2:র":"#fdfcf7","bangla:2:ন":"#fdfcf7","bangla:2:স":"#fdfcf7","bangla:2:ম":"#fdfcf7","bangla:2:back":"#dcebe0","bangla:3:?১২৩":"#d1e8da","bangla:3:,":"#e6efe7","bangla:3:globe":"#e6efe7","bangla:3:National":"#e7ede7","bangla:3:।":"#eef2ea","bangla:3:enter":"#c52e40","symbols:0:1":"#fcfcf6","symbols:0:2":"#fbfcf6","symbols:0:3":"#fcfdf8","symbols:0:4":"#fcfcf8","symbols:0:5":"#fcfcf7","symbols:0:6":"#fbfcf7","symbols:0:7":"#fbfcf6","symbols:0:8":"#fbfbf5","symbols:0:9":"#fcfcf5","symbols:0:0":"#fbfbf6"},"labelPainted":{"english:3:enter":"#c52e40","phonetic:3:enter":"#c52e40","bangla:3:enter":"#c52e40"},"bg":Object.assign({dataUrl:WATERCOLOR_BG},{"opacity":100,"keyOpacity":75,"specialKeyOpacity":100,"zoom":100,"posX":50,"posY":50}) },
- {"name":"Watercolor Mist","nameBn":"জলরঙের কুয়াশা","nameEn":"Watercolor Mist","seed":"Watercolor Mist","tag":"light","style":"flat","font":"Hind Siliguri","numberRow":true,"fontScale":1.03,"showHints":true,"uppercase":false,"colors":{"board":"#faf6ea","board2":"#faf6ea","strip":"#faf6ea","key":"#faf6ea","func":"#dcebe0","text":"#1e3a2c","hint":"#5f7a6a","accent":"#c52e40","shadow":"#c9dccd","border":"#d8e6da"},"gradient":false,"angle":135,"special":{"space":"#eef2ea","enter":"#c52e40","symbols":"#bcd8c4"},"painted":{"english:0:q":"#faf6ea","english:0:w":"#faf6ea","english:0:e":"#faf6ea","english:0:r":"#faf6ea","english:0:t":"#faf6ea","english:0:y":"#faf6ea","english:0:u":"#faf6ea","english:0:i":"#faf6ea","english:0:o":"#faf6ea","english:0:p":"#faf6ea","english:1:a":"#faf6ea","english:1:s":"#faf6ea","english:1:d":"#faf6ea","english:1:f":"#faf6ea","english:1:g":"#faf6ea","english:1:h":"#faf6ea","english:1:j":"#faf6ea","english:1:k":"#faf6ea","english:1:l":"#faf6ea","english:2:shift":"#faf6ea","english:2:z":"#faf6ea","english:2:x":"#faf6ea","english:2:c":"#faf6ea","english:2:v":"#faf6ea","english:2:b":"#faf6ea","english:2:n":"#faf6ea","english:2:m":"#faf6ea","english:2:back":"#faf6ea","english:3:?123":"#c0d6c6","english:3:,":"#faf6ea","english:3:globe":"#faf6ea","english:3:English":"#e7ebe0","english:3:.":"#faf6ea","english:3:enter":"#c52e40","phonetic:0:q":"#faf6ea","phonetic:0:w":"#faf6ea","phonetic:0:e":"#faf6ea","phonetic:0:r":"#faf6ea","phonetic:0:t":"#faf6ea","phonetic:0:y":"#faf6ea","phonetic:0:u":"#faf6ea","phonetic:0:i":"#faf6ea","phonetic:0:o":"#faf6ea","phonetic:0:p":"#faf6ea","phonetic:1:a":"#faf6ea","phonetic:1:s":"#faf6ea","phonetic:1:d":"#faf6ea","phonetic:1:f":"#faf6ea","phonetic:1:g":"#faf6ea","phonetic:1:h":"#faf6ea","phonetic:1:j":"#faf6ea","phonetic:1:k":"#faf6ea","phonetic:1:l":"#faf6ea","phonetic:2:shift":"#faf6ea","phonetic:2:z":"#faf6ea","phonetic:2:x":"#faf6ea","phonetic:2:c":"#faf6ea","phonetic:2:v":"#faf6ea","phonetic:2:b":"#faf6ea","phonetic:2:n":"#faf6ea","phonetic:2:m":"#faf6ea","phonetic:2:back":"#faf6ea","phonetic:3:?১২৩":"#c0d6c6","phonetic:3:,":"#faf6ea","phonetic:3:globe":"#faf6ea","phonetic:3:EN • BN":"#e7ebe0","phonetic:3:।":"#faf6ea","phonetic:3:enter":"#c52e40","bangla:0:ঙ":"#faf6ea","bangla:0:য":"#faf6ea","bangla:0:ড":"#faf6ea","bangla:0:প":"#faf6ea","bangla:0:ট":"#faf6ea","bangla:0:চ":"#faf6ea","bangla:0:জ":"#faf6ea","bangla:0:হ":"#faf6ea","bangla:0:গ":"#faf6ea","bangla:0:ড়":"#faf6ea","bangla:1:ৃ":"#faf6ea","bangla:1:ু":"#faf6ea","bangla:1:ি":"#faf6ea","bangla:1:ব":"#faf6ea","bangla:1:্":"#faf6ea","bangla:1:া":"#faf6ea","bangla:1:ক":"#faf6ea","bangla:1:ত":"#faf6ea","bangla:1:দ":"#faf6ea","bangla:2:shift":"#faf6ea","bangla:2:ঁ":"#faf6ea","bangla:2:ো":"#faf6ea","bangla:2:ে":"#faf6ea","bangla:2:র":"#faf6ea","bangla:2:ন":"#faf6ea","bangla:2:স":"#faf6ea","bangla:2:ম":"#faf6ea","bangla:2:back":"#faf6ea","bangla:3:?১২৩":"#c0d6c6","bangla:3:,":"#faf6ea","bangla:3:globe":"#faf6ea","bangla:3:National":"#e7ebe0","bangla:3:।":"#faf6ea","bangla:3:enter":"#c52e40","symbols:0:1":"#faf7ec","symbols:0:2":"#faf7ec","symbols:0:3":"#faf7ec","symbols:0:4":"#faf7eb","symbols:0:5":"#fbf5eb","symbols:0:6":"#fcf6ec","symbols:0:7":"#fbf5ea","symbols:0:8":"#faf5e9","symbols:0:9":"#faf4e8","symbols:0:0":"#faf3e8"},"labelPainted":{"english:3:enter":"#c52e40","phonetic:3:enter":"#c52e40","bangla:3:enter":"#c52e40"},"bg":Object.assign({dataUrl:WATERCOLOR_BG},{"opacity":100,"keyOpacity":10,"specialKeyOpacity":100,"zoom":100,"posX":50,"posY":50}) },
+ {"name":"Watercolor Dawn","nameBn":"জলরঙের ভোর","nameEn":"Watercolor Dawn","seed":"Watercolor Dawn","tag":"light","style":"bordered","font":"Hind Siliguri","numberRow":true,"fontScale":1.03,"showHints":true,"uppercase":false,"colors":{"board":"#faf6ea","board2":"#faf6ea","strip":"#faf6ea","key":"#fdfcf7","func":"#dcebe0","text":"#1e3a2c","hint":"#5f7a6a","accent":"#c52e40","shadow":"#c9dccd","border":"#d8e6da"},"gradient":false,"angle":135,"special":{"space":"#eef2ea","enter":"#c52e40","symbols":"#cfe4d6"},"painted":{"english:0:q":"#fdfcf7","english:0:w":"#fdfcf7","english:0:e":"#fdfcf7","english:0:r":"#fdfcf7","english:0:t":"#fdfcf7","english:0:y":"#fdfcf7","english:0:u":"#fdfcf7","english:0:i":"#fdfcf7","english:0:o":"#fdfcf7","english:0:p":"#fdfcf7","english:1:a":"#fdfcf7","english:1:s":"#fdfcf7","english:1:d":"#fdfcf7","english:1:f":"#fdfcf7","english:1:g":"#fdfcf7","english:1:h":"#fdfcf7","english:1:j":"#fdfcf7","english:1:k":"#fdfcf7","english:1:l":"#fdfcf7","english:2:shift":"#dcebe0","english:2:z":"#fdfcf7","english:2:x":"#fdfcf7","english:2:c":"#fdfcf7","english:2:v":"#fdfcf7","english:2:b":"#fdfcf7","english:2:n":"#fdfcf7","english:2:m":"#fdfcf7","english:2:back":"#dcebe0","english:3:?123":"#d1e8da","english:3:,":"#e6efe7","english:3:globe":"#e6efe7","english:3:English":"#e7ede7","english:3:.":"#eef2ea","english:3:enter":"#c52e40","phonetic:0:q":"#fdfcf7","phonetic:0:w":"#fdfcf7","phonetic:0:e":"#fdfcf7","phonetic:0:r":"#fdfcf7","phonetic:0:t":"#fdfcf7","phonetic:0:y":"#fdfcf7","phonetic:0:u":"#fdfcf7","phonetic:0:i":"#fdfcf7","phonetic:0:o":"#fdfcf7","phonetic:0:p":"#fdfcf7","phonetic:1:a":"#fdfcf7","phonetic:1:s":"#fdfcf7","phonetic:1:d":"#fdfcf7","phonetic:1:f":"#fdfcf7","phonetic:1:g":"#fdfcf7","phonetic:1:h":"#fdfcf7","phonetic:1:j":"#fdfcf7","phonetic:1:k":"#fdfcf7","phonetic:1:l":"#fdfcf7","phonetic:2:shift":"#dcebe0","phonetic:2:z":"#fdfcf7","phonetic:2:x":"#fdfcf7","phonetic:2:c":"#fdfcf7","phonetic:2:v":"#fdfcf7","phonetic:2:b":"#fdfcf7","phonetic:2:n":"#fdfcf7","phonetic:2:m":"#fdfcf7","phonetic:2:back":"#dcebe0","phonetic:3:?১২৩":"#d1e8da","phonetic:3:,":"#e6efe7","phonetic:3:globe":"#e6efe7","phonetic:3:EN • BN":"#e7ede7","phonetic:3:।":"#eef2ea","phonetic:3:enter":"#c52e40","bangla:0:ঙ":"#fdfcf7","bangla:0:য":"#fdfcf7","bangla:0:ড":"#fdfcf7","bangla:0:প":"#fdfcf7","bangla:0:ট":"#fdfcf7","bangla:0:চ":"#fdfcf7","bangla:0:জ":"#fdfcf7","bangla:0:হ":"#fdfcf7","bangla:0:গ":"#fdfcf7","bangla:0:ড়":"#fdfcf7","bangla:1:ৃ":"#fdfcf7","bangla:1:ু":"#fdfcf7","bangla:1:ি":"#fdfcf7","bangla:1:ব":"#fdfcf7","bangla:1:্":"#fdfcf7","bangla:1:া":"#fdfcf7","bangla:1:ক":"#fdfcf7","bangla:1:ত":"#fdfcf7","bangla:1:দ":"#fdfcf7","bangla:2:shift":"#dcebe0","bangla:2:ঁ":"#fdfcf7","bangla:2:ো":"#fdfcf7","bangla:2:ে":"#fdfcf7","bangla:2:র":"#fdfcf7","bangla:2:ন":"#fdfcf7","bangla:2:স":"#fdfcf7","bangla:2:ম":"#fdfcf7","bangla:2:back":"#dcebe0","bangla:3:?১২৩":"#d1e8da","bangla:3:,":"#e6efe7","bangla:3:globe":"#e6efe7","bangla:3:National":"#e7ede7","bangla:3:।":"#eef2ea","bangla:3:enter":"#c52e40","symbols:0:1":"#fcfcf6","symbols:0:2":"#fbfcf6","symbols:0:3":"#fcfdf8","symbols:0:4":"#fcfcf8","symbols:0:5":"#fcfcf7","symbols:0:6":"#fbfcf7","symbols:0:7":"#fbfcf6","symbols:0:8":"#fbfbf5","symbols:0:9":"#fcfcf5","symbols:0:0":"#fbfbf6"},"labelPainted":{},"bg":Object.assign({dataUrl:WATERCOLOR_BG},{"opacity":100,"keyOpacity":75,"specialKeyOpacity":100,"zoom":100,"posX":50,"posY":50}) },
+ {"name":"Watercolor Mist","nameBn":"জলরঙের কুয়াশা","nameEn":"Watercolor Mist","seed":"Watercolor Mist","tag":"light","style":"flat","font":"Hind Siliguri","numberRow":true,"fontScale":1.03,"showHints":true,"uppercase":false,"colors":{"board":"#faf6ea","board2":"#faf6ea","strip":"#faf6ea","key":"#faf6ea","func":"#dcebe0","text":"#1e3a2c","hint":"#5f7a6a","accent":"#c52e40","shadow":"#c9dccd","border":"#d8e6da"},"gradient":false,"angle":135,"special":{"space":"#eef2ea","enter":"#c52e40","symbols":"#bcd8c4"},"painted":{"english:0:q":"#faf6ea","english:0:w":"#faf6ea","english:0:e":"#faf6ea","english:0:r":"#faf6ea","english:0:t":"#faf6ea","english:0:y":"#faf6ea","english:0:u":"#faf6ea","english:0:i":"#faf6ea","english:0:o":"#faf6ea","english:0:p":"#faf6ea","english:1:a":"#faf6ea","english:1:s":"#faf6ea","english:1:d":"#faf6ea","english:1:f":"#faf6ea","english:1:g":"#faf6ea","english:1:h":"#faf6ea","english:1:j":"#faf6ea","english:1:k":"#faf6ea","english:1:l":"#faf6ea","english:2:shift":"#faf6ea","english:2:z":"#faf6ea","english:2:x":"#faf6ea","english:2:c":"#faf6ea","english:2:v":"#faf6ea","english:2:b":"#faf6ea","english:2:n":"#faf6ea","english:2:m":"#faf6ea","english:2:back":"#faf6ea","english:3:?123":"#c0d6c6","english:3:,":"#faf6ea","english:3:globe":"#faf6ea","english:3:English":"#e7ebe0","english:3:.":"#faf6ea","english:3:enter":"#c52e40","phonetic:0:q":"#faf6ea","phonetic:0:w":"#faf6ea","phonetic:0:e":"#faf6ea","phonetic:0:r":"#faf6ea","phonetic:0:t":"#faf6ea","phonetic:0:y":"#faf6ea","phonetic:0:u":"#faf6ea","phonetic:0:i":"#faf6ea","phonetic:0:o":"#faf6ea","phonetic:0:p":"#faf6ea","phonetic:1:a":"#faf6ea","phonetic:1:s":"#faf6ea","phonetic:1:d":"#faf6ea","phonetic:1:f":"#faf6ea","phonetic:1:g":"#faf6ea","phonetic:1:h":"#faf6ea","phonetic:1:j":"#faf6ea","phonetic:1:k":"#faf6ea","phonetic:1:l":"#faf6ea","phonetic:2:shift":"#faf6ea","phonetic:2:z":"#faf6ea","phonetic:2:x":"#faf6ea","phonetic:2:c":"#faf6ea","phonetic:2:v":"#faf6ea","phonetic:2:b":"#faf6ea","phonetic:2:n":"#faf6ea","phonetic:2:m":"#faf6ea","phonetic:2:back":"#faf6ea","phonetic:3:?১২৩":"#c0d6c6","phonetic:3:,":"#faf6ea","phonetic:3:globe":"#faf6ea","phonetic:3:EN • BN":"#e7ebe0","phonetic:3:।":"#faf6ea","phonetic:3:enter":"#c52e40","bangla:0:ঙ":"#faf6ea","bangla:0:য":"#faf6ea","bangla:0:ড":"#faf6ea","bangla:0:প":"#faf6ea","bangla:0:ট":"#faf6ea","bangla:0:চ":"#faf6ea","bangla:0:জ":"#faf6ea","bangla:0:হ":"#faf6ea","bangla:0:গ":"#faf6ea","bangla:0:ড়":"#faf6ea","bangla:1:ৃ":"#faf6ea","bangla:1:ু":"#faf6ea","bangla:1:ি":"#faf6ea","bangla:1:ব":"#faf6ea","bangla:1:্":"#faf6ea","bangla:1:া":"#faf6ea","bangla:1:ক":"#faf6ea","bangla:1:ত":"#faf6ea","bangla:1:দ":"#faf6ea","bangla:2:shift":"#faf6ea","bangla:2:ঁ":"#faf6ea","bangla:2:ো":"#faf6ea","bangla:2:ে":"#faf6ea","bangla:2:র":"#faf6ea","bangla:2:ন":"#faf6ea","bangla:2:স":"#faf6ea","bangla:2:ম":"#faf6ea","bangla:2:back":"#faf6ea","bangla:3:?১২৩":"#c0d6c6","bangla:3:,":"#faf6ea","bangla:3:globe":"#faf6ea","bangla:3:National":"#e7ebe0","bangla:3:।":"#faf6ea","bangla:3:enter":"#c52e40","symbols:0:1":"#faf7ec","symbols:0:2":"#faf7ec","symbols:0:3":"#faf7ec","symbols:0:4":"#faf7eb","symbols:0:5":"#fbf5eb","symbols:0:6":"#fcf6ec","symbols:0:7":"#fbf5ea","symbols:0:8":"#faf5e9","symbols:0:9":"#faf4e8","symbols:0:0":"#faf3e8"},"labelPainted":{},"bg":Object.assign({dataUrl:WATERCOLOR_BG},{"opacity":100,"keyOpacity":10,"specialKeyOpacity":100,"zoom":100,"posX":50,"posY":50}) },
  {"name":"Cream Garden","nameBn":"ক্রিম বাগান","nameEn":"Cream Garden","seed":"Cream Garden","tag":"light","style":"mechanical","font":"Baloo Da 2","numberRow":true,"fontScale":1.0,"showHints":false,"uppercase":false,"colors":{"board":"#f6efe3","board2":"#f6efe3","strip":"#f6efe3","key":"#f8f6f1","func":"#dde2cb","text":"#3b3832","hint":"#8d8578","accent":"#ea7f40","shadow":"#d8c6ab","border":"#e2d2ba"},"gradient":false,"angle":135,"special":{"space":"#819d60","enter":"#ea7f40","symbols":"#dde2cb"},"painted":{"english:0:q":"#f9f7f2","english:0:w":"#f9f7f2","english:0:e":"#f9f7f2","english:0:r":"#f9f7f2","english:0:t":"#f9f7f2","english:0:y":"#f9f7f2","english:0:u":"#f9f7f2","english:0:i":"#f9f7f2","english:0:o":"#f9f7f2","english:0:p":"#f9f7f2","english:1:a":"#f9f7f2","english:1:s":"#f9f7f2","english:1:d":"#f9f7f2","english:1:f":"#f9f7f2","english:1:g":"#f9f7f2","english:1:h":"#f9f7f2","english:1:j":"#f9f7f2","english:1:k":"#f9f7f2","english:1:l":"#f9f7f2","english:2:shift":"#a2b880","english:2:z":"#f9f7f2","english:2:x":"#f9f7f2","english:2:c":"#f9f7f2","english:2:v":"#f9f7f2","english:2:b":"#f9f7f2","english:2:n":"#f9f7f2","english:2:m":"#f9f7f2","english:2:back":"#dc6b47","english:3:?123":"#dfe2cc","english:3:,":"#dfe0cb","english:3:globe":"#dfdfc9","english:3:English":"#829e62","english:3:.":"#f9f8f2","english:3:enter":"#c52e40","phonetic:0:q":"#f9f7f2","phonetic:0:w":"#f9f7f2","phonetic:0:e":"#f9f7f2","phonetic:0:r":"#f9f7f2","phonetic:0:t":"#f9f7f2","phonetic:0:y":"#f9f7f2","phonetic:0:u":"#f9f7f2","phonetic:0:i":"#f9f7f2","phonetic:0:o":"#f9f7f2","phonetic:0:p":"#f9f7f2","phonetic:1:a":"#f9f7f2","phonetic:1:s":"#f9f7f2","phonetic:1:d":"#f9f7f2","phonetic:1:f":"#f9f7f2","phonetic:1:g":"#f9f7f2","phonetic:1:h":"#f9f7f2","phonetic:1:j":"#f9f7f2","phonetic:1:k":"#f9f7f2","phonetic:1:l":"#f9f7f2","phonetic:2:shift":"#a2b880","phonetic:2:z":"#f9f7f2","phonetic:2:x":"#f9f7f2","phonetic:2:c":"#f9f7f2","phonetic:2:v":"#f9f7f2","phonetic:2:b":"#f9f7f2","phonetic:2:n":"#f9f7f2","phonetic:2:m":"#f9f7f2","phonetic:2:back":"#dc6b47","phonetic:3:?১২৩":"#dfe2cc","phonetic:3:,":"#dfe0cb","phonetic:3:globe":"#dfdfc9","phonetic:3:EN • BN":"#829e62","phonetic:3:।":"#f9f8f2","phonetic:3:enter":"#c52e40","bangla:0:ঙ":"#f9f7f2","bangla:0:য":"#f9f7f2","bangla:0:ড":"#f9f7f2","bangla:0:প":"#f9f7f2","bangla:0:ট":"#f9f7f2","bangla:0:চ":"#f9f7f2","bangla:0:জ":"#f9f7f2","bangla:0:হ":"#f9f7f2","bangla:0:গ":"#f9f7f2","bangla:0:ড়":"#f9f7f2","bangla:1:ৃ":"#f9f7f2","bangla:1:ু":"#f9f7f2","bangla:1:ি":"#f9f7f2","bangla:1:ব":"#f9f7f2","bangla:1:্":"#f9f7f2","bangla:1:া":"#f9f7f2","bangla:1:ক":"#f9f7f2","bangla:1:ত":"#f9f7f2","bangla:1:দ":"#f9f7f2","bangla:2:shift":"#a2b880","bangla:2:ঁ":"#f9f7f2","bangla:2:ো":"#f9f7f2","bangla:2:ে":"#f9f7f2","bangla:2:র":"#f9f7f2","bangla:2:ন":"#f9f7f2","bangla:2:স":"#f9f7f2","bangla:2:ম":"#f9f7f2","bangla:2:back":"#dc6b47","bangla:3:?১২৩":"#dfe2cc","bangla:3:,":"#dfe0cb","bangla:3:globe":"#dfdfc9","bangla:3:National":"#829e62","bangla:3:।":"#f9f8f2","bangla:3:enter":"#e98043","symbols:0:1":"#f7f5f0","symbols:0:2":"#f8f7f1","symbols:0:3":"#f8f6f2","symbols:0:4":"#f7f6f2","symbols:0:5":"#f9f7f1","symbols:0:6":"#f7f7f1","symbols:0:7":"#f8f6f2","symbols:0:8":"#f9f6f1","symbols:0:9":"#f9f6f2","symbols:0:0":"#f8f7f2"},"labelPainted":{"english:2:shift":"#ffffff","english:2:back":"#ffffff","english:3:English":"#ffffff","english:3:enter":"#ffffff","phonetic:2:shift":"#ffffff","phonetic:2:back":"#ffffff","phonetic:3:EN • BN":"#ffffff","phonetic:3:enter":"#ffffff","bangla:2:shift":"#ffffff","bangla:2:back":"#ffffff","bangla:3:National":"#ffffff","bangla:3:enter":"#ffffff"},"bg":null },
  {"name":"Orbit","nameBn":"অরবিট","nameEn":"Orbit","seed":"Orbit","tag":"dark","style":"bordered","font":"Poppins","numberRow":true,"fontScale":1.02,"showHints":false,"uppercase":false,"colors":{"board":"#0f1219","board2":"#0f1219","strip":"#0f1219","key":"#73757b","func":"#42454e","text":"#f2f2f4","hint":"#9a9ca4","accent":"#cd2911","shadow":"#05070a","border":"#05070a"},"gradient":false,"angle":135,"special":{"space":"#42454f","enter":"#cd2911","symbols":"#42454e"},"painted":{"english:0:q":"#73757b","english:0:w":"#acacb4","english:0:e":"#44444f","english:0:r":"#cd2911","english:0:t":"#73767b","english:0:y":"#43454e","english:0:u":"#adadb7","english:0:i":"#72757c","english:0:o":"#ce2912","english:0:p":"#42444f","english:1:a":"#acacb4","english:1:s":"#cc2911","english:1:d":"#74757b","english:1:f":"#44444f","english:1:g":"#adabb6","english:1:h":"#74757b","english:1:j":"#43444e","english:1:k":"#cc2911","english:1:l":"#adacb4","english:2:shift":"#ce2811","english:2:z":"#73757b","english:2:x":"#444450","english:2:c":"#ce2811","english:2:v":"#acacb4","english:2:b":"#74757b","english:2:n":"#444450","english:2:m":"#acacb5","english:2:back":"#44444f","english:3:?123":"#42454e","english:3:,":"#72757c","english:3:globe":"#232429","english:3:English":"#42454f","english:3:.":"#42454e","english:3:enter":"#cd2911","phonetic:0:q":"#73757b","phonetic:0:w":"#acacb4","phonetic:0:e":"#44444f","phonetic:0:r":"#cd2911","phonetic:0:t":"#73767b","phonetic:0:y":"#43454e","phonetic:0:u":"#adadb7","phonetic:0:i":"#72757c","phonetic:0:o":"#ce2912","phonetic:0:p":"#42444f","phonetic:1:a":"#acacb4","phonetic:1:s":"#cc2911","phonetic:1:d":"#74757b","phonetic:1:f":"#44444f","phonetic:1:g":"#adabb6","phonetic:1:h":"#74757b","phonetic:1:j":"#43444e","phonetic:1:k":"#cc2911","phonetic:1:l":"#adacb4","phonetic:2:shift":"#ce2811","phonetic:2:z":"#73757b","phonetic:2:x":"#444450","phonetic:2:c":"#ce2811","phonetic:2:v":"#acacb4","phonetic:2:b":"#74757b","phonetic:2:n":"#444450","phonetic:2:m":"#acacb5","phonetic:2:back":"#44444f","phonetic:3:?১২৩":"#42454e","phonetic:3:,":"#72757c","phonetic:3:globe":"#232429","phonetic:3:EN • BN":"#42454f","phonetic:3:।":"#42454e","phonetic:3:enter":"#cd2911","bangla:0:ঙ":"#73757b","bangla:0:য":"#acacb4","bangla:0:ড":"#44444f","bangla:0:প":"#cd2911","bangla:0:ট":"#73767b","bangla:0:চ":"#43454e","bangla:0:জ":"#adadb7","bangla:0:হ":"#72757c","bangla:0:গ":"#ce2912","bangla:0:ড়":"#42444f","bangla:1:ৃ":"#acacb4","bangla:1:ু":"#cc2911","bangla:1:ি":"#74757b","bangla:1:ব":"#44444f","bangla:1:্":"#adabb6","bangla:1:া":"#74757b","bangla:1:ক":"#43444e","bangla:1:ত":"#cc2911","bangla:1:দ":"#adacb4","bangla:2:shift":"#ce2811","bangla:2:ঁ":"#73757b","bangla:2:ো":"#444450","bangla:2:ে":"#ce2811","bangla:2:র":"#acacb4","bangla:2:ন":"#74757b","bangla:2:স":"#444450","bangla:2:ম":"#acacb5","bangla:2:back":"#44444f","bangla:3:?১২৩":"#42454e","bangla:3:,":"#72757c","bangla:3:globe":"#232429","bangla:3:National":"#42454f","bangla:3:।":"#42454e","bangla:3:enter":"#cd2911","symbols:0:1":"#43444f","symbols:0:2":"#cd2913","symbols:0:3":"#73767a","symbols:0:4":"#aeadb2","symbols:0:5":"#74767a","symbols:0:6":"#cd2910","symbols:0:7":"#43454e","symbols:0:8":"#ce2911","symbols:0:9":"#aeadb2","symbols:0:0":"#74767a"},"labelPainted":{"english:2:shift":"#ffffff","english:2:back":"#ffffff","english:3:?123":"#ffffff","english:3:,":"#ffffff","english:3:globe":"#ffffff","english:3:English":"#ffffff","english:3:.":"#ffffff","english:3:enter":"#ffffff","phonetic:2:shift":"#ffffff","phonetic:2:back":"#ffffff","phonetic:3:?১২৩":"#ffffff","phonetic:3:,":"#ffffff","phonetic:3:globe":"#ffffff","phonetic:3:EN • BN":"#ffffff","phonetic:3:।":"#ffffff","phonetic:3:enter":"#ffffff","bangla:2:shift":"#ffffff","bangla:2:back":"#ffffff","bangla:3:?১২৩":"#ffffff","bangla:3:,":"#ffffff","bangla:3:globe":"#ffffff","bangla:3:National":"#ffffff","bangla:3:।":"#ffffff","bangla:3:enter":"#ffffff"},"bg":null },
  {"name":"Carnival Keys","nameBn":"কার্নিভাল কী","nameEn":"Carnival Keys","seed":"Carnival Keys","tag":"dark","style":"mechanical","font":"Baloo Da 2","numberRow":true,"fontScale":1.03,"showHints":false,"uppercase":false,"colors":{"board":"#1b1a20","board2":"#1b1a20","strip":"#eee8d6","key":"#f4f5ee","func":"#4a4d53","text":"#1f2023","hint":"#7c7a72","accent":"#c42a39","shadow":"#101013","border":"#26272c"},"gradient":false,"angle":180,"special":{"space":"#c42a39","enter":"#c42937","symbols":"#454a51"},"painted":{"english:0:q":"#f4f5ee","english:0:w":"#f4f5ee","english:0:e":"#f4f5ee","english:0:r":"#f4f5ee","english:0:t":"#f4f5ee","english:0:y":"#f4f5ee","english:0:u":"#f4f5ee","english:0:i":"#f4f5ee","english:0:o":"#f4f5ee","english:0:p":"#f4f5ee","english:1:a":"#f4f5ee","english:1:s":"#f4f5ee","english:1:d":"#f4f5ee","english:1:f":"#f4f5ee","english:1:g":"#f4f5ee","english:1:h":"#f4f5ee","english:1:j":"#f4f5ee","english:1:k":"#f4f5ee","english:1:l":"#f4f5ee","english:2:shift":"#eeb27e","english:2:z":"#f4f5ee","english:2:x":"#f4f5ee","english:2:c":"#f4f5ee","english:2:v":"#f4f5ee","english:2:b":"#f4f5ee","english:2:n":"#f4f5ee","english:2:m":"#f4f5ee","english:2:back":"#43444d","english:3:?123":"#454a51","english:3:,":"#474952","english:3:globe":"#474850","english:3:English":"#c42a39","english:3:.":"#f4f5ee","english:3:enter":"#c42937","phonetic:0:q":"#f4f5ee","phonetic:0:w":"#f4f5ee","phonetic:0:e":"#f4f5ee","phonetic:0:r":"#f4f5ee","phonetic:0:t":"#f4f5ee","phonetic:0:y":"#f4f5ee","phonetic:0:u":"#f4f5ee","phonetic:0:i":"#f4f5ee","phonetic:0:o":"#f4f5ee","phonetic:0:p":"#f4f5ee","phonetic:1:a":"#f4f5ee","phonetic:1:s":"#f4f5ee","phonetic:1:d":"#f4f5ee","phonetic:1:f":"#f4f5ee","phonetic:1:g":"#f4f5ee","phonetic:1:h":"#f4f5ee","phonetic:1:j":"#f4f5ee","phonetic:1:k":"#f4f5ee","phonetic:1:l":"#f4f5ee","phonetic:2:shift":"#eeb27e","phonetic:2:z":"#f4f5ee","phonetic:2:x":"#f4f5ee","phonetic:2:c":"#f4f5ee","phonetic:2:v":"#f4f5ee","phonetic:2:b":"#f4f5ee","phonetic:2:n":"#f4f5ee","phonetic:2:m":"#f4f5ee","phonetic:2:back":"#43444d","phonetic:3:?১২৩":"#454a51","phonetic:3:,":"#474952","phonetic:3:globe":"#474850","phonetic:3:EN • BN":"#c42a39","phonetic:3:।":"#f4f5ee","phonetic:3:enter":"#c42937","bangla:0:ঙ":"#f4f5ee","bangla:0:য":"#f4f5ee","bangla:0:ড":"#f4f5ee","bangla:0:প":"#f4f5ee","bangla:0:ট":"#f4f5ee","bangla:0:চ":"#f4f5ee","bangla:0:জ":"#f4f5ee","bangla:0:হ":"#f4f5ee","bangla:0:গ":"#f4f5ee","bangla:0:ড়":"#f4f5ee","bangla:1:ৃ":"#f4f5ee","bangla:1:ু":"#f4f5ee","bangla:1:ি":"#f4f5ee","bangla:1:ব":"#f4f5ee","bangla:1:্":"#f4f5ee","bangla:1:া":"#f4f5ee","bangla:1:ক":"#f4f5ee","bangla:1:ত":"#f4f5ee","bangla:1:দ":"#f4f5ee","bangla:2:shift":"#eeb27e","bangla:2:ঁ":"#f4f5ee","bangla:2:ো":"#f4f5ee","bangla:2:ে":"#f4f5ee","bangla:2:র":"#f4f5ee","bangla:2:ন":"#f4f5ee","bangla:2:স":"#f4f5ee","bangla:2:ম":"#f4f5ee","bangla:2:back":"#43444d","bangla:3:?১২৩":"#454a51","bangla:3:,":"#474952","bangla:3:globe":"#474850","bangla:3:National":"#c42a39","bangla:3:।":"#f4f5ee","bangla:3:enter":"#c42937","symbols:0:1":"#c32939","symbols:0:2":"#f1b75f","symbols:0:3":"#474b53","symbols:0:4":"#2f6fa6","symbols:0:5":"#b6436a","symbols:0:6":"#c32a37","symbols:0:7":"#444b62","symbols:0:8":"#eeb07d","symbols:0:9":"#994c67","symbols:0:0":"#2b6c6f"},"labelPainted":{"english:2:back":"#e8c87a","english:3:?123":"#ffffff","english:3:,":"#ffffff","english:3:globe":"#ffffff","english:3:English":"#ffffff","english:3:enter":"#ffffff","phonetic:2:back":"#e8c87a","phonetic:3:?১২৩":"#ffffff","phonetic:3:,":"#ffffff","phonetic:3:globe":"#ffffff","phonetic:3:EN • BN":"#ffffff","phonetic:3:enter":"#ffffff","bangla:2:back":"#e8c87a","bangla:3:?১২৩":"#ffffff","bangla:3:,":"#ffffff","bangla:3:globe":"#ffffff","bangla:3:National":"#ffffff","bangla:3:enter":"#ffffff","symbols:0:1":"#ffffff","symbols:0:2":"#3a2c1c","symbols:0:3":"#e8c87a","symbols:0:4":"#ffffff","symbols:0:5":"#ffffff","symbols:0:6":"#ffffff","symbols:0:7":"#ffffff","symbols:0:8":"#3a2c1c","symbols:0:9":"#ffffff","symbols:0:0":"#ffffff"},"bg":null },
@@ -1663,7 +1669,13 @@ var ICONS = {
  back:'<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" d="M22,3L7,3c-0.69,0 -1.23,0.35 -1.59,0.88L0,12l5.41,8.11c0.36,0.53 0.9,0.89 1.59,0.89h15c1.1,0 2,-0.9 2,-2L24,5c0,-1.1 -0.9,-2 -2,-2zM22,19L7.07,19L2.4,12l4.66,-7L22,5v14zM10.41,17L14,13.41 17.59,17 19,15.59 15.41,12 19,8.41 17.59,7 14,10.59 10.41,7 9,8.41 12.59,12 9,15.59z"/></svg>',
  globe:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm7 6h-3c-0.3-1.3-0.8-2.5-1.4-3.6A8 8 0 0 1 18.9 8zm-7-4a14 14 0 0 1 2 4h-4a14 14 0 0 1 2-4zM4.3 14a8.2 8.2 0 0 1 0-4h3.3a16.5 16.5 0 0 0 0 4H4.3zm0.8 2h3c0.3 1.3 0.7 2.5 1.3 3.6A8 8 0 0 1 5.1 16zm3-8H5a8 8 0 0 1 4.3-3.6C8.8 5.5 8.4 6.7 8 8zM12 20a14 14 0 0 1-2-4h4a14 14 0 0 1-2 4zm2.3-6H9.7a14.7 14.7 0 0 1 0-4h4.6a14.6 14.6 0 0 1 0 4zm0.3 5.6c0.6-1.2 1-2.4 1.4-3.6h3a8 8 0 0 1-4.4 3.6zm1.8-5.6a16.5 16.5 0 0 0 0-4h3.3a8.2 8.2 0 0 1 0 4h-3.3z"/></svg>',
  numpad:'<svg viewBox="0 0 1350 1350" fill="currentColor"><path d="M809.9,195c-18.5,3.7 -35.4,10.9 -48.1,20.6 -9.4,7.1 -22.7,20.9 -28.4,29.4 -6.8,10.3 -13.4,24 -13.4,28 0,2.1 3.9,4.1 21,10.5 5.2,2 10.9,4.2 12.5,4.9 7.6,3.4 10.3,4 11.9,2.7 0.9,-0.8 1.6,-2.1 1.6,-3 0,-3.2 6.9,-15.7 11.9,-21.5 21.9,-25.6 55.4,-32.7 86.2,-18.4 15.9,7.4 26.9,19.7 32.3,36.1 2.1,6.3 2.1,25.1 0.1,33.2 -4.3,16.8 -11.9,29.3 -32.4,53 -17.4,20.1 -22.6,25.5 -92.3,96.4l-53.7,54.6 0.2,24.5 0.2,24.5 117.4,0.3c93.3,0.2 117.6,-0 118.3,-1 0.4,-0.7 0.8,-10.6 0.8,-22.1 0,-19.4 -0.1,-20.8 -2,-22.7 -2,-2 -3.3,-2 -84,-2 -70,-0 -82,-0.2 -82,-1.4 0,-0.8 25.8,-27.5 57.3,-59.3 59.4,-60 60.6,-61.3 72.9,-77.8 15.6,-21.1 23.2,-36.4 30.4,-61.5 2.9,-9.9 2.7,-38.6 -0.3,-49 -6,-20.5 -13.8,-33.8 -28.7,-48.2 -22.6,-22 -51.5,-32.9 -86.6,-32.7 -9.4,0.1 -17.5,0.7 -23.1,1.9z"/><path d="M508,202c-4.2,0.9 -8,2.5 -23,9.7 -6.3,3 -14.2,6.8 -17.5,8.3 -3.3,1.6 -10.4,4.9 -15.7,7.4 -5.4,2.5 -10,4.6 -10.2,4.6 -0.3,-0 -7.6,3.4 -16.3,7.6 -8.7,4.1 -17.7,8.4 -20,9.5 -6.6,3.2 -7,4.1 -4.1,10.2 4.9,10.2 8.8,18.7 8.8,19.1 0,0.3 1.6,3.9 3.5,8 4.1,8.9 4.4,9 14.2,4.5 3.8,-1.7 10.6,-4.7 15.3,-6.6 9.4,-3.9 15,-6.4 22.5,-9.8 2.8,-1.3 7.9,-3.5 11.5,-5 3.6,-1.5 7.1,-3.2 7.7,-3.7 0.7,-0.6 2,-0.8 2.8,-0.4 1.3,0.5 1.5,18.1 1.7,152.8l0.3,152.3 24.8,0.3 24.7,0.2 -0.2,-184.7 -0.3,-184.7 -13.5,-0.1c-7.4,-0.1 -15.1,0.1 -17,0.5z"/><path d="M462 708a108 108 0 0 0-68 41c-8 10-19 29-18 33 0 1 24 12 40 18 6 2 5 3 10-8 7-13 15-23 27-30 10-6 36-10 47-7l8 2c14 3 28 13 36 26 7 13 8 35 1 49-3 7-4 9-10 15-7 7-13 12-24 16-7 3-13 3-34 4l-21 1v46h20c26 1 31 2 44 7s31 21 36 33c4 7 7 19 7 26 0 6-3 18-6 26-9 18-29 33-53 37-17 4-32 2-48-6-8-4-11-5-18-13a79 79 0 0 1-21-33c-1-5-3-8-4-8-2-1-41 15-44 17-1 2-1 3 1 8a138 138 0 0 0 55 67c14 9 15 9 28 13s16 4 37 4c20 0 28 0 40-4 33-11 62-34 74-62 14-30 13-66-2-93-9-16-26-32-43-40-7-4-8-5-2-8s18-12 23-18c10-11 16-22 20-38 3-13 2-39-3-53-10-30-38-55-72-65-19-5-46-7-63-3z"/><path d="M884 715c-3 0-3 0-34 46a1465 1465 0 0 1-24 36l-85 126-23 35-8 11v17l1 19c2 2 10 2 87 2l87 1 1 39v36l25 1h24l1-37 1-39 22-1 23-1c2-1 2-2 2-22l-1-23c-1-1-5-2-23-2l-23-1-1-122-1-121h-51zm2 160c0 81 0 83-2 84a1172 1172 0 0 1-114-1l5-9a2963 2963 0 0 0 44-64l18-26 18-27 18-26c9-15 11-16 12-15l1 84z"/></svg>',
- enter:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,7v4H5.83l3.58,-3.59L8,6l-6,6 6,6 1.41,-1.41L5.83,13H21V7z"/></svg>'
+ enter:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M19,7v4H5.83l3.58,-3.59L8,6l-6,6 6,6 1.41,-1.41L5.83,13H21V7z"/></svg>',
+ shiftRounded:'<svg viewBox="0 0 960 960" fill="currentColor"><path fill-rule="evenodd" d="M320,800L320,520L204,520Q178,520 167.5,497.5Q157,475 173,455L449,118Q461,103 480,103Q499,103 511,118L787,455Q803,475 792.5,497.5Q782,520 756,520L640,520L640,800Q640,817 628.5,828.5Q617,840 600,840L360,840Q343,840 331.5,828.5Q320,817 320,800ZM400,760L560,760L560,440L671,440L480,206L289,440L400,440L400,760Z"/></svg>',
+ shiftShiftedRounded:'<svg viewBox="0 0 960 960" fill="currentColor"><path d="M320,800L320,520L204,520Q178,520 167.5,497.5Q157,475 173,455L449,118Q461,103 480,103Q499,103 511,118L787,455Q803,475 792.5,497.5Q782,520 756,520L640,520L640,800Q640,817 628.5,828.5Q617,840 600,840L360,840Q343,840 331.5,828.5Q320,817 320,800Z"/></svg>',
+ backRounded:'<svg viewBox="0 0 960 960" fill="currentColor"><path fill-rule="evenodd" d="M368 740q-21 0-39-9-19-10-30-27L170 522q-14-19-14-42t14-42l129-182q11-16 29-26 19-10 40-10h380q30 0 51 21t21 51v376q0 30-21 51t-51 21H368Zm392-60V280v400Zm-392 0h380q4 0 8-4t4-8V292q0-4-4-8t-8-4H368q-6 0-11 3l-9 7-130 183q-2 3-2 7t2 7l130 183 9 7q5 3 11 3Zm185-158 83 83q8 8 21 9 12 0 21-9t9-21q0-12-9-21l-83-83 83-83q8-8 9-21 0-12-9-21t-21-9q-12 0-21 9l-83 83-83-83q-8-8-21-9-12 0-21 9t-9 21q0 12 9 21l83 83-83 83q-8 8-8 21-1 12 8 21t21 9q12 0 21-9l83-83Z"/></svg>',
+ enterRounded:'<svg viewBox="0 0 960 960" fill="currentColor"><path d="M272,520L388,636Q399,647 399,664Q399,681 388,692Q377,703 360,703Q343,703 332,692L148,508Q142,502 139.5,495Q137,488 137,480Q137,472 139.5,465Q142,458 148,452L332,268Q343,257 360,257Q377,257 388,268Q399,279 399,296Q399,313 388,324L272,440L760,440L760,320Q760,303 771.5,291.5Q783,280 800,280Q817,280 828.5,291.5Q840,303 840,320L840,440Q840,473 816.5,496.5Q793,520 760,520L272,520Z"/></svg>',
+ shiftLock:'<svg viewBox="0 0 960 960" fill="currentColor"><path d="M320,720L320,520L120,520L480,80L840,520L640,520L640,720L320,720ZM160,880L160,800L800,800L800,880L160,880Z"/></svg>',
+ spaceicon:'<svg viewBox="0 0 128 104" fill="currentColor"><path d="M8,84l0,3 56,-0 56,-0 0,-3 0,-3 -56,-0 -56,-0 0,3z"/></svg>'
 };
 
 /* key: {t:label, h:hint, w:width fraction, f:func, a:action, cls} */
@@ -1672,11 +1684,11 @@ function F(t,a,w,cls){ return {t:t, f:true, a:a, w:w||10, cls:cls||""}; }
 var SPACER = {spacer:true, w:5};
 function bottomRow(sym, space, period){
   return [
-    F(sym,"symbols",1.49,"sym wide"), F(",","char",0.92,"comma"),
-    {t:"globe",f:true,a:"globe",w:0.92,cls:"globe"},
-    {t:space,a:"space",w:4.19,cls:"space"},
-    F(period,"char",0.92,"period"),
-    {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}
+    F(sym,"symbols",1.5,"sym wide"), F(",","char",1,"comma"),
+    {t:"globe",f:true,a:"globe",w:1,cls:"globe"},
+    {t:space,a:"space",w:4,cls:"space"},
+    F(period,"char",1,"period"),
+    {t:"enter",f:true,a:"enter",w:1.5,cls:"enter wide"}
   ];
 }
 var BOARD_META = {
@@ -1709,40 +1721,47 @@ var LAYOUTS = {
 function symbolRows(){
   var bn = prevBoard !== "english";
   var digits = bn ? "১২৩৪৫৬৭৮৯০" : "1234567890";
-  var sup = "¹²³⁴⁵⁶⁷⁸⁹⁰";
-  var row1 = Array.from(digits).map(function(d,i){ return K(d, sup[i]); });
+  var row1 = state.numberRow
+    ? ["%","\\","|","=","[","]","<",">","{","}"].map(function(d){ return K(d); })
+    : Array.from(digits).map(function(d){ return K(d); });
   return [
     row1,
-    [K("@"),K("#"),K(bn ? "৳" : "$"),K("_","%"),K("&"),K("-","–"),K("+","±"),K("(","⁽"),K(")","⁾"),K("/")],
-    [F("= \\ <","moreSymbols",15,"wide"),K("*","†"),K("\""),K("'"),K(":"),K(";"),K("!"),K("?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
-    [F(bn ? "কখগ" : "ABC","letters",1.49,"sym wide"),F(",","char",0.92,"comma"),
-     {t:"numpad",f:true,a:"numpad",w:0.92,cls:"globe"},
-     {t:(BOARD_META[prevBoard]||BOARD_META.bangla).space,a:"space",w:4.19,cls:"space"},
-     F(".","char",0.92,"period"),
-     {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}]
+    [K("@"),K("#"),K(bn ? "৳" : "$"),K("_"),K("&"),K("-"),K("+"),K("("),K(")"),K("/")],
+    [F("= \\ <","moreSymbols",15,"wide"),K("*"),K("\""),K("'"),K(":"),K(";"),K("!"),K("?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+    [F(bn ? "কখগ" : "ABC","letters",1.5,"sym wide"),F(",","char",1,"comma"),
+     {t:"numpad",f:true,a:"numpad",w:1,cls:"globe"},
+     {t:(BOARD_META[prevBoard]||BOARD_META.bangla).space,a:"space",w:4,cls:"space"},
+     F(".","char",1,"period"),
+     {t:"enter",f:true,a:"enter",w:1.5,cls:"enter wide"}]
   ];
 }
 function moreSymbolRows(){
   var bn = prevBoard !== "english";
+  var cur = bn ? ["£","€","৳","¢"] : ["£","¢","€","¥"];
   return [
     [K("~"),K("`"),K("|"),K("•"),K("√"),K("π"),K("÷"),K("×"),K("¶"),K("∆")],
-    [K("£"),K("€"),K("$"),K("^"),K("°"),K("="),K("{"),K("}"),K("\\"),K("©")],
-    [F(bn ? "?১২৩" : "?123","symbols",15,"wide"),K("®"),K("™"),K("%"),K("["),K("]"),K("<"),K(">"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
-    symbolRows()[3]
+    [SPACER,K(cur[0]),K(cur[1]),K(cur[2]),K(cur[3]),K("^"),K("°"),K("="),K("{"),K("}"),SPACER],
+    [F(bn ? "?১২৩" : "?123","symbols",15,"wide"),K("\\"),K("©"),K("®"),K("™"),K("%"),K("["),K("]"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+    [F(bn ? "কখগ" : "ABC","letters",1.5,"sym wide"),F("<","char",1,"comma"),
+     {t:"numpad",f:true,a:"numpad",w:1,cls:"globe"},
+     {t:(BOARD_META[prevBoard]||BOARD_META.bangla).space,a:"space",w:4,cls:"space"},
+     F(">","char",1,"period"),
+     {t:"enter",f:true,a:"enter",w:1.5,cls:"enter wide"}]
   ];
 }
 
 function numpadRows(){
   var bn = prevBoard !== "english";
-  var d = function(n){ return bn ? "১২৩৪৫৬৭৮৯০"[n-1] : String(n % 10); };
-  var N = function(n){ return {t:d(n), w:23.33, cls:"numeric"}; };
-  var S = function(t,a){ return F(t,a||"char",15,"wide"); };
+  var N = function(n){ return {t:String(n % 10), w:23.33, cls:"numeric"}; };
+  var S = function(t,h){ var k = F(t,"char",15,"wide"); k.h = h || ""; return k; };
+  var eq = F("=","char",11.6); eq.h = "≠";
+  var dot = F(".","char",11.6); dot.h = ":";
   return [
-    [S("+"),N(1),N(2),N(3),S("%")],
-    [S("-"),N(4),N(5),N(6),F("\u2423","space",15,"wide")],
-    [S("*"),N(7),N(8),N(9),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
-    [F(bn ? "কখগ" : "ABC","letters",15,"wide"),F(",","char",11.6),F(bn ? "?১২৩" : "?123","symbols",11.6,"sym"),
-     {t:d(10),w:23.33,cls:"numeric"},F("=","char",11.6),F(".","char",11.6),
+    [S("+","("),N(1),N(2),N(3),S("%", bn ? "৳" : "$")],
+    [S("-",")"),N(4),N(5),N(6),{t:"spaceicon",f:true,a:"space",w:15,cls:"wide"}],
+    [S("*","/"),N(7),N(8),N(9),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+    [F(bn ? "কখগ" : "ABC","letters",15,"wide alpha"),F(",","char",11.6),F("!?#","symbols",11.6,"sym"),
+     N(10),eq,dot,
      {t:"enter",f:true,a:"enter",w:15,cls:"enter wide"}]
   ];
 }
@@ -1976,7 +1995,7 @@ function patternLayerStyle(pat){
   return { image:'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")',
     opacity:pat.opacity / 100 };
 }
-var board = "english", prevBoard = "english", shifted = false;
+var board = "english", prevBoard = "english", shifted = false, capsLock = false;
 /* day/night variants: colours only; background photo is shared by both */
 var variantSlots = { day:null, night:null };
 var editingVariant = "day";
@@ -2222,7 +2241,7 @@ function flatInk(hex, board, opacity){
 function enterInkFor(col){
   if(state.textExplicit) return state.colors.text;
   var n = parseInt(col.slice(1),16);
-  var bright = Math.sqrt(0.299*Math.pow((n>>16)&255,2) + 0.587*Math.pow((n>>8)&255,2) + 0.114*Math.pow(n&255,2));
+  var bright = Math.sqrt(0.241*Math.pow((n>>16)&255,2) + 0.691*Math.pow((n>>8)&255,2) + 0.068*Math.pow(n&255,2));
   return bright >= 210 ? "#444444" : "#ffffff";
 }
 function labelInk(bg){
@@ -2294,7 +2313,7 @@ function renderKeys(animateRows){
   var rows = board === "symbols" ? symbolRows() : board === "moreSymbols" ? moreSymbolRows() : board === "numpad" ? numpadRows() : LAYOUTS[board];
   var numOn = !!state.numberRow && board !== "symbols" && board !== "moreSymbols" && board !== "numpad";
   if(numOn){
-    var bnDigits = board === "bangla";
+    var bnDigits = board !== "english";
     var numRow = "1234567890".split("").map(function(d, i){
       return { t: bnDigits ? "১২৩৪৫৬৭৮৯০"[i] : d, num:d };
     });
@@ -2324,7 +2343,15 @@ function renderKeys(animateRows){
       var kid = key.num ? "symbols:0:" + key.num : keyId(ri, key);
       b.dataset.kid = kid;
       var label = key.t;
-      if(ICONS[key.t]) b.innerHTML = (key.t === "shift" && shifted) ? ICONS.shiftShifted : ICONS[key.t];
+      if(ICONS[key.t]){
+        var roundedIcons = state.style === "rounded";
+        b.innerHTML = key.t === "shift"
+          ? (capsLock ? ICONS.shiftLock : shifted ? (roundedIcons ? ICONS.shiftShiftedRounded : ICONS.shiftShifted)
+             : (roundedIcons ? ICONS.shiftRounded : ICONS.shift))
+          : roundedIcons && ICONS[key.t + "Rounded"] ? ICONS[key.t + "Rounded"] : ICONS[key.t];
+        if(key.t === "numpad" || (roundedIcons && key.t === "back")) b.classList.add("icon-big");
+        if(key.t === "spaceicon") b.classList.add("icon-space");
+      }
       else {
         var shown = label;
         if(shifted && board === "bangla" && ri >= 0 && NATIONAL_SHIFTED[ri]){
@@ -2373,7 +2400,9 @@ function renderKeys(animateRows){
           b.style.color = labelInk(state.painted[kid]);
         } else {
           var pAlpha = effKeyAlpha(bg.keyOpacity, !!bg.dataUrl);
-          b.style.background = hexToRgba(state.painted[kid], pAlpha);
+          b.style.setProperty("--face", hexToRgba(state.painted[kid], pAlpha));
+          b.style.setProperty("--face-pressed", hexToRgba(adjustedColor(state.painted[kid]), pAlpha));
+          b.classList.add("faced");
           b.style.setProperty("--painted", hexToRgba(state.painted[kid], pAlpha));
           b.style.color = key.a === "enter" ? enterInkFor(state.painted[kid]) : labelInk(state.painted[kid]);
           var hintEl = b.querySelector(".hint");
@@ -2388,7 +2417,10 @@ function renderKeys(animateRows){
         var spCol = cloneSpecial(state.special)[specialKind];
         if(spCol){
           b.classList.remove("painted");
-          b.style.background = hexToRgba(spCol, effKeyAlpha(bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity, !!bg.dataUrl));
+          var spA = effKeyAlpha(bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity, !!bg.dataUrl);
+          b.style.setProperty("--face", hexToRgba(spCol, spA));
+          b.style.setProperty("--face-pressed", hexToRgba(adjustedColor(spCol), spA));
+          b.classList.add("faced");
           b.style.color = specialKind === "enter" ? enterInkFor(spCol) : labelInk(spCol);
         }
         if(specialKind === "space" && spaceImg.dataUrl){
@@ -2435,7 +2467,7 @@ function onKey(key, kid){
   }
   var a = key.a;
   if(a === "back" || a === "space" || a === "enter"){ return; }
-  else if(a === "shift"){ shifted = !shifted; renderKeys(); return; }
+  else if(a === "shift"){ if(capsLock){ capsLock = false; shifted = false; } else if(shifted){ capsLock = true; } else shifted = true; renderKeys(); return; }
   else if(a === "globe"){
     var order = ["english","bangla","phonetic"];
     var next = order[(order.indexOf(board) + 1) % order.length];
@@ -2455,7 +2487,7 @@ function onKey(key, kid){
       if(found) ch = found;
     }
     else if(shifted && ch.length === 1) ch = ch.toUpperCase();
-    if(shifted){ shifted = false; renderKeys(); }
+    if(shifted && !capsLock){ shifted = false; renderKeys(); }
   }
 }
 
@@ -2634,7 +2666,7 @@ function miniKbSvg(p){
     '"><path d="M7.41,8.59L12,13.17l4.59,-4.58L18,10l-6,6 -6,-6z"/></svg>';
   var sugX = [121 + 307 / 2, 121 + 307 + 345 / 2, 121 + 307 + 345 + 307 / 2];
   ["hello", "Lipik", "thanks"].forEach(function(s, i){
-    addLabel(stripInk, Math.round(45 * ((p.fontScale||1) * fontScaleFactor(p.font||"default"))), i === 1 ? 700 : 400, sugX[i], 57, s);
+    addLabel(stripInk, Math.round(49 * ((p.fontScale||1) * fontScaleFactor(p.font||"default"))), i === 1 ? 700 : 400, sugX[i], 57, s);
   });
   var dividers = "M" + (121 + 307) + " 22h3v66h-3zM" + (121 + 307 + 345) + " 22h3v66h-3z";
   function cls0(key){ return (key.cls || "").split(" ")[0]; }
@@ -2670,9 +2702,9 @@ function miniKbSvg(p){
             p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100))
         : isEnter && p.textExplicit ? c.text
         : isEnter
-        ? (Math.sqrt(Math.pow((parseInt(bg.slice(1), 16) >> 16), 2) * .299 +
-            Math.pow(((parseInt(bg.slice(1), 16) >> 8) & 255), 2) * .587 +
-            Math.pow((parseInt(bg.slice(1), 16) & 255), 2) * .114) >= 210 ? "#444444" : "#ffffff")
+        ? (Math.sqrt(Math.pow((parseInt(bg.slice(1), 16) >> 16), 2) * .241 +
+            Math.pow(((parseInt(bg.slice(1), 16) >> 8) & 255), 2) * .691 +
+            Math.pow((parseInt(bg.slice(1), 16) & 255), 2) * .068) >= 210 ? "#444444" : "#ffffff")
         : inkOn(bg);
       var bottom = eri === 3, cls = key.cls || "";
       var fixedW = {sym:149, space:419, enter:151}[cls.split(" ")[0]];
@@ -2713,12 +2745,12 @@ function miniKbSvg(p){
         icons += '<svg x="' + n(cx - 33) + '" y="' + n(cy - 33) + '" width="66" height="66" viewBox="' +
           vb + '" fill="' + ink + '" color="' + ink + '">' + inner + "</svg>";
       } else if(cls.indexOf("space") >= 0){
-        addLabel(ink, Math.round(43 * fontScale), 400, cx, cy + 2, p.uppercase ? key.t.toUpperCase() : key.t);
+        addLabel(ink, Math.round(46 * fontScale), 400, cx, cy + 2, p.uppercase ? key.t.toUpperCase() : key.t);
       } else if(key.f){
-        addLabel(ink, Math.round((style === "mechanical" ? 35 : 42) * fontScale), 400, cx, cy + 2, key.t);
+        addLabel(ink, Math.round((style === "mechanical" ? 38 : 47) * fontScale), 400, cx, cy + 2, key.t);
       } else {
         var lbl = p.uppercase && /^[a-z]$/.test(key.t) ? key.t.toUpperCase() : key.t;
-        addLabel(ink, Math.round((style === "mechanical" ? 55 : 68) * fontScale), 400, cx, cy + 3, lbl);
+        addLabel(ink, Math.round((style === "mechanical" ? 61 : 76) * fontScale), 400, cx, cy + 3, lbl);
       }
       if(p.showHints !== false && key.h && !key.numKey){
         var hintInk = p.hintExplicit ? c.hint
