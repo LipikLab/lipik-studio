@@ -171,9 +171,16 @@ have no Bangla glyphs, so Bangla letters
 - Font choice never changes key size, shape, height or any setting.
   Load once at apply time, never per keystroke.
 - `fontScale` default `1`, range 0.5–1.35: key label, hint, spacebar
-  and suggestion-strip text size = the app's usual size × fontScale,
-  exactly as the page preview shows. Any non-number or out-of-range
-  value rejects the whole file. It never changes key size or shape.
+  and suggestion-strip text size = the app's usual size × fontScale
+  × the font's intrinsic scale below, exactly as the page preview
+  shows. Any non-number or out-of-range value rejects the whole
+  file. It never changes key size or shape.
+- Intrinsic font scale (wide display fonts render far larger than a
+  normal font at the same px size; the importer MUST multiply by
+  this on top of `fontScale`): `Press Start 2P` 0.58, `DotGothic16`
+  0.85, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
+  `Hadi Sketch` 0.80, `Galada` 0.88, `Baloo Da 2` 0.92, `Atma`
+  0.95, `Poppins` 0.95, every other font 1.
 - `showHints` default `true`: when `false`, corner hints are hidden
   while this theme is active. `uppercase` default `false`: when
   `true`, English/Phonetic single letters and the spacebar language
