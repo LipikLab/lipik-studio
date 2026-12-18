@@ -901,6 +901,10 @@ header .header-sub{flex:1 1 0;min-width:0;margin:0;padding-left:13px;border-left
 header{position:relative;padding-top:40px}
 header .header-actions{position:absolute;top:0;right:2px;margin:0;flex-wrap:nowrap;z-index:3}
 @media(min-width:700px){header{padding-top:44px}}
+/* Special-day cards: premium glow halo, same grid (user 2026-12-18) */
+.preset.occasion-card{box-shadow:0 0 0 2px color-mix(in srgb,var(--occ,#0e9f5a) 85%,#fff),
+  0 0 18px 3px color-mix(in srgb,var(--occ,#0e9f5a) 55%,transparent),
+  0 10px 26px -10px color-mix(in srgb,var(--occ,#0e9f5a) 65%,transparent)}
 /* Tagline one line (user 2026-12-18) */
 header .header-sub{white-space:nowrap;text-wrap:nowrap}
 @media(max-width:560px){
@@ -2997,7 +3001,9 @@ function renderPresets(animateCards){
     var c = p.colors;
     var b = document.createElement("button");
     b.type = "button"; b.dataset.pi = pi;
-    b.className = "preset" + (pi === activePresetIdx ? " active" : "");
+    var isOccasion = OCCASION && OCCASION.presets.indexOf(p.nameEn || p.name) >= 0;
+    b.className = "preset" + (pi === activePresetIdx ? " active" : "") + (isOccasion ? " occasion-card" : "");
+    if(isOccasion) b.style.setProperty("--occ", OCCASION.accent);
     if(animateCards && !prefersReduced()){
       b.classList.add("card-in");
       b.style.animationDelay = (Math.min(shown, 8) * 35) + "ms";
