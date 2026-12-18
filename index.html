@@ -1520,6 +1520,64 @@ var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:88, zoom:100, posX:50, 
 /* spacebar photo: shared by day/night like the background, outside undo */
 var SPACE_IMG_MAX_BYTES = 100 * 1024;
 var spaceImg = { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
+/* Photo size rule: at/under the cap the original file bytes are kept
+   untouched. Over the cap, re-encode at the highest JPEG quality that
+   lands just under the cap (binary search on quality; dimensions only
+   shrink if even low quality cannot fit, then quality is searched
+   again so the result still fills the budget). */
+function dataUrlByteSize(u){
+  var b64 = u.slice(u.indexOf(",") + 1);
+  var pad = b64.endsWith("==") ? 2 : (b64.endsWith("=") ? 1 : 0);
+  return Math.floor(b64.length * 3 / 4) - pad;
+}
+function fitPhotoToCap(file, image, capBytes, maxW, maxH, fill, done){
+  if(file.size <= capBytes && /^image\/(jpeg|png|webp)$/.test(file.type)){
+    var reader = new FileReader();
+    reader.onload = function(){ done({ dataUrl:reader.result, bytes:file.size }); };
+    reader.onerror = function(){ done(null); };
+    reader.readAsDataURL(file);
+    return;
+  }
+  var w = image.naturalWidth, h = image.naturalHeight;
+  var scale = Math.min(1, maxW / w, maxH / h);
+  var floorScale = scale * 0.3, fallback = null;
+  for(var round = 0; round < 14; round++){
+    var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+    var canvas = document.createElement("canvas"); canvas.width = cw; canvas.height = ch;
+    var ctx = canvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.fillStyle = fill; ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(image, 0, 0, cw, ch);
+    /* highest JPEG quality that fits, by binary search */
+    var best = null, bestBytes = 0, bestQ = 0, lowBytes = 0;
+    var lo = 0.3, hi = 0.98;
+    for(var i = 0; i < 10; i++){
+      var q = (lo + hi) / 2;
+      var url = canvas.toDataURL("image/jpeg", q);
+      var bytes = dataUrlByteSize(url);
+      if(bytes <= capBytes){ best = url; bestBytes = bytes; bestQ = q; lo = q; }
+      else { hi = q; lowBytes = bytes; }
+    }
+    if(!best){
+      var floorUrl = canvas.toDataURL("image/jpeg", 0.3);
+      lowBytes = dataUrlByteSize(floorUrl);
+      if(lowBytes <= capBytes){ best = floorUrl; bestBytes = lowBytes; bestQ = 0.3; }
+    }
+    if(best){
+      fallback = { dataUrl:best, bytes:bestBytes };
+      /* clarity first: keep full detail while quality stays high;
+         only trade dimensions when quality would drop under 0.8,
+         then refill the whole budget at the smaller size */
+      if(bestQ >= 0.8 || scale <= floorScale){ done(fallback); return; }
+      scale *= 0.82;
+      continue;
+    }
+    /* even quality 0.3 is over: shrink by the estimated factor */
+    scale *= Math.sqrt(capBytes / lowBytes) * 0.97;
+    if(cw <= 2 || ch <= 2) break;
+  }
+  done(fallback);
+}
 function emptySpecial(){ return {space:null, enter:null, symbols:null}; }
 function cloneSpecial(v){
   var out = emptySpecial();
@@ -2585,23 +2643,14 @@ $("spaceImgFile").addEventListener("change", function(){
     URL.revokeObjectURL(url);
     var w = image.naturalWidth, h = image.naturalHeight;
     if(!w || !h || w > 12000 || h > 12000){ toast(t("imageBad")); return; }
-    /* spacebar is a wide strip: cap dimensions hard, then compress <= 100 KB */
-    var scale = Math.min(1, 840 / w, 240 / h), dataUrl = null, bytes = 0;
-    for(var attempt = 0; attempt < 24; attempt++){
-      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
-      var canvas = document.createElement("canvas"); canvas.width = cw; canvas.height = ch;
-      var ctx = canvas.getContext("2d");
-      ctx.fillStyle = cloneSpecial(state.special).space || state.colors.key;
-      ctx.fillRect(0, 0, cw, ch); ctx.drawImage(image, 0, 0, cw, ch);
-      dataUrl = canvas.toDataURL("image/jpeg", Math.max(0.45, 0.9 - attempt * 0.06));
-      bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
-      if(bytes <= SPACE_IMG_MAX_BYTES) break;
-      scale *= 0.85;
-    }
-    if(bytes > SPACE_IMG_MAX_BYTES){ toast(t("imageTooBig")); return; }
-    spaceImg = { dataUrl:dataUrl, bytes:bytes, zoom:100, posX:50, posY:50 };
-    markCustom(); syncSpecialUI(); renderKeys();
-    toast(tf("imageSet", {kb:numStr(Math.max(1, Math.round(bytes / 1024)))}));
+    /* <= 100 KB: original untouched; over: max quality just under 100 KB */
+    fitPhotoToCap(file, image, SPACE_IMG_MAX_BYTES, 2400, 720,
+      cloneSpecial(state.special).space || state.colors.key, function(res){
+      if(!res){ toast(t("imageTooBig")); return; }
+      spaceImg = { dataUrl:res.dataUrl, bytes:res.bytes, zoom:100, posX:50, posY:50 };
+      markCustom(); syncSpecialUI(); renderKeys();
+      toast(tf("imageSet", {kb:numStr(Math.max(1, Math.round(res.bytes / 1024)))}));
+    });
   };
   image.onerror = function(){ URL.revokeObjectURL(url); toast(t("imageOpenError")); };
   image.src = url;
@@ -2654,27 +2703,14 @@ $("bgFile").addEventListener("change", function(){
     URL.revokeObjectURL(url);
     var w = image.naturalWidth, h = image.naturalHeight;
     if(!w || !h || w > 12000 || h > 12000){ toast(t("imageBad")); return; }
-    /* downscale dimensions to keyboard needs, then compress until <= 500 KB */
-    var scale = Math.min(1, 1600 / w, 1200 / h);
-    var dataUrl = null, bytes = 0;
-    for(var attempt = 0; attempt < 24; attempt++){
-      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
-      var canvas = document.createElement("canvas");
-      canvas.width = cw; canvas.height = ch;
-      var ctx = canvas.getContext("2d");
-      ctx.fillStyle = state.colors.board; ctx.fillRect(0, 0, cw, ch);
-      ctx.drawImage(image, 0, 0, cw, ch);
-      var quality = Math.max(0.45, 0.9 - attempt * 0.06);
-      dataUrl = canvas.toDataURL("image/jpeg", quality);
-      bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
-      if(bytes <= BG_MAX_BYTES) break;
-      scale *= 0.85;
-    }
-    if(bytes > BG_MAX_BYTES){ toast(t("imageTooBig")); return; }
-    bg.dataUrl = dataUrl; bg.bytes = bytes;
-    bg.zoom = 100; bg.posX = 50; bg.posY = 50;
-    syncBgUI(); applyBg(); renderKeys();
-    toast(tf("imageSet", {kb: numStr(Math.max(1, Math.round(bytes / 1024)))}));
+    /* <= 500 KB: original untouched; over: max quality just under 500 KB */
+    fitPhotoToCap(file, image, BG_MAX_BYTES, 3600, 2700, state.colors.board, function(res){
+      if(!res){ toast(t("imageTooBig")); return; }
+      bg.dataUrl = res.dataUrl; bg.bytes = res.bytes;
+      bg.zoom = 100; bg.posX = 50; bg.posY = 50;
+      syncBgUI(); applyBg(); renderKeys();
+      toast(tf("imageSet", {kb: numStr(Math.max(1, Math.round(res.bytes / 1024)))}));
+    });
   };
   image.onerror = function(){ URL.revokeObjectURL(url); toast(t("imageOpenError")); };
   image.src = url;

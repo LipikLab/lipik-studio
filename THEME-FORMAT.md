@@ -159,8 +159,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 ```
 
 - `dataUrl`: `data:image/(jpeg|png|webp);base64,…` only. Decoded ≤ 500 KB.
-  The page downscales before export (max dimension 1600×1200, then JPEG
-  quality/scale steps) so exported files already respect the cap.
+  Page rule: a photo already ≤ 500 KB is stored as the untouched original
+  bytes; a larger photo is re-encoded at the highest JPEG quality that
+  lands just under 500 KB (binary search on quality, max dimension
+  3600×2700, dimensions shrink only if low quality still cannot fit).
 - `opacity` 10–100 (default 55): background image alpha = opacity/100,
   composited over the board colour/gradient.
 - `keyOpacity` 35–100 (default 88): key face alpha = keyOpacity/100 when a
@@ -189,8 +191,9 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 
 - Shared by both variants, like `background`. `null`/absent = no photo.
 - `dataUrl`: `data:image/(jpeg|png|webp);base64,…` only, decoded
-  ≤ 100 KB, must actually decode or the file is rejected. The page
-  downscales before export (max 840×240, then JPEG quality/scale steps).
+  ≤ 100 KB, must actually decode or the file is rejected. Same page rule
+  as the background at the 100 KB cap: ≤ 100 KB untouched original,
+  larger re-encoded at max quality just under 100 KB (max 2400×720).
 - Drawn clipped to the spacebar key face only, over its special/usual
   colour, under the spacebar label. `zoom` 100–300 (default 100),
   `posX`/`posY` 0–100 (default 50), same CSS cover/percentage mapping
