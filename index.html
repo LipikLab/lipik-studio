@@ -198,6 +198,13 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   }
 
   /* font picker */
+  .font-toggle{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+  .font-toggle h2{margin:0}
+  .font-toggle .font-current{margin-left:auto;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+  .font-toggle .chev{flex:none;width:18px;height:18px;color:var(--ink2);transition:transform .25s var(--ease)}
+  .font-toggle[aria-expanded="true"] .chev{transform:rotate(180deg)}
+  #fontBody{margin-top:8px}
+  #fontBody[hidden]{display:none}
   .font-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   @media(max-width:560px){.font-grid{grid-template-columns:repeat(2,1fr)}}
   .font-card{border:1px solid var(--line);background:var(--panel2);border-radius:14px;
@@ -983,9 +990,15 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
       </section>
 
       <section class="panel" id="step-font">
-        <div class="panel-head"><h2><span data-i18n="fontH">Letter font</span></h2></div>
-        <p class="sub" data-i18n="fontSub">Pick a font for the key letters. It travels with the theme.</p>
-        <div class="font-grid" id="fontGrid" role="group" aria-label="Letter font"></div>
+        <button class="font-toggle" id="fontToggle" type="button" aria-expanded="false" aria-controls="fontBody">
+          <h2><span data-i18n="fontH">Letter font</span></h2>
+          <span class="font-current" id="fontCurrent"></span>
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div id="fontBody" hidden>
+          <p class="sub" data-i18n="fontSub">Pick a font for the key letters. It travels with the theme.</p>
+          <div class="font-grid" id="fontGrid" role="group" aria-label="Letter font"></div>
+        </div>
       </section>
 
       <section class="panel">
@@ -3284,6 +3297,9 @@ $("langSeg").addEventListener("click", function(e){
 
 function renderFontPicker(){
   var grid = $("fontGrid"); if(!grid) return;
+  var cur = $("fontCurrent");
+  if(cur){ var cf = FONTS.filter(function(x){ return x.id === (state.font || "default"); })[0];
+    cur.textContent = !cf || cf.id === "default" ? t("fontDefault") : cf.name; }
   grid.innerHTML = "";
   FONTS.forEach(function(f){
     var b = document.createElement("button");
@@ -3313,6 +3329,11 @@ function renderFontPicker(){
     grid.appendChild(b);
   });
 }
+$("fontToggle").addEventListener("click", function(){
+  var body = $("fontBody"), open = body.hidden;
+  body.hidden = !open;
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+});
 function syncAll(){
   renderPresets(); renderMyThemes(); renderFontPicker(); syncColorRows(); renderSpecialRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
   $("themeName").value = state.name || "";
