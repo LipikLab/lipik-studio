@@ -26,6 +26,10 @@ identically so a theme made on the page looks exactly the same in the app
 | `author` | string | Creator name, may be empty. |
 | `font` | string | Letter font, shared by both variants (see Font). |
 | `numberRow` | boolean | Show the 1–0 row above the letters (see Number row). |
+| `fontScale` | number | Letter size scale, 0.5–1.35 (see Font). |
+| `showHints` | boolean | Show small corner hints on keys (see Font). |
+| `uppercase` | boolean | English letters in capitals (see Font). |
+| `snowCap` | boolean | White snow cap band on every key face (see Font). |
 | `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. |
 | `colors` | object | Day variant colours (mirror of `variants.day.colors`, for simple readers). |
 | `gradient` | boolean | Day variant gradient on/off (mirror). |
@@ -51,6 +55,7 @@ A file with no `variants` is a day-only theme built from the top-level
   "colors": {
     "board":  "#rrggbb",
     "board2": "#rrggbb",
+    "strip":  "#rrggbb",
     "key":    "#rrggbb",
     "func":   "#rrggbb",
     "text":   "#rrggbb",
@@ -70,9 +75,12 @@ A file with no `variants` is a day-only theme built from the top-level
 }
 ```
 
-- All nine colour fields are required in a variant; each must match
-  `^#[0-9a-fA-F]{6}$`. Any invalid colour rejects the whole file.
+- All colour fields except `strip` are required in a variant; each
+  present field must match `^#[0-9a-fA-F]{6}$`. Any invalid colour
+  rejects the whole file. Missing `strip` (older files) = `board`.
 - `board` = keyboard background, `board2` = gradient other end,
+  `strip` = suggestion strip background (transparent over a
+  background photo),
   `key` = letter keys, `func` = function keys (shift, delete, …),
   `text` = letter colour, `hint` = corner hint colour,
   `accent` = Enter key, `shadow` = Mechanical shadow, `border` = key border.
@@ -143,7 +151,7 @@ A file with no `variants` is a day-only theme built from the top-level
 and the suggestion strip, shared by both variants. One of exactly:
 `"default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
 `"Galada"`, `"Atma"`, `"Mina"`, `"Poppins"`, `"Comfortaa"`,
-`"Press Start 2P"`, `"Hadi"`, `"Hadi Rounded"`, `"Hadi Matra"`,
+`"Press Start 2P"`, `"DotGothic16"`, `"Hadi"`, `"Hadi Rounded"`, `"Hadi Matra"`,
 `"Hadi 3D"`, `"Hadi Rough"`, `"Hadi Sketch"`, `"FN Rakib Bornomala"`,
 `"SolaimanLipi"`, `"Anek Bangla"`, `"Noto Serif Bengali"`, `"Alkatra"`.
 Any other value (including non-strings) rejects the whole file.
@@ -156,12 +164,25 @@ Missing/`null` imports as `"default"`; older readers ignore it.
   source — bundle only with the author's permission.
 - Apply the chosen font first, then fall back per glyph to the app's
   usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
-  `Poppins`, `Comfortaa` and `Press Start 2P` (pixel/arcade Latin)
+  `Poppins`, `Comfortaa`, `Press Start 2P` (pixel/arcade Latin) and `DotGothic16` (dotted Latin, SIL OFL 1.1)
 have no Bangla glyphs, so Bangla letters
   fall back while Latin letters use the chosen font — exactly as the
   page preview shows.
 - Font choice never changes key size, shape, height or any setting.
   Load once at apply time, never per keystroke.
+- `fontScale` default `1`, range 0.5–1.35: key label, hint, spacebar
+  and suggestion-strip text size = the app's usual size × fontScale,
+  exactly as the page preview shows. Any non-number or out-of-range
+  value rejects the whole file. It never changes key size or shape.
+- `showHints` default `true`: when `false`, corner hints are hidden
+  while this theme is active. `uppercase` default `false`: when
+  `true`, English/Phonetic single letters and the spacebar language
+  label draw in capitals. Any non-boolean value rejects the whole
+  file. Removing the theme restores the user's own settings.
+- `snowCap` default `false`: when `true`, every key face draws a
+  white snow cap band across its top 26% (gradient `#ffffff` →
+  `#eef5fb`, rounded lower edge), under the label, exactly as the
+  page preview shows. Any non-boolean value rejects the whole file.
 
 ## Number row
 
@@ -207,8 +228,13 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
   3600×2700, dimensions shrink only if low quality still cannot fit).
 - `opacity` 10–100 (default 55): background image alpha = opacity/100,
   composited over the board colour/gradient.
-- `keyOpacity` 35–100 (default 88): key face alpha = keyOpacity/100 when a
-  background image is present; 100 (opaque) when there is no image.
+- `keyOpacity` 0–100 (default 88): key face alpha = keyOpacity/100 when a
+  background image is present (0 = keys invisible, painting fully
+  clear); 100 (opaque) when there is no image.
+- `specialKeyOpacity` 0–100 or `null` (default `null`): when set, the
+  spacebar/Enter/?123 faces use this alpha instead of `keyOpacity`
+  (e.g. Watercolor Mist keys at 10 with solid special keys at 100).
+  Any other value rejects the whole file.
 - `zoom` 100–300 (default 100), `posX`/`posY` 0–100 (default 50):
   CSS background mapping against the real keyboard rect `(W,H)`:
   - `zoom == 100`: image scaled to **cover** the rect (fill both axes,
@@ -247,7 +273,7 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 1. Validate everything before applying anything. On any failure: show a
    friendly error, keep the current theme untouched. Never crash,
    never half-apply.
-2. Import changes **colours, background, letter font and the number-row request only**. Style, key shape/size,
+2. Import changes **colours, background, letter font/size, hints, capitals and the number-row request only**. Style, key shape/size,
    keyboard height and every setting stay 100% as they were.
 3. Imported themes join the theme list with a delete icon; deleting one
    returns everything exactly to before. Maximum 20 imported themes.
@@ -259,10 +285,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font` and `numberRow` are optional additions within
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
-  `font: "default"` and `numberRow: false`.
+  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, strip = board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
