@@ -58,7 +58,7 @@ A file with no `variants` is a day-only theme built from the top-level
   "angle": 135,
   "painted": { "<keyId>": "#rrggbb" },
   "special": { "space": null, "enter": "#rrggbb", "symbols": null },
-  "pattern": { "kind": "crescent", "color": "#rrggbb", "opacity": 16 }
+  "pattern": { "kind": "crescent", "color": "#rrggbb", "opacity": 34 }
 }
 ```
 
@@ -81,17 +81,17 @@ A file with no `variants` is a day-only theme built from the top-level
   (label ink follows the same contrast rule as painted keys; Enter ink
   follows the accent-brightness rule applied to the effective colour).
   Enter and ?123 take a colour only — no image.
-- `pattern` default `null`. Optional subtle repeating motif (noksha)
-  drawn over the board colour/gradient and background photo, under the
-  suggestion strip and keys, clipped to the keyboard rect. It never
-  changes key size, shape, label or any setting. `kind` is one of
+- `pattern` default `null`. Optional clear repeating motif (noksha)
+  drawn over the board colour/gradient, background photo, suggestion
+  strip and keys (labels included), clipped to the keyboard rect, so
+  the motif reads at a glance. It never changes key size, shape, label or any setting. `kind` is one of
   `crescent` (Eid crescent + star), `lantern` (Ramadan lantern),
   `alpana` (paisley + dots), `rain`, `snow`, `flower`, `bolt`,
   `wave`, `kash` (kash grass plumes), `wheat`, `sun`, `mist`.
   `color` must match `^#[0-9a-fA-F]{6}$`; `opacity` is 0–60
-  (default 14), drawn at alpha opacity/100. Any other kind, colour or
+  (default 30), drawn at alpha opacity/100. Any other kind, colour or
   opacity rejects the whole file. Tile geometry: the motif repeats on
-  a square tile of boardWidth/6 (180 units on the 1080-wide board),
+  a square tile of boardWidth/4.5 (240 units on the 1080-wide board),
   anchored at the keyboard rect's top-left, motif centred in the tile
   as drawn by the page's `patternMotif()` in `index.html`, which is
   the reference implementation both sides must match. Draw once into

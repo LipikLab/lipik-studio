@@ -844,7 +844,7 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .my-del{top:3px;right:3px;width:18px;height:18px;min-height:18px}
 .my-del svg{width:9px;height:9px}
 .my-empty{font-size:12px;margin:6px 2px 0}
-.kb .pattern-layer{position:absolute;inset:0;pointer-events:none;background-repeat:repeat;background-size:16.667cqw 16.667cqw}
+.kb .pattern-layer{position:absolute;inset:0;z-index:2;pointer-events:none;background-repeat:repeat;background-size:22.222cqw 22.222cqw}
 </style>
 </head>
 <body>
@@ -1078,18 +1078,18 @@ var PRESETS = [
  {name:"বাংলাদেশ", nameBn:"বাংলাদেশ", nameEn:"Bangladesh", tag:"dark", style:"bordered", colors:{board:"#006a4e",board2:"#004d38",key:"#f4fff8",func:"#d9f2e3",text:"#073b2a",hint:"#5e8a76",accent:"#f42a41",shadow:"#003325",border:"#0b4a36"}, gradient:true, angle:140},
  {name:"Lipik Light", nameBn:"লিপিক লাইট", nameEn:"Lipik Light", tag:"light", style:"flat", colors:{board:"#e8eaed",board2:"#dfe3e6",key:"#ffffff",func:"#d3d8dd",text:"#202124",hint:"#80868b",accent:"#0e9f5a",shadow:"#b9c0c7",border:"#c9ced4"}, gradient:false, angle:135},
  {name:"Lipik Dark", nameBn:"লিপিক ডার্ক", nameEn:"Lipik Dark", tag:"dark", style:"flat", colors:{board:"#0e1512",board2:"#0a100d",key:"#1d2621",func:"#141e18",text:"#eaf2ec",hint:"#7e948a",accent:"#2fd67b",shadow:"#000000",border:"#2a3830"}, gradient:false, angle:135},
- {name:"Eid Crescent", nameBn:"ঈদের চাঁদ", nameEn:"Eid Crescent", seed:"Eid Crescent", tag:"dark", style:"rounded", colors:{board:"#053d2e",board2:"#0b5f47",key:"#fff8e7",func:"#dcefe2",text:"#123528",hint:"#6b8a7a",accent:"#c99700",shadow:"#02241b",border:"#0e6b52"}, gradient:true, angle:145, mix:["#fff8e7","#d9ecd9","#f3e2ae"], accentChance:.08, special:{space:"#fff3d6",enter:"#d4a017",symbols:"#bfe3d0"}, pattern:{kind:"crescent",color:"#e8c766",opacity:16}},
- {name:"Ramadan Lantern", nameBn:"রমজানের ফানুস", nameEn:"Ramadan Lantern", seed:"Ramadan Lantern", tag:"dark", style:"bordered", colors:{board:"#101736",board2:"#22306b",key:"#f7ead0",func:"#dfe3f5",text:"#23203a",hint:"#7d7a68",accent:"#e8a33d",shadow:"#0a0f28",border:"#33408a"}, gradient:true, angle:150, mix:["#f7ead0","#cdd6f4","#ecd9ae"], accentChance:.08, special:{space:"#fbf0d8",enter:"#e8a33d",symbols:"#c3cdee"}, pattern:{kind:"lantern",color:"#f0b95e",opacity:15}},
- {name:"Durga Puja", nameBn:"দুর্গা পূজা", nameEn:"Durga Puja", seed:"Durga Puja", tag:"light", style:"mechanical", colors:{board:"#fdf3e0",board2:"#fbe3bb",key:"#fffdf6",func:"#f7dcb2",text:"#6e1423",hint:"#a97a5e",accent:"#b3202a",shadow:"#d99a3d",border:"#7a3b2e"}, gradient:true, angle:135, mix:["#fffdf6","#fbe3ae","#f6d7d2"], accentChance:.07, special:{space:"#fff6e0",enter:"#b3202a",symbols:"#f3cf9a"}, pattern:{kind:"alpana",color:"#c0392b",opacity:12}},
- {name:"Monsoon Rain", nameBn:"বর্ষার বৃষ্টি", nameEn:"Monsoon Rain", seed:"Monsoon Rain", tag:"dark", style:"rounded", colors:{board:"#1b2e38",board2:"#2c4f57",key:"#e4f2f1",func:"#bcd9d8",text:"#17313a",hint:"#6d8a90",accent:"#2f9e94",shadow:"#12222a",border:"#3d5f6b"}, gradient:true, angle:160, mix:["#e4f2f1","#c4e3dd","#aecbd6"], accentChance:.08, special:{space:"#eef7f5",enter:"#2f9e94",symbols:"#a9cdd6"}, pattern:{kind:"rain",color:"#bfe6e2",opacity:17}},
- {name:"Winter Fog", nameBn:"শীতের কুয়াশা", nameEn:"Winter Fog", seed:"Winter Fog", tag:"light", style:"flat", colors:{board:"#e6edf0",board2:"#cfdde6",key:"#ffffff",func:"#dbe8ee",text:"#2c3e46",hint:"#7d939c",accent:"#4f8199",shadow:"#b9c9cf",border:"#c3d3d9"}, gradient:true, angle:150, mix:["#ffffff","#e3eef4","#d2e2ea"], accentChance:.06, special:{space:"#ffffff",enter:"#4f8199",symbols:"#cfe0e9"}, pattern:{kind:"snow",color:"#7fa8b8",opacity:20}},
- {name:"Falgun Bloom", nameBn:"ফাল্গুনের ফুল", nameEn:"Falgun Bloom", seed:"Falgun Bloom", tag:"light", style:"rounded", colors:{board:"#fde7ef",board2:"#fff0d4",key:"#ffffff",func:"#fbd9e6",text:"#5c2140",hint:"#b07d94",accent:"#d94f7e",shadow:"#f2b8cf",border:"#f0c4d8"}, gradient:true, angle:135, mix:["#ffffff","#fbd9e6","#fdecc8"], accentChance:.08, special:{space:"#fff7fa",enter:"#d94f7e",symbols:"#f6c9da"}, pattern:{kind:"flower",color:"#e75480",opacity:13}},
- {name:"Baishakhi Storm", nameBn:"বৈশাখী ঝড়", nameEn:"Baishakhi Storm", seed:"Baishakhi Storm", tag:"dark", style:"bordered", colors:{board:"#202833",board2:"#39434f",key:"#e9eef4",func:"#c3cdd8",text:"#1d2733",hint:"#72808f",accent:"#e8a81c",shadow:"#151b22",border:"#4a5766"}, gradient:true, angle:155, mix:["#e9eef4","#cbd6e2","#aebccb"], accentChance:.07, special:{space:"#f2f5f9",enter:"#e8a81c",symbols:"#b4c2d2"}, pattern:{kind:"bolt",color:"#f0b429",opacity:15}},
- {name:"Shrabon Sky", nameBn:"শ্রাবণ আকাশ", nameEn:"Shrabon Sky", seed:"Shrabon Sky", tag:"dark", style:"flat", colors:{board:"#2b4157",board2:"#476785",key:"#e8f0f7",func:"#c2d4e4",text:"#1e3247",hint:"#71879c",accent:"#5fb3a5",shadow:"#1d2c3c",border:"#55708c"}, gradient:true, angle:150, mix:["#e8f0f7","#c9dcee","#b7d8d2"], accentChance:.08, special:{space:"#f2f7fb",enter:"#5fb3a5",symbols:"#b3cadd"}, pattern:{kind:"wave",color:"#a8d8e8",opacity:15}},
- {name:"Autumn Kash", nameBn:"শরতের কাশ", nameEn:"Autumn Kash", seed:"Autumn Kash", tag:"light", style:"flat", colors:{board:"#e9f3f9",board2:"#fdf6ec",key:"#ffffff",func:"#e2edf4",text:"#33475c",hint:"#8496a8",accent:"#4a90c4",shadow:"#c9dbe8",border:"#d4e3ee"}, gradient:true, angle:140, mix:["#ffffff","#e6f0f7","#f7ecd9"], accentChance:.06, special:{space:"#ffffff",enter:"#4a90c4",symbols:"#d8e8f2"}, pattern:{kind:"kash",color:"#8fb6cc",opacity:18}},
- {name:"Hemanta Gold", nameBn:"হেমন্ত সোনা", nameEn:"Hemanta Gold", seed:"Hemanta Gold", tag:"light", style:"bordered", colors:{board:"#f6e3ba",board2:"#ecca8a",key:"#fffaf0",func:"#f0d9a8",text:"#5a3d14",hint:"#a8895c",accent:"#a85f14",shadow:"#d9b878",border:"#cfa75e"}, gradient:true, angle:135, mix:["#fffaf0","#f3dfae","#e8c98d"], accentChance:.07, special:{space:"#fff6e2",enter:"#a85f14",symbols:"#eccf96"}, pattern:{kind:"wheat",color:"#b46a1b",opacity:14}},
- {name:"Chaitra Sun", nameBn:"চৈত্র রোদ", nameEn:"Chaitra Sun", seed:"Chaitra Sun", tag:"light", style:"rounded", colors:{board:"#ffe3b3",board2:"#ffb877",key:"#fffaf2",func:"#ffe0b8",text:"#66350f",hint:"#b08a5e",accent:"#dd5206",shadow:"#f0b878",border:"#eec39a"}, gradient:true, angle:140, mix:["#fffaf2","#ffe3ba","#ffd29e"], accentChance:.07, special:{space:"#fff4e2",enter:"#dd5206",symbols:"#ffcf9e"}, pattern:{kind:"sun",color:"#e85d04",opacity:12}},
- {name:"Poush Morning", nameBn:"পৌষের সকাল", nameEn:"Poush Morning", seed:"Poush Morning", tag:"light", style:"mechanical", colors:{board:"#f2ead9",board2:"#e2d5b8",key:"#fffdf6",func:"#e9dfc8",text:"#4a3f2a",hint:"#998a6b",accent:"#7d6234",shadow:"#c9b98f",border:"#6b5a3e"}, gradient:true, angle:145, mix:["#fffdf6","#efe4cb","#e0d2ae"], accentChance:.06, special:{space:"#fffaf0",enter:"#7d6234",symbols:"#e4d7b8"}, pattern:{kind:"mist",color:"#8a6d3b",opacity:13}},
+ {name:"Eid Crescent", nameBn:"ঈদের চাঁদ", nameEn:"Eid Crescent", seed:"Eid Crescent", tag:"dark", style:"rounded", colors:{board:"#053d2e",board2:"#0b5f47",key:"#fff8e7",func:"#dcefe2",text:"#123528",hint:"#6b8a7a",accent:"#c99700",shadow:"#02241b",border:"#0e6b52"}, gradient:true, angle:145, mix:["#fff8e7","#d9ecd9","#f3e2ae"], accentChance:.08, special:{space:"#fff3d6",enter:"#d4a017",symbols:"#bfe3d0"}, pattern:{kind:"crescent",color:"#e8c766",opacity:34}},
+ {name:"Ramadan Lantern", nameBn:"রমজানের ফানুস", nameEn:"Ramadan Lantern", seed:"Ramadan Lantern", tag:"dark", style:"bordered", colors:{board:"#101736",board2:"#22306b",key:"#f7ead0",func:"#dfe3f5",text:"#23203a",hint:"#7d7a68",accent:"#e8a33d",shadow:"#0a0f28",border:"#33408a"}, gradient:true, angle:150, mix:["#f7ead0","#cdd6f4","#ecd9ae"], accentChance:.08, special:{space:"#fbf0d8",enter:"#e8a33d",symbols:"#c3cdee"}, pattern:{kind:"lantern",color:"#f0b95e",opacity:32}},
+ {name:"Durga Puja", nameBn:"দুর্গা পূজা", nameEn:"Durga Puja", seed:"Durga Puja", tag:"light", style:"mechanical", colors:{board:"#fdf3e0",board2:"#fbe3bb",key:"#fffdf6",func:"#f7dcb2",text:"#6e1423",hint:"#a97a5e",accent:"#b3202a",shadow:"#d99a3d",border:"#7a3b2e"}, gradient:true, angle:135, mix:["#fffdf6","#fbe3ae","#f6d7d2"], accentChance:.07, special:{space:"#fff6e0",enter:"#b3202a",symbols:"#f3cf9a"}, pattern:{kind:"alpana",color:"#c0392b",opacity:25}},
+ {name:"Monsoon Rain", nameBn:"বর্ষার বৃষ্টি", nameEn:"Monsoon Rain", seed:"Monsoon Rain", tag:"dark", style:"rounded", colors:{board:"#1b2e38",board2:"#2c4f57",key:"#e4f2f1",func:"#bcd9d8",text:"#17313a",hint:"#6d8a90",accent:"#2f9e94",shadow:"#12222a",border:"#3d5f6b"}, gradient:true, angle:160, mix:["#e4f2f1","#c4e3dd","#aecbd6"], accentChance:.08, special:{space:"#eef7f5",enter:"#2f9e94",symbols:"#a9cdd6"}, pattern:{kind:"rain",color:"#bfe6e2",opacity:36}},
+ {name:"Winter Fog", nameBn:"শীতের কুয়াশা", nameEn:"Winter Fog", seed:"Winter Fog", tag:"light", style:"flat", colors:{board:"#e6edf0",board2:"#cfdde6",key:"#ffffff",func:"#dbe8ee",text:"#2c3e46",hint:"#7d939c",accent:"#4f8199",shadow:"#b9c9cf",border:"#c3d3d9"}, gradient:true, angle:150, mix:["#ffffff","#e3eef4","#d2e2ea"], accentChance:.06, special:{space:"#ffffff",enter:"#4f8199",symbols:"#cfe0e9"}, pattern:{kind:"snow",color:"#7fa8b8",opacity:40}},
+ {name:"Falgun Bloom", nameBn:"ফাল্গুনের ফুল", nameEn:"Falgun Bloom", seed:"Falgun Bloom", tag:"light", style:"rounded", colors:{board:"#fde7ef",board2:"#fff0d4",key:"#ffffff",func:"#fbd9e6",text:"#5c2140",hint:"#b07d94",accent:"#d94f7e",shadow:"#f2b8cf",border:"#f0c4d8"}, gradient:true, angle:135, mix:["#ffffff","#fbd9e6","#fdecc8"], accentChance:.08, special:{space:"#fff7fa",enter:"#d94f7e",symbols:"#f6c9da"}, pattern:{kind:"flower",color:"#e75480",opacity:27}},
+ {name:"Baishakhi Storm", nameBn:"বৈশাখী ঝড়", nameEn:"Baishakhi Storm", seed:"Baishakhi Storm", tag:"dark", style:"bordered", colors:{board:"#202833",board2:"#39434f",key:"#e9eef4",func:"#c3cdd8",text:"#1d2733",hint:"#72808f",accent:"#e8a81c",shadow:"#151b22",border:"#4a5766"}, gradient:true, angle:155, mix:["#e9eef4","#cbd6e2","#aebccb"], accentChance:.07, special:{space:"#f2f5f9",enter:"#e8a81c",symbols:"#b4c2d2"}, pattern:{kind:"bolt",color:"#f0b429",opacity:32}},
+ {name:"Shrabon Sky", nameBn:"শ্রাবণ আকাশ", nameEn:"Shrabon Sky", seed:"Shrabon Sky", tag:"dark", style:"flat", colors:{board:"#2b4157",board2:"#476785",key:"#e8f0f7",func:"#c2d4e4",text:"#1e3247",hint:"#71879c",accent:"#5fb3a5",shadow:"#1d2c3c",border:"#55708c"}, gradient:true, angle:150, mix:["#e8f0f7","#c9dcee","#b7d8d2"], accentChance:.08, special:{space:"#f2f7fb",enter:"#5fb3a5",symbols:"#b3cadd"}, pattern:{kind:"wave",color:"#a8d8e8",opacity:32}},
+ {name:"Autumn Kash", nameBn:"শরতের কাশ", nameEn:"Autumn Kash", seed:"Autumn Kash", tag:"light", style:"flat", colors:{board:"#e9f3f9",board2:"#fdf6ec",key:"#ffffff",func:"#e2edf4",text:"#33475c",hint:"#8496a8",accent:"#4a90c4",shadow:"#c9dbe8",border:"#d4e3ee"}, gradient:true, angle:140, mix:["#ffffff","#e6f0f7","#f7ecd9"], accentChance:.06, special:{space:"#ffffff",enter:"#4a90c4",symbols:"#d8e8f2"}, pattern:{kind:"kash",color:"#8fb6cc",opacity:38}},
+ {name:"Hemanta Gold", nameBn:"হেমন্ত সোনা", nameEn:"Hemanta Gold", seed:"Hemanta Gold", tag:"light", style:"bordered", colors:{board:"#f6e3ba",board2:"#ecca8a",key:"#fffaf0",func:"#f0d9a8",text:"#5a3d14",hint:"#a8895c",accent:"#a85f14",shadow:"#d9b878",border:"#cfa75e"}, gradient:true, angle:135, mix:["#fffaf0","#f3dfae","#e8c98d"], accentChance:.07, special:{space:"#fff6e2",enter:"#a85f14",symbols:"#eccf96"}, pattern:{kind:"wheat",color:"#b46a1b",opacity:29}},
+ {name:"Chaitra Sun", nameBn:"চৈত্র রোদ", nameEn:"Chaitra Sun", seed:"Chaitra Sun", tag:"light", style:"rounded", colors:{board:"#ffe3b3",board2:"#ffb877",key:"#fffaf2",func:"#ffe0b8",text:"#66350f",hint:"#b08a5e",accent:"#dd5206",shadow:"#f0b878",border:"#eec39a"}, gradient:true, angle:140, mix:["#fffaf2","#ffe3ba","#ffd29e"], accentChance:.07, special:{space:"#fff4e2",enter:"#dd5206",symbols:"#ffcf9e"}, pattern:{kind:"sun",color:"#e85d04",opacity:25}},
+ {name:"Poush Morning", nameBn:"পৌষের সকাল", nameEn:"Poush Morning", seed:"Poush Morning", tag:"light", style:"mechanical", colors:{board:"#f2ead9",board2:"#e2d5b8",key:"#fffdf6",func:"#e9dfc8",text:"#4a3f2a",hint:"#998a6b",accent:"#7d6234",shadow:"#c9b98f",border:"#6b5a3e"}, gradient:true, angle:145, mix:["#fffdf6","#efe4cb","#e0d2ae"], accentChance:.06, special:{space:"#fffaf0",enter:"#7d6234",symbols:"#e4d7b8"}, pattern:{kind:"mist",color:"#8a6d3b",opacity:27}},
  {name:"Ocean", nameBn:"ওশান", nameEn:"Ocean", tag:"dark", style:"rounded", colors:{board:"#0b3954",board2:"#087e8b",key:"#eaf6f9",func:"#cde9ef",text:"#0b3954",hint:"#5e8a99",accent:"#ff7f51",shadow:"#062a3e",border:"#0b3954"}, gradient:true, angle:150},
  {name:"Sunset", nameBn:"সানসেট", nameEn:"Sunset", tag:"light", style:"rounded", colors:{board:"#ff9a8b",board2:"#ff6a88",key:"#fff5f2",func:"#ffe0d6",text:"#5a2333",hint:"#b07a86",accent:"#d62839",shadow:"#c75b6b",border:"#e8a0a8"}, gradient:true, angle:135},
  {name:"Forest", nameBn:"ফরেস্ট", nameEn:"Forest", tag:"dark", style:"bordered", colors:{board:"#12291c",board2:"#0c1f14",key:"#1e3a2a",func:"#152e1f",text:"#e6f2e8",hint:"#87a892",accent:"#e9c46a",shadow:"#08170e",border:"#2c4a36"}, gradient:true, angle:160},
@@ -1523,21 +1523,22 @@ function cloneSpecial(v){
 function specialDefault(k){
   return k === "enter" ? state.colors.accent : k === "symbols" ? state.colors.func : state.colors.key;
 }
-/* ---- seasonal pattern (noksha): a subtle repeating motif over the
-   board gradient, under the keys. Tile = 180 board units (board
-   width 1080 / 6). Exported in the theme file; see THEME-FORMAT.md. */
+/* ---- seasonal pattern (noksha): a clear repeating motif over the
+   board, strip and keys (labels included), so it reads at a glance.
+   Tile = 240 board units (board width 1080 / 4.5). Exported in the
+   theme file; see THEME-FORMAT.md. */
 var PATTERN_KINDS = ["crescent","lantern","alpana","rain","snow","flower","bolt","wave","kash","wheat","sun","mist"];
 function clonePattern(v){
   if(!v || typeof v !== "object" || Array.isArray(v)) return null;
   if(PATTERN_KINDS.indexOf(v.kind) < 0) return null;
   if(typeof v.color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(v.color)) return null;
-  var o = v.opacity === undefined ? 14 : +v.opacity;
+  var o = v.opacity === undefined ? 30 : +v.opacity;
   if(!isFinite(o)) return null;
   return { kind:v.kind, color:v.color.toLowerCase(),
     opacity:Math.max(0, Math.min(60, Math.round(o))) };
 }
 function patternMotif(kind, col){
-  var st = 'fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+  var st = 'fill="none" stroke="' + col + '" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"';
   var fl = 'fill="' + col + '"';
   switch(kind){
     case "crescent": return '<path ' + fl + ' d="M118 32a60 60 0 1 0 0 116 48 48 0 1 1 0-116Z"/>' +
@@ -2213,12 +2214,6 @@ function miniKbSvg(p){
   });
   var out = '<svg viewBox="0 0 1080 777" aria-hidden="true" focusable="false">';
   var patT = clonePattern(p.pattern);
-  if(patT){
-    var patId = "pat-" + patT.kind + "-" + patT.color.slice(1);
-    out += '<defs><pattern id="' + patId + '" width="180" height="180" patternUnits="userSpaceOnUse">' +
-      patternMotif(patT.kind, patT.color) + '</pattern></defs>' +
-      '<rect width="1080" height="777" fill="url(#' + patId + ')" opacity="' + (patT.opacity / 100) + '"/>';
-  }
   if(shadows) out += '<path fill="' + c.shadow + '" d="' + shadows + '"/>';
   fillOrder.forEach(function(k){
     var f = fills[k];
@@ -2232,7 +2227,14 @@ function miniKbSvg(p){
     out += '<text fill="' + l.fill + '" font-size="' + l.size + '" font-weight="' + l.weight +
       '" text-anchor="middle" dominant-baseline="central">' + l.s + "</text>";
   });
-  out += icons + "</svg>";
+  out += icons;
+  if(patT){
+    var patId = "pat-" + patT.kind + "-" + patT.color.slice(1);
+    out += '<defs><pattern id="' + patId + '" width="240" height="240" patternUnits="userSpaceOnUse" patternTransform="scale(1.3333)">' +
+      patternMotif(patT.kind, patT.color) + '</pattern></defs>' +
+      '<rect width="1080" height="777" fill="url(#' + patId + ')" opacity="' + (patT.opacity / 100) + '"/>';
+  }
+  out += "</svg>";
   p._miniSvg = out;
   return out;
 }
