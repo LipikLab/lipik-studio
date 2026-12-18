@@ -27,7 +27,7 @@ https://lipiklab.github.io/lipikstudio/
 - Background photo capped at 500 KB, spacebar photo at 100 KB,
   both auto-downscaled on the page.
 - Import validates everything before applying; a bad file changes nothing.
-- Bangla/English UI (English by default), light/dark page modes, harmony
+- English UI, light/dark page modes, harmony
   suggestions, mobile sticky preview, preset search and favourites, undo/redo buttons.
 
 ## Privacy
