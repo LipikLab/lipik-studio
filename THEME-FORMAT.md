@@ -328,7 +328,7 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
 - `specialKeyOpacity` 0–100 or `null` (default `null`): when set, the
   spacebar/Enter/?123 faces use this value instead of `keyOpacity`
   (same literal-with-photo / sqrt-without-photo alpha rule)
-  (e.g. Watercolor Mist keys at 10 with solid special keys at 100),
+  (e.g. Bijoy71 keys at 10 with solid special keys at 100),
   with or without a photo. Older files fall back to
   `background.specialKeyOpacity`, else `null`. Any other value
   rejects the whole file.
