@@ -1022,10 +1022,10 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
 /* Board switching 2026-12-18: whole board crossfades/slides as one
    piece inside a fixed-height slot — no row stagger, no layout shift */
 #keys{height:57.502cqw;position:relative}
-.kb .inner{transition:opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
-.kb .inner.board-out{opacity:0;transform:translateX(-1.6cqw) scale(.996)}
-.kb .inner.board-in{animation:boardIn .3s cubic-bezier(.22,1,.36,1) both}
-@keyframes boardIn{from{opacity:0;transform:translateX(1.6cqw) scale(.996)}to{opacity:1;transform:none}}
+.kb .inner{transition:opacity .07s cubic-bezier(.22,1,.36,1),transform .07s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.kb .inner.board-out{opacity:0;transform:translateX(-1cqw) scale(.997)}
+.kb .inner.board-in{animation:boardIn .16s cubic-bezier(.22,1,.36,1) both}
+@keyframes boardIn{from{opacity:0;transform:translateX(1cqw) scale(.997)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.kb .inner{transition:none}.kb .inner.board-in{animation:none}}
 /* Numpad (app layout): numeric keys key-face, side/bottom function */
 .kb .krow.numpad .key{font-size:calc(6.8cqw * var(--kb-font-scale,1))}
@@ -2406,8 +2406,8 @@ function setBoard(b){
     inner.classList.remove("board-out");
     void inner.offsetWidth;
     inner.classList.add("board-in");
-    boardSwapTimer = setTimeout(function(){ inner.classList.remove("board-in"); }, 320);
-  }, 150);
+    boardSwapTimer = setTimeout(function(){ inner.classList.remove("board-in"); }, 175);
+  }, 65);
 }
 
 
