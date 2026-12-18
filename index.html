@@ -306,13 +306,14 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   /* Flat — letter keys have NO face; only the bottom row's three
      stadium pills are shaped (fixed heights 101/103/103 @1080),
      comma / globe / period stay bare */
-  .kb.style-flat .key{background:transparent; box-shadow:none; border-radius:.85cqw}
+  .kb.style-flat .key{background:transparent; border:0; box-shadow:none; border-radius:.85cqw}
+  .kb.style-flat .key::after{content:none}
   .kb.style-flat .key:active{background:var(--key-pressed)}
   .kb.style-flat .key.func:active{background:var(--func-pressed)}
   .kb.style-flat .krow.bottom .key.sym{background:var(--funcbg); border-radius:999px; height:9.35cqw}
   .kb.style-flat .krow.bottom .key.space{background:var(--keybg); border-radius:999px; height:9.54cqw}
   .kb.style-flat .krow.bottom .key.enter{background:var(--accentbg); border-radius:999px; height:9.54cqw}
-  .kb.style-flat .key.painted{border-radius:1.27cqw}
+  .kb.style-flat .key.painted{border:0; box-shadow:none; border-radius:.85cqw}
 
   /* Bordered — no perimeter border, no shadow: face fills the key,
      a flat bevel band (.185cqw = 2px @1080) inside the bottom edge */
@@ -1143,6 +1144,11 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
       <section class="panel rise d3" id="step-colors">
         <div class="panel-head"><h2><span data-i18n="colorsH">রং সাজান</span></h2></div>
         <div class="color-rows" id="colorRows"></div>
+        <div class="rowline">
+          <div class="rlabel"><b data-i18n="keyOpacity">কী-এর স্বচ্ছতা</b><span data-i18n="keyOpacitySub">কমালে বোর্ডের ওপর কী নরম দেখাবে</span></div>
+          <span class="rval" id="keyOpacityVal">100%</span>
+          <input type="range" id="keyOpacity" min="0" max="100" step="1" value="100" aria-label="কী-এর স্বচ্ছতা" data-i18n-aria="keyOpacity" />
+        </div>
         <div style="margin-top:6px">
           <div class="rowline">
             <div class="rlabel"><b data-i18n="gradientBoard">গ্র্যাডিয়েন্ট বোর্ড</b></div>
@@ -1230,11 +1236,6 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
             <div class="rlabel"><b data-i18n="bgOpacity">ছবির ঘনত্ব</b></div>
             <span class="rval" id="bgOpacityVal">55%</span>
             <input type="range" id="bgOpacity" min="10" max="100" step="5" value="55" aria-label="ছবির ঘনত্ব" data-i18n-aria="bgOpacity" />
-          </div>
-          <div class="rowline">
-            <div class="rlabel"><b data-i18n="keyOpacity">কী-এর স্বচ্ছতা</b></div>
-            <span class="rval" id="keyOpacityVal">88%</span>
-            <input type="range" id="keyOpacity" min="0" max="100" step="1" value="88" aria-label="কী-এর স্বচ্ছতা" data-i18n-aria="keyOpacity" />
           </div>
           <div class="rowline">
             <div class="rlabel"><b data-i18n="bgZoom">ছবি বড় করা</b></div>
@@ -1496,7 +1497,7 @@ var I18N = {
   bgSub:"Max 500 KB — larger photos shrink automatically.",
   bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান", photoColors:"ছবি থেকে রং", photoTheme:"ছবির থিম", photoColorsToast:"ছবির রং দিয়ে থিম তৈরি হলো",
   bgOpacity:"ছবির ঘনত্ব", bgOpacitySub:"বাড়ালে ছবি স্পষ্ট, কমালে হালকা",
-  keyOpacity:"কী-এর স্বচ্ছতা", keyOpacitySub:"কমালে ছবি বেশি দেখা যাবে",
+  keyOpacity:"কী-এর স্বচ্ছতা", keyOpacitySub:"কমালে বোর্ডের ওপর কী নরম দেখাবে",
   bgZoom:"ছবি বড় করা", bgZoomSub:"জুম করে পছন্দের অংশ রাখুন",
   bgPosX:"ছবি ডানে-বাঁয়ে", bgPosXSub:"অবস্থান ↔",
   bgPosY:"ছবি উপরে-নিচে", bgPosYSub:"অবস্থান ↕",
@@ -1578,7 +1579,7 @@ var I18N = {
   bgSub:"Put your own photo across the whole keyboard — up to 500 KB, larger photos shrink automatically. Skip this step if you don't want a photo.",
   bgPick:"Choose photo", bgRemove:"Remove photo", photoColors:"Colours from photo", photoTheme:"Photo theme", photoColorsToast:"Theme built from your photo's colours",
   bgOpacity:"Photo strength", bgOpacitySub:"Higher is clearer, lower is fainter",
-  keyOpacity:"Key opacity", keyOpacitySub:"Lower it to see more of the photo",
+  keyOpacity:"Key opacity", keyOpacitySub:"Lower it to soften keys over the board",
   bgZoom:"Zoom photo", bgZoomSub:"Zoom in to keep the part you like",
   bgPosX:"Photo left–right", bgPosXSub:"Position ↔",
   bgPosY:"Photo up–down", bgPosYSub:"Position ↕",
@@ -1814,7 +1815,7 @@ function refreshAutoMix(){
 }
 /* background image lives outside undo history (it can be up to 500 KB) */
 var BG_MAX_BYTES = 500 * 1024;
-var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:88, zoom:100, posX:50, posY:50 };
+var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:100, zoom:100, posX:50, posY:50 };
 /* spacebar photo: shared by day/night like the background, outside undo */
 var SPACE_IMG_MAX_BYTES = 100 * 1024;
 var spaceImg = { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
@@ -2191,7 +2192,7 @@ function applyVars(){
   kb.style.setProperty("--kaccent", c.accent);
   kb.style.setProperty("--kshadow", c.shadow);
   kb.style.setProperty("--kborder", c.border);
-  var keyAlpha = bg.dataUrl ? bg.keyOpacity / 100 : 1;
+  var keyAlpha = bg.keyOpacity / 100;
   kb.style.setProperty("--keybg", hexToRgba(c.key, keyAlpha));
   kb.style.setProperty("--funcbg", hexToRgba(c.func, keyAlpha));
   kb.style.setProperty("--accentbg", hexToRgba(c.accent, keyAlpha));
@@ -2206,7 +2207,7 @@ function applyVars(){
   kb.style.setProperty("--func-pressed", adjustedColor(c.func));
   kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
   var sp = cloneSpecial(state.special);
-  var spAlpha = bg.dataUrl ? (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? keyAlpha : bg.specialKeyOpacity/100) : 1;
+  var spAlpha = (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? keyAlpha : bg.specialKeyOpacity/100);
   var effSpace = sp.space || c.key, effEnter = sp.enter || c.accent, effSym = sp.symbols || c.func;
   kb.style.setProperty("--spacebg", hexToRgba(effSpace, spAlpha));
   kb.style.setProperty("--enterbg", hexToRgba(effEnter, spAlpha));
@@ -2306,8 +2307,8 @@ function renderKeys(animateRows){
       }
       if(state.painted[kid]){
         b.classList.add("painted");
-        b.style.background = hexToRgba(state.painted[kid], bg.dataUrl ? bg.keyOpacity/100 : 1);
-        b.style.setProperty("--painted", hexToRgba(state.painted[kid], bg.dataUrl ? bg.keyOpacity/100 : 1));
+        b.style.background = hexToRgba(state.painted[kid], bg.keyOpacity/100);
+        b.style.setProperty("--painted", hexToRgba(state.painted[kid], bg.keyOpacity/100));
         b.style.color = labelInk(state.painted[kid]);
         var hintEl = b.querySelector(".hint");
         if(hintEl) hintEl.style.color = state.hintExplicit ? state.colors.hint
@@ -2320,7 +2321,7 @@ function renderKeys(animateRows){
         var spCol = cloneSpecial(state.special)[specialKind];
         if(spCol){
           b.classList.remove("painted");
-          b.style.background = hexToRgba(spCol, bg.dataUrl ? (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity)/100 : 1);
+          b.style.background = hexToRgba(spCol, (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity)/100);
           b.style.color = labelInk(spCol);
         }
         if(specialKind === "space" && spaceImg.dataUrl){
@@ -2612,7 +2613,8 @@ function miniKbSvg(p){
         addFill(bg, rr(fx, fy, fw, fh, fw * .428, fh * .322));
       } else {
         fh = 138; fy = rowY[ri]; fx = x - slot + 6; fw = slot - 12;
-        addFill(bg, rr(fx, fy, fw, fh, 14, 14));
+        var fr = style === "flat" ? 9 : 14;
+        addFill(bg, rr(fx, fy, fw, fh, fr, fr));
         if(style === "bordered") bevels += "M" + n(fx) + " " + n(fy + fh - 3) +
           "h" + n(fw) + "v3h" + n(-fw) + "z";
       }
@@ -2634,7 +2636,7 @@ function miniKbSvg(p){
   if(p.bg && p.bg.dataUrl)
     out += '<image href="' + p.bg.dataUrl + '" width="1080" height="777" preserveAspectRatio="xMidYMid slice"/>';
   var patT = clonePattern(p.pattern);
-  var keyAlpha = (p.bg && p.bg.dataUrl) ? p.bg.keyOpacity / 100 : 1;
+  var keyAlpha = (p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100)) / 100;
   if(keyAlpha < 1) out += '<g opacity="' + keyAlpha + '">';
   if(shadows) out += '<path fill="' + c.shadow + '" d="' + shadows + '"/>';
   fillOrder.forEach(function(k){
@@ -2774,13 +2776,15 @@ function renderPresets(animateCards){
               specialKeyOpacity:p.bg.specialKeyOpacity,
               zoom:p.bg.zoom, posX:p.bg.posX, posY:p.bg.posY };
           } else {
-            bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:88, zoom:100, posX:50, posY:50 };
+            bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:(p.keyOpacity===undefined?100:p.keyOpacity), zoom:100, posX:50, posY:50 };
           }
           spaceImg = p.spaceImg && p.spaceImg.dataUrl
             ? { dataUrl:p.spaceImg.dataUrl, bytes:dataUrlByteSize(p.spaceImg.dataUrl),
                 zoom:p.spaceImg.zoom || 100, posX:p.spaceImg.posX || 50, posY:p.spaceImg.posY || 50 }
             : { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
         }
+        else if(p.keyOpacity !== undefined) bg.keyOpacity = p.keyOpacity;
+        else if(!bg.dataUrl) bg.keyOpacity = 100;
         /* other presets have no photo of their own — the user's background stays */
         syncAll(); renderKeys();
       });
@@ -3081,7 +3085,7 @@ function syncBgUI(){
 }
 function clearBg(){
   bg.dataUrl = null; bg.bytes = 0;
-  bg.opacity = 55; bg.keyOpacity = 88; bg.zoom = 100; bg.posX = 50; bg.posY = 50;
+  bg.opacity = 55; bg.zoom = 100; bg.posX = 50; bg.posY = 50;
   syncBgUI(); applyBg();
 }
 $("bgPick").addEventListener("click", function(){ $("bgFile").click(); });
@@ -3099,6 +3103,7 @@ $("bgFile").addEventListener("change", function(){
     fitPhotoToCap(file, image, BG_MAX_BYTES, 3600, 2700, state.colors.board, function(res){
       if(!res){ toast(t("imageTooBig")); return; }
       bg.dataUrl = res.dataUrl; bg.bytes = res.bytes;
+      if(bg.keyOpacity === 100) bg.keyOpacity = 88;
       bg.zoom = 100; bg.posX = 50; bg.posY = 50;
       syncBgUI(); applyBg(); renderKeys();
       toast(tf("imageSet", {kb: numStr(Math.max(1, Math.round(res.bytes / 1024)))}));
@@ -3274,7 +3279,7 @@ $("resetBtn").addEventListener("click", function(){
     textExplicit:false, hintExplicit:false, labelPainted:{},
     painted:mixPainted(p.colors, p.seed||p.nameEn||p.name) };
   variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
-  clearBg(); clearSpaceImg();
+  clearBg(); bg.keyOpacity = 100; bg.specialKeyOpacity = null; clearSpaceImg();
   activePresetIdx = 0;
   morphApply(function(){ syncAll(); renderKeys(); });
   renderPresets(false);
@@ -3318,6 +3323,8 @@ function themeJSON(){
     suggestedStyle:state.suggestedStyle || state.style,
     font:validFont(state.font) || "default", numberRow:!!state.numberRow,
     fontScale:state.fontScale || 1, showHints:state.showHints !== false, uppercase:!!state.uppercase, snowCap:!!state.snowCap,
+    keyOpacity:bg.keyOpacity,
+    specialKeyOpacity:(bg.specialKeyOpacity === undefined ? null : bg.specialKeyOpacity),
     colors:clone(day.colors),
     gradient:day.gradient, angle:day.angle,
     painted:clone(day.painted), special:cloneSpecial(day.special),
@@ -3519,6 +3526,16 @@ $("importFile").addEventListener("change", function(){
         newSpaceImg = { dataUrl:sb.dataUrl, bytes:sbBytes,
           zoom:sbNum(sb.zoom,100,100,300), posX:sbNum(sb.posX,50,0,100), posY:sbNum(sb.posY,50,0,100) };
       }
+      var impKeyOpacity = d.keyOpacity === undefined
+        ? (newBg ? newBg.keyOpacity : 100) : +d.keyOpacity;
+      if(!isFinite(impKeyOpacity) || impKeyOpacity < 0 || impKeyOpacity > 100)
+        throw new Error("bad keyOpacity");
+      var impSpecialKeyOpacity = d.specialKeyOpacity === undefined
+        ? (newBg ? newBg.specialKeyOpacity : null) : d.specialKeyOpacity;
+      if(impSpecialKeyOpacity !== null &&
+         (!isFinite(+impSpecialKeyOpacity) || +impSpecialKeyOpacity < 0 || +impSpecialKeyOpacity > 100))
+        throw new Error("bad specialKeyOpacity");
+      if(impSpecialKeyOpacity !== null) impSpecialKeyOpacity = +impSpecialKeyOpacity;
       var impFont = validFont(d.font);
       if(impFont === null) throw new Error("bad font");
       if(d.numberRow !== undefined && typeof d.numberRow !== "boolean")
@@ -3591,6 +3608,7 @@ $("importFile").addEventListener("change", function(){
       state.uppercase = !!d.uppercase;
       state.snowCap = !!d.snowCap;
       if(newBg){ bg = newBg; } else { bg.dataUrl = null; bg.bytes = 0; }
+      bg.keyOpacity = impKeyOpacity; bg.specialKeyOpacity = impSpecialKeyOpacity;
       spaceImg = newSpaceImg || { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
       activePresetIdx = null;
       syncAll(); renderKeys();

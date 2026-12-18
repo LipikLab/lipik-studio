@@ -235,13 +235,9 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
   3600×2700, dimensions shrink only if low quality still cannot fit).
 - `opacity` 10–100 (default 55): background image alpha = opacity/100,
   composited over the board colour/gradient.
-- `keyOpacity` 0–100 (default 88): key face alpha = keyOpacity/100 when a
-  background image is present (0 = keys invisible, painting fully
-  clear); 100 (opaque) when there is no image.
-- `specialKeyOpacity` 0–100 or `null` (default `null`): when set, the
-  spacebar/Enter/?123 faces use this alpha instead of `keyOpacity`
-  (e.g. Watercolor Mist keys at 10 with solid special keys at 100).
-  Any other value rejects the whole file.
+- `keyOpacity` inside `background` mirrors the top-level value below
+  for older readers; the top-level value wins when both are present.
+- `specialKeyOpacity` inside `background` likewise mirrors top-level.
 - `zoom` 100–300 (default 100), `posX`/`posY` 0–100 (default 50):
   CSS background mapping against the real keyboard rect `(W,H)`:
   - `zoom == 100`: image scaled to **cover** the rect (fill both axes,
@@ -252,6 +248,33 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
     Offset = `(rectSize − imageSize) × pos/100` per axis.
 - Decode and scale the image **once** at import/apply time, never per
   frame or per keystroke (typing must stay exactly as fast).
+
+## Key opacity (top level, with or without a photo)
+
+```json
+{ "keyOpacity": 72, "specialKeyOpacity": null }
+```
+
+- `keyOpacity` 0–100 (default 100): **every** key face alpha =
+  keyOpacity/100, composited over the board colour/gradient and any
+  background photo — including `painted` preset/hand-painted faces and
+  with no photo at all. Lower values soften the key rectangles into
+  the board. 0 = faces invisible (labels still draw). Any non-number
+  or out-of-range value rejects the whole file. Older files without
+  it fall back to `background.keyOpacity`, else 100.
+- `specialKeyOpacity` 0–100 or `null` (default `null`): when set, the
+  spacebar/Enter/?123 faces use this alpha instead of `keyOpacity`
+  (e.g. Watercolor Mist keys at 10 with solid special keys at 100),
+  with or without a photo. Older files fall back to
+  `background.specialKeyOpacity`, else `null`. Any other value
+  rejects the whole file.
+- Page export always writes both top-level fields and mirrors them
+  into `background` when a photo exists, so export → import → export
+  is identical. Alpha is applied once at theme apply/draw setup,
+  never per keystroke.
+- Flat style: key faces (including painted ones) draw with this alpha
+  and **no border, bevel or shadow edge** — the softened face is the
+  whole effect. Bordered/Mechanical keep their own edge rules.
 
 ## Spacebar photo object
 
@@ -292,10 +315,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `specialKeyOpacity`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
-  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, strip = board colour and special keys following `keyOpacity`.
+  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), strip = board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
