@@ -788,9 +788,14 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .typing-line .caret{width:2px;height:18px;background:#16a34a;margin-left:2px;animation:blink 1.1s steps(1) infinite;flex:none}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
 .name-reset-row .dl-btn{opacity:1;background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
-.mini-kb{display:grid;gap:2px;width:72%;margin:7px auto 2px;padding:5px;border-radius:7px}
-.mini-kb .mr{display:flex;gap:2px;justify-content:center}
-.mini-kb i{display:block;height:6px;flex:1;border-radius:2px}
+/* preset thumbnail = the real board scaled down: full card width,
+   exact 1080x777 geometry (strip 110 + 4 rows pitch 161 + padding),
+   painted-mix colours, style-true key shapes */
+.preset{padding:10px 7px 8px}
+.preset .pname{font-size:13.5px;padding:0 15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mini-kb{display:block;width:100%;margin:8px 0 0;padding:0;border-radius:6px;overflow:hidden;
+  aspect-ratio:1080/777;line-height:0;box-shadow:inset 0 0 0 1px rgba(127,127,127,.2)}
+.mini-kb svg{width:100%;height:100%;display:block}
 .preset .dots{display:none}
 .family-chips{margin-top:8px}
 .family-chips .chip{padding:7px 4px;font-size:13px;min-height:36px}
@@ -1877,6 +1882,127 @@ function mixPainted(colors, seed){
   return painted;
 }
 
+/* Preset thumbnail: the actual English board at 1080x777 board units
+   (strip 110, gap 15, key rows 138 with 23 gaps, bottom padding 31),
+   same slot widths, painted-mix colours and per-style key shapes as
+   the big preview. Keys are grouped into one path per colour so a
+   card stays a handful of DOM nodes. Cached per preset. */
+function miniKbSvg(p){
+  if(p._miniSvg) return p._miniSvg;
+  var c = p.colors, style = p.style;
+  var painted = mixPainted(c, p.seed || p.nameEn || p.name);
+  function n(v){ return Math.round(v); }
+  function rr(x, y, w, h, rx, ry){
+    rx = Math.min(rx, w / 2); ry = Math.min(ry, h / 2);
+    return "M" + n(x + rx) + " " + n(y) + "h" + n(w - 2 * rx) +
+      "a" + n(rx) + " " + n(ry) + " 0 0 1 " + n(rx) + " " + n(ry) +
+      "v" + n(h - 2 * ry) +
+      "a" + n(rx) + " " + n(ry) + " 0 0 1 " + n(-rx) + " " + n(ry) +
+      "h" + n(-(w - 2 * rx)) +
+      "a" + n(rx) + " " + n(ry) + " 0 0 1 " + n(-rx) + " " + n(-ry) +
+      "v" + n(-(h - 2 * ry)) +
+      "a" + n(rx) + " " + n(ry) + " 0 0 1 " + n(rx) + " " + n(-ry) + "z";
+  }
+  var fills = {}, fillOrder = [], shadows = "", bevels = "", labels = {}, labelOrder = [], icons = "";
+  function addFill(fill, d, stroke){
+    var k = fill + "|" + (stroke || "");
+    if(!fills[k]){ fills[k] = {fill:fill, stroke:stroke, d:""}; fillOrder.push(k); }
+    fills[k].d += d;
+  }
+  function addLabel(fill, size, weight, x, y, text){
+    var k = fill + "|" + size + "|" + weight;
+    if(!labels[k]){ labels[k] = {fill:fill, size:size, weight:weight, s:""}; labelOrder.push(k); }
+    labels[k].s += '<tspan x="' + n(x) + '" y="' + n(y) + '">' + text + "</tspan>";
+  }
+  var inkCache = {};
+  function inkOn(bg){
+    if(!inkCache[bg])
+      inkCache[bg] = contrastRatio(c.text, bg) >= 3 ? c.text : contrastInk(bg);
+    return inkCache[bg];
+  }
+  /* suggestion strip, exactly as applyVars colours it */
+  var stripBg = adjustedColor(c.board);
+  var stripInk = contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board);
+  addFill(stripBg, rr(0, 0, 1080, 110, 0, 0));
+  icons += '<svg x="25" y="30" width="50" height="50" viewBox="0 0 24 24" fill="' + stripInk +
+    '"><path d="M7.41,8.59L12,13.17l4.59,-4.58L18,10l-6,6 -6,-6z"/></svg>';
+  var sugX = [121 + 307 / 2, 121 + 307 + 345 / 2, 121 + 307 + 345 + 307 / 2];
+  ["hello", "Lipik", "thanks"].forEach(function(s, i){
+    addLabel(stripInk, 50, i === 1 ? 700 : 400, sugX[i], 57, s);
+  });
+  bevels += "M" + (121 + 307) + " 22h3v66h-3zM" + (121 + 307 + 345) + " 22h3v66h-3z";
+  var rows = LAYOUTS.english, rowY = [125, 286, 447, 608];
+  rows.forEach(function(row, ri){
+    var total = row.reduce(function(s, k){ return s + (k.w || 10); }, 0);
+    var x = 0, cy = rowY[ri] + 69;
+    row.forEach(function(key){
+      var slot = 1080 * (key.w || 10) / total, cx = x + slot / 2;
+      x += slot;
+      if(key.spacer) return;
+      var isEnter = key.t === "enter";
+      var bg = isEnter ? c.accent : painted["english:" + ri + ":" + key.t];
+      var ink = isEnter
+        ? (((parseInt(c.accent.slice(1), 16) >> 16) * .299 +
+            ((parseInt(c.accent.slice(1), 16) >> 8) & 255) * .587 +
+            (parseInt(c.accent.slice(1), 16) & 255) * .114) >= 210 ? "#444444" : "#ffffff")
+        : inkOn(bg);
+      var bottom = ri === 3, cls = key.cls || "";
+      var fixedW = {sym:149, space:419, enter:151}[cls.split(" ")[0]];
+      var fx, fy, fw, fh, frx, fry;
+      if(style === "rounded" && !bottom && cls.indexOf("wide") >= 0){
+        addFill(bg, rr(cx - 71, cy - 71, 142, 142, 71, 71));
+      } else if(style === "mechanical"){
+        fh = bottom ? 128 : 129; fy = cy - fh / 2;
+        if(bottom && fixedW){ fw = fixedW; fx = cx - fw / 2; }
+        else { fx = x - slot + 7; fw = slot - 14; }
+        shadows += rr(fx + 4, fy + 4, fw, fh, 13, 13);
+        addFill(bg, rr(fx, fy, fw, fh, 13, 13), c.border);
+      } else if((style === "flat" || style === "rounded") && bottom && fixedW){
+        fh = cls.indexOf("sym") >= 0 ? 101 : 103; fy = cy - fh / 2;
+        fw = fixedW; fx = cx - fw / 2;
+        addFill(bg, rr(fx, fy, fw, fh, fh / 2, fh / 2));
+      } else if(style === "rounded"){
+        fh = 142; fy = cy - fh / 2; fx = x - slot + 7; fw = slot - 14;
+        addFill(bg, rr(fx, fy, fw, fh, fw * .428, fh * .322));
+      } else {
+        fh = 138; fy = rowY[ri]; fx = x - slot + 6; fw = slot - 12;
+        addFill(bg, rr(fx, fy, fw, fh, 14, 14));
+        if(style === "bordered") bevels += "M" + n(fx) + " " + n(fy + fh - 3) +
+          "h" + n(fw) + "v3h" + n(-fw) + "z";
+      }
+      if(ICONS[key.t]){
+        var vb = /viewBox="([^"]+)"/.exec(ICONS[key.t])[1];
+        var inner = ICONS[key.t].replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
+        icons += '<svg x="' + n(cx - 33) + '" y="' + n(cy - 33) + '" width="66" height="66" viewBox="' +
+          vb + '" fill="' + ink + '" color="' + ink + '">' + inner + "</svg>";
+      } else if(cls.indexOf("space") >= 0){
+        addLabel(ink, 47, 400, cx, cy + 2, key.t);
+      } else if(key.f){
+        addLabel(ink, 46, 400, cx, cy + 2, key.t);
+      } else {
+        addLabel(ink, 75, 400, cx, cy + 3, key.t);
+      }
+    });
+  });
+  var out = '<svg viewBox="0 0 1080 777" aria-hidden="true" focusable="false">';
+  if(shadows) out += '<path fill="' + c.shadow + '" d="' + shadows + '"/>';
+  fillOrder.forEach(function(k){
+    var f = fills[k];
+    out += '<path fill="' + f.fill + '"' +
+      (f.stroke ? ' stroke="' + f.stroke + '" stroke-width="3"' : "") +
+      ' d="' + f.d + '"/>';
+  });
+  if(bevels) out += '<path fill="rgba(0,0,0,.16)" d="' + bevels + '"/>';
+  labelOrder.forEach(function(k){
+    var l = labels[k];
+    out += '<text fill="' + l.fill + '" font-size="' + l.size + '" font-weight="' + l.weight +
+      '" text-anchor="middle" dominant-baseline="central">' + l.s + "</text>";
+  });
+  out += icons + "</svg>";
+  p._miniSvg = out;
+  return out;
+}
+
 /* ---------------- presets ---------------- */
 var activePresetIdx = 0, presetFilter = "all", presetFamily = "all", presetsExpanded = false;
 function presetFamilyOf(p){ var c=p.colors.board, n=parseInt(c.slice(1),16), r=(n>>16)&255,g=(n>>8)&255,b=n&255, mx=Math.max(r,g,b),mn=Math.min(r,g,b); if(mx-mn<28) return "neutral"; var h=hexHue(c); if(h>=70&&h<170) return "green"; if(h>=285&&h<345) return "pink"; if(h<70||h>=345) return "warm"; return "cool"; }
@@ -1930,10 +2056,9 @@ function renderPresets(animateCards){
     b.innerHTML =
       '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>' +
       '<span class="pname"></span><span class="ptag">' + styleName(p.style) + '</span>' +
-      '<span class="mini-kb" style="background:' + c.board + '">' +
-      [0,1,2].map(function(r){ return '<span class="mr">' + [0,1,2,3,4].map(function(i){
-        var col = (r===2&&i===4) ? c.accent : ((i+r)%3===0 ? c.func : c.key);
-        return '<i style="background:' + col + '"></i>'; }).join("") + '</span>'; }).join("") + '</span>';
+      '<span class="mini-kb" style="background:' + (p.gradient
+        ? "linear-gradient(" + p.angle + "deg," + c.board + "," + c.board2 + ")" : c.board) +
+      '">' + miniKbSvg(p) + '</span>';
     b.querySelector(".pname").textContent = displayPresetName(p);
     b.addEventListener("click", function(){
       snapshot();
