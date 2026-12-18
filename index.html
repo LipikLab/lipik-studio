@@ -1014,7 +1014,9 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
 @keyframes wm-swirl{0%{opacity:0;transform:translateY(.27em) rotate(-14deg) scale(.6);filter:blur(4px)}
   55%{opacity:1;transform:translateY(-.07em) rotate(4deg) scale(1.07);filter:none}
   100%{opacity:1;transform:none}}
+header h1 .wm-stu.wm-allura{color:#075c2e}
 :root[data-theme="dark"] header h1 .wm-stu{color:#159a4c}
+:root[data-theme="dark"] header h1 .wm-stu.wm-allura{color:#128a46}
 @media(prefers-reduced-motion:reduce){header h1 .wm-l,header h1 .wm-s{animation:none}
   header h1 .wm-stu{transition:none}}
 </style>
@@ -1023,7 +1025,7 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
 <div class="wrap">
   <header class="rise">
     <div class="titles">
-      <h1 aria-label="Lipik Studio"><span class="wm-lipik" aria-hidden="true"><span class="wm-l" style="animation-delay:0.00s">L</span><span class="wm-l" style="animation-delay:0.04s">i</span><span class="wm-l" style="animation-delay:0.08s">p</span><span class="wm-l" style="animation-delay:0.12s">i</span><span class="wm-l" style="animation-delay:0.16s">k</span></span><span class="wm-slot" id="wmSlot" aria-hidden="true"><span class="wm-stu" style="font-family:Allura,cursive;font-size:1.28em;transform:translateY(.17em)"><span class="wm-s" style="animation-delay:0.27s">S</span><span class="wm-s" style="animation-delay:0.33s">t</span><span class="wm-s" style="animation-delay:0.39s">u</span><span class="wm-s" style="animation-delay:0.45s">d</span><span class="wm-s" style="animation-delay:0.51s">i</span><span class="wm-s" style="animation-delay:0.57s">o</span></span></span></h1><p class="header-sub" data-i18n="headerSub"></p>
+      <h1 aria-label="Lipik Studio"><span class="wm-lipik" aria-hidden="true"><span class="wm-l" style="animation-delay:0.00s">L</span><span class="wm-l" style="animation-delay:0.04s">i</span><span class="wm-l" style="animation-delay:0.08s">p</span><span class="wm-l" style="animation-delay:0.12s">i</span><span class="wm-l" style="animation-delay:0.16s">k</span></span><span class="wm-slot" id="wmSlot" aria-hidden="true"><span class="wm-stu wm-allura" style="font-family:Allura,cursive;font-size:1.28em;transform:translateY(.17em)"><span class="wm-s" style="animation-delay:0.27s">S</span><span class="wm-s" style="animation-delay:0.33s">t</span><span class="wm-s" style="animation-delay:0.39s">u</span><span class="wm-s" style="animation-delay:0.45s">d</span><span class="wm-s" style="animation-delay:0.51s">i</span><span class="wm-s" style="animation-delay:0.57s">o</span></span></span></h1><p class="header-sub" data-i18n="headerSub"></p>
     </div>
     <div class="header-actions">
       <div class="seg lang-seg" id="langSeg" role="group" aria-label="ভাষা বাছুন">
@@ -4043,13 +4045,13 @@ restoringDraft = false;
     {fam:'"Atma",sans-serif',size:'.98em',weight:'600',dy:'.07em'},
     {fam:'"Poppins",sans-serif',size:'.95em',weight:'600',dy:'.02em'},
     {fam:'"Press Start 2P",monospace',size:'.63em',weight:'400',dy:'-.08em'},
-    {fam:'"Allura",cursive',size:'1.28em',weight:'400',dy:'.17em'}
+    {fam:'"Allura",cursive',size:'1.28em',weight:'400',dy:'.17em',cls:' wm-allura'}
   ];
   function swap(f){
     var old=slot.querySelector('.wm-stu');
     if(!old) return;
     var nu=document.createElement('span');
-    nu.className='wm-stu'; nu.textContent='Studio';
+    nu.className='wm-stu'+(f.cls||''); nu.textContent='Studio';
     nu.style.fontFamily=f.fam; nu.style.fontSize=f.size; nu.style.fontWeight=f.weight;
     nu.style.transform='translateY(calc(115% + '+f.dy+'))'; nu.style.opacity='0';
     slot.appendChild(nu);
