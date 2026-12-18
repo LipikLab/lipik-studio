@@ -1014,11 +1014,28 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
 @keyframes wm-swirl{0%{opacity:0;transform:translateY(.27em) rotate(-14deg) scale(.6);filter:blur(4px)}
   55%{opacity:1;transform:translateY(-.07em) rotate(4deg) scale(1.07);filter:none}
   100%{opacity:1;transform:none}}
-header h1 .wm-stu.wm-allura{color:#0aa64f}
 :root[data-theme="dark"] header h1 .wm-stu{color:#159a4c}
-:root[data-theme="dark"] header h1 .wm-stu.wm-allura{color:#25c86a}
 @media(prefers-reduced-motion:reduce){header h1 .wm-l,header h1 .wm-s{animation:none}
   header h1 .wm-stu{transition:none}}
+</style>
+<style>
+/* Board switching 2026-12-18: whole board crossfades/slides as one
+   piece inside a fixed-height slot — no row stagger, no layout shift */
+#keys{height:57.502cqw;position:relative}
+.kb .inner{transition:opacity .16s cubic-bezier(.22,1,.36,1),transform .16s cubic-bezier(.22,1,.36,1);will-change:opacity,transform}
+.kb .inner.board-out{opacity:0;transform:translateX(-1.6cqw) scale(.996)}
+.kb .inner.board-in{animation:boardIn .3s cubic-bezier(.22,1,.36,1) both}
+@keyframes boardIn{from{opacity:0;transform:translateX(1.6cqw) scale(.996)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.kb .inner{transition:none}.kb .inner.board-in{animation:none}}
+/* Numpad (app layout): numeric keys key-face, side/bottom function */
+.kb .krow.numpad .key{font-size:calc(6.8cqw * var(--kb-font-scale,1))}
+.kb .krow.numpad .key.func{font-size:calc(4.6cqw * var(--kb-font-scale,1))}
+.kb .krow.numpad .key.enter{background:var(--enterbg,var(--accentbg));color:var(--enter-ink,#fff)}
+.kb .krow.numpad .key.sym{font-size:calc(3.4cqw * var(--kb-font-scale,1));white-space:nowrap}
+.kb.style-mechanical .krow.numpad .key.enter{background:var(--enterbg,var(--accentbg))}
+.kb.style-flat .krow.numpad .key.func,.kb.style-rounded .krow.numpad .key.func{background:var(--funcbg)}
+.kb.style-flat .krow.numpad .key.enter,.kb.style-rounded .krow.numpad .key.enter{background:var(--enterbg,var(--accentbg));border-radius:1.27cqw;height:12.778cqw}
+.kb.style-rounded .krow.numpad .key{border-radius:42.8% / 32.2%}
 </style>
 </head>
 <body>
@@ -1687,7 +1704,7 @@ function symbolRows(){
     [K("@"),K("#"),K(bn ? "৳" : "$"),K("_","%"),K("&"),K("-","–"),K("+","±"),K("(","⁽"),K(")","⁾"),K("/")],
     [F("= \\ <","moreSymbols",15,"wide"),K("*","†"),K("\""),K("'"),K(":"),K(";"),K("!"),K("?"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
     [F(bn ? "কখগ" : "ABC","letters",1.49,"sym wide"),F(",","char",0.92,"comma"),
-     {t:"numpad",f:true,a:"noop",w:0.92,cls:"globe"},
+     {t:"numpad",f:true,a:"numpad",w:0.92,cls:"globe"},
      {t:(BOARD_META[prevBoard]||BOARD_META.bangla).space,a:"space",w:4.19,cls:"space"},
      F(".","char",0.92,"period"),
      {t:"enter",f:true,a:"enter",w:1.51,cls:"enter wide"}]
@@ -1700,6 +1717,21 @@ function moreSymbolRows(){
     [K("£"),K("€"),K("$"),K("^"),K("°"),K("="),K("{"),K("}"),K("\\"),K("©")],
     [F(bn ? "?১২৩" : "?123","symbols",15,"wide"),K("®"),K("™"),K("%"),K("["),K("]"),K("<"),K(">"),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
     symbolRows()[3]
+  ];
+}
+
+function numpadRows(){
+  var bn = prevBoard !== "english";
+  var d = function(n){ return bn ? "১২৩৪৫৬৭৮৯০"[n-1] : String(n % 10); };
+  var N = function(n){ return {t:d(n), w:23.33, cls:"numeric"}; };
+  var S = function(t,a){ return F(t,a||"char",15,"wide"); };
+  return [
+    [S("+"),N(1),N(2),N(3),S("%")],
+    [S("-"),N(4),N(5),N(6),F("\u2423","space",15,"wide")],
+    [S("*"),N(7),N(8),N(9),{t:"back",f:true,a:"back",w:15,cls:"wide"}],
+    [F(bn ? "কখগ" : "ABC","letters",15,"wide"),F(",","char",11.6),F(bn ? "?১২৩" : "?123","symbols",11.6,"sym"),
+     {t:d(10),w:23.33,cls:"numeric"},F("=","char",11.6),F(".","char",11.6),
+     {t:"enter",f:true,a:"enter",w:15,cls:"enter wide"}]
   ];
 }
 
@@ -2198,7 +2230,7 @@ function applyVars(){
   if(fStack) kb.style.setProperty("--kb-font", fStack);
   else kb.style.removeProperty("--kb-font");
   kb.className = "kb style-" + state.style + (state.snowCap ? " snow-cap" : "") + (paintMode ? " painting" : "") +
-    ((state.numberRow && board !== "symbols" && board !== "moreSymbols") ? " numrow" : "") +
+    ((state.numberRow && board !== "symbols" && board !== "moreSymbols" && board !== "numpad") ? " numrow" : "") +
     (state.textExplicit ? " text-explicit" : "");
   var patEl = $("patternLayer"), patStyle = patternLayerStyle(clonePattern(state.pattern));
   if(patEl){
@@ -2213,8 +2245,8 @@ function keyId(rowIdx, key){ return board + ":" + rowIdx + ":" + key.t; }
 
 function renderKeys(animateRows){
   keysEl.innerHTML = "";
-  var rows = board === "symbols" ? symbolRows() : board === "moreSymbols" ? moreSymbolRows() : LAYOUTS[board];
-  var numOn = !!state.numberRow && board !== "symbols" && board !== "moreSymbols";
+  var rows = board === "symbols" ? symbolRows() : board === "moreSymbols" ? moreSymbolRows() : board === "numpad" ? numpadRows() : LAYOUTS[board];
+  var numOn = !!state.numberRow && board !== "symbols" && board !== "moreSymbols" && board !== "numpad";
   if(numOn){
     var bnDigits = board === "bangla";
     var numRow = "1234567890".split("").map(function(d, i){
@@ -2225,7 +2257,7 @@ function renderKeys(animateRows){
   rows.forEach(function(row, riRaw){
     var ri = riRaw - (numOn ? 1 : 0);
     var rowEl = document.createElement("div");
-    rowEl.className = "krow" + (riRaw === rows.length - 1 ? " bottom" : "");
+    rowEl.className = "krow" + (board === "numpad" ? " numpad" : (riRaw === rows.length - 1 ? " bottom" : ""));
     rowEl.style.gridTemplateColumns = row.map(function(k){ return (k.w||10) + "fr"; }).join(" ");
     if(animateRows && !prefersReduced()){
       rowEl.classList.add("row-in");
@@ -2341,8 +2373,9 @@ function onKey(key, kid){
     var next = order[(order.indexOf(board) + 1) % order.length];
     setBoard(next); return;
   }
-  else if(a === "symbols"){ if(board !== "moreSymbols") prevBoard = board; setBoard("symbols"); return; }
+  else if(a === "symbols"){ if(board !== "moreSymbols" && board !== "numpad") prevBoard = board; setBoard("symbols"); return; }
   else if(a === "moreSymbols"){ setBoard("moreSymbols"); return; }
+  else if(a === "numpad"){ setBoard("numpad"); return; }
   else if(a === "letters"){ setBoard(prevBoard); return; }
   else if(a === "noop"){ return; }
   else {
@@ -2358,9 +2391,23 @@ function onKey(key, kid){
   }
 }
 
+var boardSwapTimer = null;
 function setBoard(b){
-  board = b; shifted = false;
-  renderKeys(true);
+  if(b === board) return;
+  shifted = false;
+  var inner = kb.querySelector(".inner");
+  if(prefersReduced() || !inner){ board = b; renderKeys(); return; }
+  if(boardSwapTimer) clearTimeout(boardSwapTimer);
+  inner.classList.remove("board-in");
+  inner.classList.add("board-out");
+  boardSwapTimer = setTimeout(function(){
+    board = b;
+    renderKeys();
+    inner.classList.remove("board-out");
+    void inner.offsetWidth;
+    inner.classList.add("board-in");
+    boardSwapTimer = setTimeout(function(){ inner.classList.remove("board-in"); }, 320);
+  }, 150);
 }
 
 
