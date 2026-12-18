@@ -828,6 +828,10 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .name-reset-row .current-name b{font-size:15px;line-height:1.15}
 .name-reset-row .btn{min-height:36px;padding:7px 16px;font-size:14px;border-radius:12px;gap:6px}
 .name-reset-row .btn svg{width:16px;height:16px}
+/* Preview height 250px at 390px wide (user 2026-12-18): scale the
+   whole board to 93.41% width so every proportion stays exact
+   (372px -> 347.5px wide, 267.6px -> 250px tall) */
+.kb-wrap{width:93.41%;margin:0 auto}
 /* preset thumbnail = the real board scaled down: exact 1080x777
    geometry (strip 110 + 4 rows pitch 161 + padding), painted-mix
    colours, style-true key shapes. Card height 100px at 390px wide:
