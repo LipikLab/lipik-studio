@@ -5,8 +5,11 @@ background photo, spacebar photo,
 special-key colours (spacebar / Enter / ?123), letter font picker, day/night variants — and sharing them as `.lipiktheme`
 files.
 
-- `index.html` — the whole page, one self-contained file, no build step.
-  Drop it on GitHub Pages (or any static host) as-is.
+- `index.html` — the whole page, one self-contained file, published minified.
+  The readable source is kept locally (not published) at
+  `~/workspace/lipik-studio-source/index.src.html`; edit that, then run
+  `node build.mjs` there to regenerate this `index.html`. Do not edit the
+  minified file directly.
 - `THEME-FORMAT.md` — the `.lipiktheme` format contract. The app importer
   must implement it identically (WYSIWYG).
 
