@@ -1113,7 +1113,7 @@ header .header-actions{top:20px;right:2px}
 body.boishakh-test{--accent:#c1272d;--accent2:#e07a1f;--accent-line:rgba(193,39,45,.55);
   --glow-a:rgba(244,162,33,.28);--glow-b:rgba(193,39,45,.16);--glow-c:rgba(23,185,106,.14);
   --focus-ring:0 0 0 4px rgba(193,39,45,.18)}
-body.boishakh-test header{position:relative;margin-bottom:10px}
+body.boishakh-test header{position:relative;margin-bottom:7px}
 body.boishakh-test header .titles{position:relative;z-index:2}
 body.boishakh-test header .header-actions{z-index:4}
 .boishakh-doodle{position:absolute;inset:-14px -10px auto -10px;height:118px;pointer-events:none;z-index:1;overflow:hidden;border-radius:0 0 28px 28px}
@@ -1122,9 +1122,10 @@ body.boishakh-test header .header-actions{z-index:4}
   box-shadow:0 0 0 10px rgba(244,162,33,.16),0 0 44px rgba(244,42,65,.35);animation:boishakh-sun 5s ease-in-out infinite}
 @keyframes boishakh-sun{50%{transform:scale(1.045)}}
 .boishakh-doodle svg{position:absolute;inset:0;width:100%;height:100%}
-.boishakh-greeting{display:inline-flex;align-items:center;gap:7px;margin-top:7px;padding:5px 12px;border-radius:999px;
-  background:linear-gradient(90deg,rgba(193,39,45,.12),rgba(244,162,33,.16),rgba(23,185,106,.12));
-  border:1px solid rgba(193,39,45,.28);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.boishakh-greeting{position:relative;z-index:3;display:inline-flex;align-items:center;gap:7px;margin-top:11px;padding:5px 12px;border-radius:999px;
+  background:#fff8ec;box-shadow:0 2px 10px rgba(122,31,31,.14);
+  border:1px solid rgba(193,39,45,.4);color:#7a1f1f;font-size:12.5px;font-weight:700;letter-spacing:.02em}
+:root[data-theme="dark"] .boishakh-greeting{background:#33161a;color:#ffd9a8;border-color:rgba(244,162,33,.45)}
 .boishakh-greeting i{width:7px;height:7px;border-radius:50%;background:#f42a41;box-shadow:0 0 0 3px rgba(244,42,65,.18)}
 body.boishakh-test .cat-head .cat-num{background:linear-gradient(145deg,#f42a41,#e07a1f);color:#fff}
 @media(prefers-reduced-motion:reduce){.boishakh-doodle .sun{animation:none}}
