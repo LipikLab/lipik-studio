@@ -587,6 +587,24 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb .krow.bottom .key.enter:active{background:var(--enter-pressed,var(--accent-pressed))}
   .kb .krow.bottom .key.sym:active{background:var(--sym-pressed,var(--func-pressed))}
   .kb .key.space.has-space-img{background-repeat:no-repeat}
+  /* Number row ON: rows compress inside the same fixed board height
+     (preview never resizes; 5 rows fit the 4-row area) */
+  .kb.numrow .krow{height:10.147cqw; margin-bottom:1.691cqw}
+  .kb.numrow .krow:last-child{margin-bottom:0}
+  .kb.numrow .key{height:10.147cqw}
+  .kb.numrow.style-rounded .key{height:10.447cqw}
+  .kb.numrow.style-rounded .krow:not(.bottom) .key.wide::before{height:10.447cqw}
+  .kb.numrow.style-mechanical .key{height:9.462cqw}
+  .kb.numrow.style-mechanical .krow.bottom .key{height:9.410cqw}
+  .kb.numrow.style-flat .krow.bottom .key.sym,
+  .kb.numrow.style-rounded .krow.bottom .key.sym{height:7.424cqw}
+  .kb.numrow.style-flat .krow.bottom .key.space,
+  .kb.numrow.style-flat .krow.bottom .key.enter,
+  .kb.numrow.style-rounded .krow.bottom .key.space,
+  .kb.numrow.style-rounded .krow.bottom .key.enter{height:7.575cqw}
+  .kb.numrow.style-bordered .krow.bottom .key.sym,
+  .kb.numrow.style-bordered .krow.bottom .key.space,
+  .kb.numrow.style-bordered .krow.bottom .key.enter{height:10.147cqw}
   .special-clear{flex:none}
   .kb.style-mechanical .key:active svg{transform:translate(-.528cqw,-.528cqw)}
   .kb.style-mechanical .key .hint{top:.6cqw; right:.52cqw}
@@ -2074,6 +2092,7 @@ function applyVars(){
   if(fStack) kb.style.setProperty("--kb-font", fStack);
   else kb.style.removeProperty("--kb-font");
   kb.className = "kb style-" + state.style + (state.snowCap ? " snow-cap" : "") + (paintMode ? " painting" : "") +
+    ((state.numberRow && board !== "symbols" && board !== "moreSymbols") ? " numrow" : "") +
     (state.textExplicit ? " text-explicit" : "");
   var patEl = $("patternLayer"), patStyle = patternLayerStyle(clonePattern(state.pattern));
   if(patEl){
