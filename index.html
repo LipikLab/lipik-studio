@@ -201,11 +201,12 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .font-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
   @media(max-width:560px){.font-grid{grid-template-columns:repeat(2,1fr)}}
   .font-card{border:1px solid var(--line);background:var(--panel2);border-radius:14px;
-    padding:10px 8px 8px;text-align:center;color:var(--ink);min-height:64px;
+    padding:8px 8px 7px;text-align:center;color:var(--ink);min-height:64px;
     transition:border-color .25s var(--ease),box-shadow .25s var(--ease),transform .15s var(--spring)}
   .font-card:active{transform:scale(.97)}
   .font-card[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-line)}
-  .font-card .fsample{display:block;font-size:21px;line-height:1.35;white-space:nowrap;overflow:hidden}
+  .font-card .fsample{display:block;font-size:19px;line-height:1.25;white-space:nowrap;overflow:hidden}
+  .font-card .fsample-en{display:block;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;letter-spacing:.04em}
   .font-card .fname{display:block;font-size:11.5px;font-weight:600;color:var(--ink2);margin-top:3px}
   @keyframes blink{50%{opacity:0}}
 
@@ -804,9 +805,6 @@ header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;marg
 header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height:1.45}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
-.typing-line{min-height:34px;display:flex;align-items:center;padding:4px 12px;margin-bottom:6px;border-radius:12px;background:var(--panel2);border:1px solid var(--line);font-size:16px;overflow:hidden;white-space:nowrap}
-.typing-line .ph{color:var(--ink3);font-size:13px}
-.typing-line .caret{width:2px;height:18px;background:#16a34a;margin-left:2px;animation:blink 1.1s steps(1) infinite;flex:none}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
 .name-reset-row .dl-btn{opacity:1;background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
 /* preset thumbnail = the real board scaled down: exact 1080x777
@@ -885,7 +883,7 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
   <div class="layout">
     <div class="preview-col">
       <div class="preview-card sticky-part">
-        <div class="typing-line" id="typingLine"><span class="ph" id="typingPh">Tap the keys to try your theme</span><span id="typedText"></span><span class="caret"></span></div><div class="kb-wrap"><div class="kb style-mechanical" id="kb">
+        <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
           <div class="bgimg" id="bgimg"></div><div class="pattern-layer" id="patternLayer" aria-hidden="true"></div>
           <div class="inner">
             <div class="strip" id="strip"></div>
@@ -2073,10 +2071,6 @@ function renderKeys(animateRows){
   if(animateRows && !prefersReduced()){
     stripEl.classList.remove("row-in"); void stripEl.offsetWidth; stripEl.classList.add("row-in");
   }
-  Array.prototype.forEach.call(stripEl.children, function(el){
-    if(el.classList.contains("strip-expand")) return;
-    el.addEventListener("click", function(){ typedText += (typedText && !typedText.endsWith(" ") ? " " : "") + el.textContent + " "; syncTyping(); });
-  });
   applyVars();
 }
 
@@ -2098,9 +2092,7 @@ function onKey(key, kid){
     return;
   }
   var a = key.a;
-  if(a === "back"){ typedText = Array.from(typedText).slice(0,-1).join(""); syncTyping(); return; }
-  if(a === "space"){ typedText += " "; syncTyping(); return; }
-  if(a === "enter"){ typedText += " ⏎ "; syncTyping(); return; }
+  if(a === "back" || a === "space" || a === "enter"){ return; }
   else if(a === "shift"){ shifted = !shifted; renderKeys(); return; }
   else if(a === "globe"){
     var order = ["english","bangla","phonetic"];
@@ -2120,15 +2112,8 @@ function onKey(key, kid){
       if(found) ch = found;
     }
     else if(shifted && ch.length === 1) ch = ch.toUpperCase();
-    typedText += ch; syncTyping();
     if(shifted){ shifted = false; renderKeys(); }
   }
-}
-var typedText = "";
-function syncTyping(){
-  var el = $("typedText"); if(!el) return;
-  el.textContent = typedText.slice(-42);
-  $("typingPh").style.display = typedText ? "none" : "";
 }
 
 function setBoard(b){
@@ -3301,13 +3286,18 @@ function renderFontPicker(){
     b.setAttribute("aria-pressed", (state.font || "default") === f.id ? "true" : "false");
     var sample = document.createElement("span");
     sample.className = "fsample";
-    sample.textContent = f.enOnly ? "a b c d" : "অ আ ক খ";
-    if(f.stack) sample.style.fontFamily = f.stack;
+    sample.textContent = "অ আ ক খ";
+    if(f.stack && !f.enOnly) sample.style.fontFamily = f.stack;
+    if(f.enOnly) sample.style.opacity = ".45";
+    var sampleEn = document.createElement("span");
+    sampleEn.className = "fsample-en";
+    sampleEn.textContent = "a b c d";
+    if(f.stack) sampleEn.style.fontFamily = f.stack;
     var name = document.createElement("span");
     name.className = "fname";
     name.textContent = f.id === "default" ? t("fontDefault")
       : f.name + (f.enOnly ? " · " + t("fontEnglishOnly") : "");
-    b.appendChild(sample); b.appendChild(name);
+    b.appendChild(sample); b.appendChild(sampleEn); b.appendChild(name);
     b.addEventListener("click", function(){
       if((state.font || "default") === f.id) return;
       snapshot(); state.font = f.id;
