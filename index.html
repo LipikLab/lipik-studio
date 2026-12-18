@@ -17,19 +17,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
-/* special-day occasion: ordering + subtle doodle only, no banner box */
-
-/* Google-Doodle style header transform on special days */
-body.occasion-on header{position:relative}
-body.occasion-on .header-sub{position:relative;display:inline-block}
-body.occasion-on .header-sub::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;
-  background:linear-gradient(90deg,transparent,var(--occ,#0e9f5a),transparent);background-size:200% 100%;
-  animation:occ-shine 3.2s ease-in-out infinite}
-@keyframes occ-shine{0%{background-position:120% 0}100%{background-position:-80% 0}}
-.occ-mote{position:absolute;border-radius:50%;background:var(--occ,#0e9f5a);opacity:0;pointer-events:none;
-  animation:occ-float 4.5s ease-in-out infinite}
-@keyframes occ-float{0%{transform:translateY(6px) scale(.7);opacity:0}35%{opacity:.75}70%{opacity:.5}100%{transform:translateY(-14px) scale(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){.occ-mote,body.occasion-on .header-sub::after{animation:none}}
+/* special days: preset card ordering only — no banner/particles/glow decoration */
 </style>
 <style>
   :root{
@@ -913,6 +901,14 @@ header .header-sub{flex:1 1 0;min-width:0;margin:0;padding-left:13px;border-left
 header{position:relative;padding-top:40px}
 header .header-actions{position:absolute;top:0;right:2px;margin:0;flex-wrap:nowrap;z-index:3}
 @media(min-width:700px){header{padding-top:44px}}
+/* Tagline one line (user 2026-12-18) */
+header .header-sub{white-space:nowrap;text-wrap:nowrap}
+@media(max-width:560px){
+  header h1{font-size:clamp(27px,7.4vw,34px)}
+  header .titles{gap:8px}
+  header .header-sub{padding-left:9px;font-size:clamp(10px,2.85vw,12px);letter-spacing:-.01em}
+  header h1 .wm-slot{width:3.55em !important}
+}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
@@ -1156,10 +1152,6 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
         </div>
       </div>
 
-      <div class="borno-actions shuffle-row">
-        <button class="btn primary" id="shuffleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span data-i18n="shuffle">Shuffle</span></button>
-        <button class="btn primary shade" id="shadeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4h2"/></svg><span data-i18n="newShade">New shade</span></button>
-      </div>
 
       <section class="panel" id="step-mythemes">
         <div class="panel-head my-head"><h2><span data-i18n="myThemesH">My themes</span></h2><button class="btn primary" id="saveThemeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span data-i18n="saveTheme">Save this theme</span></button></div>
@@ -2983,19 +2975,6 @@ function occasionOrder(){
   });
   return front.concat(idx.filter(function(i){return front.indexOf(i)<0;}));
 }
-function renderOccasion(){
-  if(!OCCASION){ document.body.classList.remove("occasion-on"); return; }
-  document.body.classList.add("occasion-on");
-  document.body.style.setProperty("--occ",OCCASION.accent);
-  var header=document.querySelector("header");
-  if(header && !header.querySelector(".occ-mote")){
-    [[8,6,5],[46,2,4],[72,10,6],[88,4,4],[30,52,4],[64,56,5]].forEach(function(m,i){
-      var s=document.createElement("span"); s.className="occ-mote";
-      s.style.left=m[0]+"%"; s.style.top=m[1]+"px"; s.style.width=m[2]+"px"; s.style.height=m[2]+"px";
-      s.style.animationDelay=(i*0.7)+"s"; header.appendChild(s);
-    });
-  }
-}
 function renderPresets(animateCards){
   var grid = $("presetGrid");
   /* cards only depend on filter + language: on preset apply just move
@@ -3531,35 +3510,6 @@ function hsl(h,s,l){
   var to=function(x){ return Math.round(x*255).toString(16).padStart(2,"0"); };
   return "#" + to(f(0)) + to(f(8)) + to(f(4));
 }
-$("shuffleBtn").addEventListener("click", function(){
-  snapshot(); var preShuffle = clone(state.colors);
-  var h = Math.floor(Math.random()*360);
-  var dark = Math.random() < 0.5;
-  var accentH = (h + 40 + Math.floor(Math.random()*80)) % 360;
-  if(dark){
-    state.colors = {
-      board:hsl(h,38,13), board2:hsl((h+24)%360,42,9),
-      key:hsl(h,20,20), func:hsl(h,30,16),
-      text:hsl(h,30,93), hint:hsl(h,18,62),
-      accent:hsl(accentH,78,58), shadow:hsl(accentH,70,34), border:hsl(h,30,6)
-    };
-  } else {
-    state.colors = {
-      board:hsl(h,62,88), board2:hsl((h+30)%360,58,80),
-      key:hsl(h,45,97), func:hsl(h,48,89),
-      text:hsl(h,32,16), hint:hsl(h,20,46),
-      accent:hsl(accentH,74,46), shadow:hsl(accentH,62,60), border:hsl(h,28,30)
-    };
-  }
-  Object.keys(lockedColors).forEach(function(k){ if(lockedColors[k]) state.colors[k] = preShuffle[k]; });
-  if(!lockedColors.text) state.textExplicit = false;
-  if(!lockedColors.hint) state.hintExplicit = false;
-  state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
-  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; state.labelPainted = {}; state.special = emptySpecial(); state.pattern = null; state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); state.name = t("shuffleTheme");
-  activePresetIdx = null;
-  clearActivePresetCard();
-  morphApply(function(){ syncAll(); renderKeys(); });
-});
 
 function rotateHue(hex, deg){
   var n=parseInt(hex.slice(1),16), r=(n>>16)/255, g=((n>>8)&255)/255, b=(n&255)/255;
@@ -3568,21 +3518,6 @@ function rotateHue(hex, deg){
     h=mx===r?((g-b)/d+(g<b?6:0)):mx===g?(b-r)/d+2:(r-g)/d+4; h*=60; }
   return hsl((h+deg+360)%360, sat*100, l*100);
 }
-$("shadeBtn").addEventListener("click", function(){
-  snapshot();
-  var deg = 25 + Math.floor(Math.random()*70);
-  Object.keys(state.colors).forEach(function(k){ if(!lockedColors[k]) state.colors[k]=rotateHue(state.colors[k],deg); });
-  ["space","enter","symbols"].forEach(function(k){
-    if(state.special && state.special[k]) state.special[k] = rotateHue(state.special[k], deg);
-  });
-  if(state.pattern) state.pattern = { kind:state.pattern.kind,
-    color:rotateHue(state.pattern.color, deg), opacity:state.pattern.opacity };
-  state.mixPalette = null; state.mixAccentChance = null;
-  state.mixSeed = "shade"+Date.now(); state.handPainted = {}; refreshAutoMix();
-  activePresetIdx = null;
-  clearActivePresetCard();
-  morphApply(function(){ syncAll(); renderKeys(); });
-});
 $("resetBtn").addEventListener("click", function(){
   snapshot();
   var p = PRESETS[0];
@@ -4094,7 +4029,6 @@ function applyLanguage(next, animate){
   /* a preset/generated theme name follows the language; a name the user
      typed themselves is their own text and stays untouched */
   state.name = displayThemeName(state.name);
-  renderOccasion();
   renderColorRows();
   syncAll();
   if(animate && !prefersReduced() && document.querySelector(".wrap").animate){
@@ -4199,12 +4133,6 @@ $("renameBtn").addEventListener("click", function(){
   if(name === null) return;
   name = name.trim().slice(0,40); if(!name) return;
   snapshot(); state.name = name; syncAll();
-});
-document.addEventListener("keydown", function(e){
-  if(e.code === "Space" && !e.repeat && window.innerWidth >= 960 &&
-     !/INPUT|TEXTAREA|BUTTON|SELECT/.test(document.activeElement.tagName)){
-    e.preventDefault(); $("shuffleBtn").click();
-  }
 });
 function importThemeText(text){
   var file = new File([text], "theme.lipiktheme", {type:"application/json"});
@@ -4421,7 +4349,7 @@ function restoreDraft(){
     {key:"cat4", num:"04", open:false, nodes:[panel("step-font")]},
     {key:"cat5", num:"05", open:false, nodes:[panel("step-mythemes"), panel("step-export")]}
   ];
-  var anchor = document.querySelector(".shuffle-row");
+  var anchor = document.querySelector(".preview-extra");
   cats.forEach(function(c){
     var wrap = document.createElement("div"); wrap.className = "cat";
     var head = document.createElement("button");
