@@ -902,19 +902,22 @@ header .header-actions{position:absolute;top:0;right:2px;margin:0;flex-wrap:nowr
 /* Preview height never changes (user 2026-12-18) */
 .kb{aspect-ratio:1080/777}
 /* Special-day cards: thin 2px bright multicolour running border
-   (demo approved by user 2026-12-18). Ring sits ON the card edge
-   (::before mask ring, no scale); glow reaches at most ~5px past
-   the edge, inside the grid gap — never over neighbours. */
+   (demo approved by user 2026-12-18). Ring hugs the OUTER card edge:
+   ::before inset:-2px cancels the card's 2px transparent border
+   (absolutely-positioned inset:0 is the padding edge, i.e. 2px inside),
+   radius 18px = card 16px + 2px. overflow:visible is required —
+   .preset overflow:hidden clips the ring to the padding edge.
+   Glow stays inside the 6px grid gap. */
 @property --occ-a{syntax:'<angle>';initial-value:0deg;inherits:false}
 @keyframes occ-run{to{--occ-a:360deg}}
-.preset.occasion-card{position:relative;z-index:1;
-  box-shadow:0 0 5px 0 rgba(255,149,0,.55),0 5px 9px -6px rgba(255,149,0,.5)}
-.preset.occasion-card::before{content:"";position:absolute;inset:0;
-  border-radius:inherit;padding:2px;pointer-events:none;z-index:3;
+.preset.occasion-card{position:relative;z-index:1;overflow:visible;
+  box-shadow:0 0 3px 0 rgba(255,149,0,.7),0 4px 7px -5px rgba(255,149,0,.6)}
+.preset.occasion-card::before{content:"";position:absolute;inset:-2px;
+  border-radius:18px;padding:2px;pointer-events:none;z-index:3;
   background:conic-gradient(from var(--occ-a),#fff200,#ff9500,#ff2e93,#00ffe0,#00c2ff,#b537f2,#fff200);
   -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
   -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
-  mask-composite:exclude;animation:occ-run 3.2s linear infinite}
+  mask-composite:exclude;filter:brightness(1.14) saturate(1.18);animation:occ-run 3.2s linear infinite}
 @media(prefers-reduced-motion:reduce){.preset.occasion-card::before{animation:none}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
