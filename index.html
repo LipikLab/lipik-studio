@@ -422,8 +422,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 
   /* controls */
   .style-seg{width:100%} .style-seg button{flex:1}
-  .preview-card .style-seg{margin-bottom:5px; padding:2px; border-radius:10px}
-  .preview-card .style-seg button{min-height:26px; padding:2px; font-size:12.5px; border-radius:8px}
+  .controls-col > .style-seg{margin-bottom:8px; padding:2px; border-radius:10px}
+  .controls-col > .style-seg button{min-height:26px; padding:2px; font-size:12.5px; border-radius:8px}
   .color-rows{display:grid; grid-template-columns:1fr; gap:2px}
   @media (min-width:640px){ .color-rows{grid-template-columns:1fr 1fr; column-gap:24px} }
   .color-row{display:flex; align-items:center; gap:11px; padding:11px 6px; border-bottom:1px solid var(--line); border-radius:12px; transition:background-color .3s var(--ease)}
@@ -923,12 +923,6 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
   <div class="layout">
     <div class="preview-col">
       <div class="preview-card sticky-part">
-        <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
-          <button data-style="flat" aria-pressed="false" data-i18n="flat">ফ্ল্যাট</button>
-          <button data-style="bordered" aria-pressed="false" data-i18n="bordered">বর্ডারড</button>
-          <button data-style="rounded" aria-pressed="false" data-i18n="rounded">রাউন্ডেড</button>
-          <button data-style="mechanical" aria-pressed="true" data-i18n="mechanical">মেকানিক্যাল</button>
-        </div>
         <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
           <div class="bgimg" id="bgimg"></div><div class="pattern-layer" id="patternLayer" aria-hidden="true"></div>
           <div class="inner">
@@ -945,6 +939,12 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
     </div>
 
     <div class="controls-col">
+      <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
+        <button data-style="flat" aria-pressed="false" data-i18n="flat">ফ্ল্যাট</button>
+        <button data-style="bordered" aria-pressed="false" data-i18n="bordered">বর্ডারড</button>
+        <button data-style="rounded" aria-pressed="false" data-i18n="rounded">রাউন্ডেড</button>
+        <button data-style="mechanical" aria-pressed="true" data-i18n="mechanical">মেকানিক্যাল</button>
+      </div>
       <div class="preview-card preview-extra">
         <div class="seg grow" id="variantSeg" role="group" aria-label="থিমের রূপ বাছুন" data-i18n-aria="variantAria">
           <button data-variant="day" aria-pressed="true" data-i18n="variantDay">দিনের রূপ</button>
@@ -1299,7 +1299,7 @@ var I18N = {
   harmonySub:"একসঙ্গে মানায় এমন রঙের সেট — পছন্দেরটায় ট্যাপ করলেই পুরো থিম বদলে যাবে।",
   harmonyNames:["মিলিয়ে","বিপরীত","ত্রয়ী","নরম"],
   harmonyAria:"{name} রঙের মিশেল প্রয়োগ করুন",
-  harmonyApplied:"{name} মিশেল বসানো হলো", harmonyNew:"নতুন মানানসই মিশেল দেখানো হলো",
+  harmonyApplied:"{name} মিশেল বসানো হলো",
   fontH:"অক্ষরের ফন্ট", fontSub:"কী-এর অক্ষরের ফন্ট বাছুন — থিমের সঙ্গেই যাবে।", fontDefault:"আগের মতো", fontEnglishOnly:"শুধু English",
   styleH:"কী-স্টাইল দেখুন",
   styleSub:"শুধু প্রিভিউতে দেখার জন্য — থিম ইমপোর্ট করলে অ্যাপের স্টাইল, কী-এর আকার বা কোনো সেটিং বদলাবে না।",
@@ -1379,7 +1379,7 @@ var I18N = {
   harmonySub:"Sets of colours that match — tap one and the whole theme changes.",
   harmonyNames:["Analogous","Complementary","Triad","Soft"],
   harmonyAria:"Apply the {name} colour mix",
-  harmonyApplied:"{name} mix applied", harmonyNew:"New matching mixes shown",
+  harmonyApplied:"{name} mix applied",
   fontH:"Letter font", fontSub:"Pick a font for the key letters — it travels with the theme.", fontDefault:"Default", fontEnglishOnly:"English only",
   styleH:"Preview key style",
   styleSub:"For preview only — importing a theme will not change the app's style, key shape or any setting.",
@@ -2243,7 +2243,6 @@ function renderHarmonies(animateCards){
 $("harmonyRefresh").addEventListener("click", function(){
   harmonySeed = Math.floor(Math.random()*360);
   renderHarmonies(true);
-  toast(t("harmonyNew"));
 });
 document.addEventListener("keydown", function(e){
   if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z" &&
