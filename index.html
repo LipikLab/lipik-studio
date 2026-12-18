@@ -17,20 +17,10 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
 
-/* special-day occasion: subtle banner + accent, normal days untouched */
-.occasion{display:none;margin:2px 0 14px;padding:11px 16px;border-radius:16px;align-items:center;gap:10px;
-  background:linear-gradient(120deg,color-mix(in srgb,var(--occ,#0e9f5a) 16%,transparent),color-mix(in srgb,var(--occ,#0e9f5a) 6%,transparent));
-  border:1px solid color-mix(in srgb,var(--occ,#0e9f5a) 38%,transparent);position:relative;overflow:hidden}
-.occasion.on{display:flex}
-.occasion::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
-  background-image:radial-gradient(circle at 6px 6px,var(--occ,#0e9f5a) 1.6px,transparent 1.7px);background-size:22px 22px}
-.occasion .occ-dot{width:9px;height:9px;border-radius:50%;background:var(--occ,#0e9f5a);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--occ,#0e9f5a) 22%,transparent)}
-.occasion b{font-size:14.5px;letter-spacing:.01em}
-.occasion span{font-size:12.5px;opacity:.75}
+/* special-day occasion: ordering + subtle doodle only, no banner box */
 
 /* Google-Doodle style header transform on special days */
 body.occasion-on header{position:relative}
-body.occasion-on .wm-lipik img{filter:drop-shadow(0 2px 10px color-mix(in srgb,var(--occ,#0e9f5a) 45%,transparent))}
 body.occasion-on .header-sub{position:relative;display:inline-block}
 body.occasion-on .header-sub::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;
   background:linear-gradient(90deg,transparent,var(--occ,#0e9f5a),transparent);background-size:200% 100%;
@@ -912,6 +902,13 @@ header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;marg
 :root,:root[data-theme="dark"],:root[data-theme="light"]{--accent:#16a34a;--primary-grad:linear-gradient(135deg,#15803d,#16a34a 55%,#22c55e)}
 .chip[aria-pressed="true"]{background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
 header .header-sub{margin:-4px 0 0 16px;color:var(--ink2);font-size:13.5px;line-height:1.45}
+/* Tagline right of wordmark (user 2026-12-18) */
+header .titles{display:flex;align-items:center;gap:14px}
+header .titles h1{flex:0 1 auto;margin-bottom:0}
+header .header-sub{flex:1 1 0;min-width:0;margin:0;padding-left:13px;border-left:1px solid var(--line2);
+  font-size:12.5px;line-height:1.35;letter-spacing:.01em;text-wrap:balance}
+@media(max-width:420px){header .titles{gap:10px}header .header-sub{padding-left:10px;font-size:12px}}
+@media(min-width:700px){header .header-sub{font-size:14px;max-width:260px}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
@@ -1103,7 +1100,6 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
       </div>
     </div>
   </header>
-  <div class="occasion" id="occasionBanner" role="status"><span class="occ-dot"></span><b id="occTitle"></b><span id="occSub"></span></div>
 
 
   <div class="layout">
@@ -2984,11 +2980,9 @@ function occasionOrder(){
   return front.concat(idx.filter(function(i){return front.indexOf(i)<0;}));
 }
 function renderOccasion(){
-  var b=$("occasionBanner"); if(!b) return;
-  if(!OCCASION){ b.classList.remove("on"); document.body.classList.remove("occasion-on"); return; }
+  if(!OCCASION){ document.body.classList.remove("occasion-on"); return; }
   document.body.classList.add("occasion-on");
   document.body.style.setProperty("--occ",OCCASION.accent);
-  b.style.setProperty("--occ",OCCASION.accent);
   var header=document.querySelector("header");
   if(header && !header.querySelector(".occ-mote")){
     [[8,6,5],[46,2,4],[72,10,6],[88,4,4],[30,52,4],[64,56,5]].forEach(function(m,i){
@@ -2997,9 +2991,6 @@ function renderOccasion(){
       s.style.animationDelay=(i*0.7)+"s"; header.appendChild(s);
     });
   }
-  $("occTitle").textContent=lang==="en"?OCCASION.en:OCCASION.bn;
-  $("occSub").textContent=lang==="en"?OCCASION.subEn:OCCASION.subBn;
-  b.classList.add("on");
 }
 function renderPresets(animateCards){
   var grid = $("presetGrid");
