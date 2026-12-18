@@ -893,12 +893,14 @@ header .header-sub{margin:-4px 0 0 16px;color:var(--ink2);font-size:13.5px;line-
 /* Tagline below wordmark, one line (user 2026-12-18) */
 header .titles{display:block}
 header .titles h1{margin-bottom:2px}
-header .header-sub{margin:0 0 0 16px;padding:0;border:0;font-size:13.5px;line-height:1.4;white-space:nowrap}
+header .header-sub{margin:3px 0 0 10px;padding:0;border:0;font-size:13.5px;line-height:1.4;white-space:nowrap}
 @media(min-width:700px){header .header-sub{font-size:14px}}
 /* Toggles top-right corner (user 2026-12-18) */
 header{position:relative;padding-top:40px}
 header .header-actions{position:absolute;top:0;right:2px;margin:0;flex-wrap:nowrap;z-index:3}
 @media(min-width:700px){header{padding-top:44px}}
+/* Preview height never changes (user 2026-12-18) */
+.kb{aspect-ratio:1080/777}
 /* Special-day cards: premium glow halo, same grid (user 2026-12-18) */
 .preset.occasion-card{box-shadow:0 0 0 2px color-mix(in srgb,var(--occ,#0e9f5a) 85%,#fff),
   0 0 18px 3px color-mix(in srgb,var(--occ,#0e9f5a) 55%,transparent),
@@ -2749,7 +2751,7 @@ function miniKbSvg(p){
   });
   var dividers = "M" + (121 + 307) + " 22h3v66h-3zM" + (121 + 307 + 345) + " 22h3v66h-3z";
   function cls0(key){ return (key.cls || "").split(" ")[0]; }
-  var numRow = !!p.numberRow, pitch = numRow ? 127.85 : 161, hScale = numRow ? 0.794 : 1;
+  var numRow = presetNumberRow(p), pitch = numRow ? 127.85 : 161, hScale = numRow ? 0.794 : 1;
   var rows = LAYOUTS.english.slice();
   if(numRow) rows.unshift("1234567890".split("").map(function(d){ return {t:d, numKey:true}; }));
   var rowY = rows.map(function(_, i){ return 125 + i * pitch; });
@@ -2901,6 +2903,14 @@ var activePresetIdx = 0, presetFilter = "all", presetFamily = "all", presetsExpa
 var favPresets = {};
 try{ (JSON.parse(localStorage.getItem("lipik-fav-presets")||"[]")||[]).forEach(function(n){ favPresets[n]=1; }); }catch(e){}
 function presetKey(p){ return p.nameEn || p.name; }
+function presetNumberRow(p){
+  if(p.numberRow) return true;
+  var painted = p.painted || {}, seen = {}, count = 0;
+  Object.keys(painted).forEach(function(k){
+    if(k.indexOf("symbols:0:") === 0 && !seen[painted[k]]){ seen[painted[k]] = 1; count++; }
+  });
+  return count > 1; /* special number-row colours/design */
+}
 var FESTIVAL_PRESETS = ["Boishakh","Bangladesh","Bijoy71","Eid Crescent","Ramadan Lantern","Durga Puja","Monsoon Rain","Winter Fog","Falgun Bloom","Baishakhi Storm","Shrabon Sky","Autumn Kash","Hemanta Gold","Chaitra Sun","Poush Morning","Winter Snow"];
 function presetMatches(p){
   if(presetFilter === "light" && p.tag !== "light") return false;
@@ -3048,7 +3058,7 @@ function renderPresets(animateCards){
           state.painted = mixPainted(p.colors, state.mixSeed, state.mixPalette, state.mixAccentChance);
         }
         state.font = p.font ? (validFont(p.font) || "default") : "default";
-        state.numberRow = !!p.numberRow;
+        state.numberRow = presetNumberRow(p);
         state.fontScale = p.fontScale || 1;
         state.showHints = p.showHints !== false;
         state.uppercase = !!p.uppercase;
@@ -4340,7 +4350,7 @@ function restoreDraft(){
   Array.prototype.forEach.call(col.querySelectorAll("section.panel"), function(sec){
     if(!sec.id) paintPanel = sec;
   });
-  var toggleRows = Array.prototype.slice.call(col.querySelectorAll(".numrow-line")).slice(1); /* hints/caps/snow */
+  var toggleRows = Array.prototype.slice.call(col.querySelectorAll(".numrow-line")).slice(0); /* number row/hints/caps/snow */
   var cats = [
     {key:"cat1", num:"01", open:true,  nodes:[panel("step-preset"), panel("step-colors")]},
     {key:"cat2", num:"02", open:false, nodes:toggleRows.concat([panel("step-special"), paintPanel])},
