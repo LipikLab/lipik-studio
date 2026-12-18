@@ -422,6 +422,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 
   /* controls */
   .style-seg{width:100%} .style-seg button{flex:1}
+  .preview-card .style-seg{margin-bottom:7px; padding:2px; border-radius:11px}
+  .preview-card .style-seg button{min-height:30px; padding:4px 2px; font-size:12.5px; border-radius:9px}
   .color-rows{display:grid; grid-template-columns:1fr; gap:2px}
   @media (min-width:640px){ .color-rows{grid-template-columns:1fr 1fr; column-gap:24px} }
   .color-row{display:flex; align-items:center; gap:11px; padding:11px 6px; border-bottom:1px solid var(--line); border-radius:12px; transition:background-color .3s var(--ease)}
@@ -912,6 +914,12 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
   <div class="layout">
     <div class="preview-col">
       <div class="preview-card sticky-part">
+        <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
+          <button data-style="flat" aria-pressed="false" data-i18n="flat">ফ্ল্যাট</button>
+          <button data-style="bordered" aria-pressed="false" data-i18n="bordered">বর্ডারড</button>
+          <button data-style="rounded" aria-pressed="false" data-i18n="rounded">রাউন্ডেড</button>
+          <button data-style="mechanical" aria-pressed="true" data-i18n="mechanical">মেকানিক্যাল</button>
+        </div>
         <div class="kb-wrap"><div class="kb style-mechanical" id="kb">
           <div class="bgimg" id="bgimg"></div><div class="pattern-layer" id="patternLayer" aria-hidden="true"></div>
           <div class="inner">
@@ -997,15 +1005,6 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
         </div>
       </section>
 
-      <section class="panel">
-        <div class="panel-head"><h2><span data-i18n="styleH">কী-স্টাইল দেখুন</span></h2></div>
-        <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
-          <button data-style="flat" aria-pressed="false" data-i18n="flat">ফ্ল্যাট</button>
-          <button data-style="bordered" aria-pressed="false" data-i18n="bordered">বর্ডারড</button>
-          <button data-style="rounded" aria-pressed="false" data-i18n="rounded">রাউন্ডেড</button>
-          <button data-style="mechanical" aria-pressed="true" data-i18n="mechanical">মেকানিক্যাল</button>
-        </div>
-      </section>
 
       <section class="panel" id="step-font">
         <button class="font-toggle" id="fontToggle" type="button" aria-expanded="false" aria-controls="fontBody">
