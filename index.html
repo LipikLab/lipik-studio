@@ -503,6 +503,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .key.func{font-size:4.259cqw}
   .key.comma,.key.period{font-size:6.944cqw}
   .key.space{font-size:4.315cqw; color:color-mix(in srgb, var(--hint) 50%, transparent)}
+  .kb.text-explicit .key.space{color:var(--ktext)}
   .key.enter{color:var(--enter-ink,#fff)}
   .key.globe{color:var(--globe-ink,var(--ktext))}
   .krow.bottom .key.sym{width:13.796cqw; justify-self:center; margin:0}
@@ -970,6 +971,10 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
       <section class="panel">
         <div class="panel-head"><h2><span data-i18n="paintH">কী রাঙান</span></h2></div>
         <p class="sub" data-i18n="paintSub">পেইন্ট মোড চালু করে কী-তে ট্যাপ করুন। আবার ট্যাপে রং উঠবে।</p>
+        <div class="seg grow" id="paintTargetSeg" role="group" aria-label="Paint target">
+          <button data-paint-target="key" aria-pressed="true" data-i18n="paintKey">Key</button>
+          <button data-paint-target="label" aria-pressed="false" data-i18n="paintLabel">Letter</button>
+        </div>
         <div class="rowline">
           <div class="rlabel"><b data-i18n="paintMode">পেইন্ট মোড</b><span id="paintCount">কোনো কী রাঙানো হয়নি</span></div>
           <div class="paint-tools">
@@ -1243,6 +1248,7 @@ var I18N = {
   paintClearH:"রাঙানো কী মুছুন", paintClearSub:"সব কী আগের রঙে ফিরবে", clearBtn:"মুছুন",
   paintNone:"কোনো কী রাঙানো হয়নি", paintCount:"{n}টি কী রাঙানো হয়েছে", paintCountOne:"{n}টি কী রাঙানো হয়েছে",
   paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
+  paintKey:"কী", paintLabel:"অক্ষর",
   specialH:"বিশেষ কী", specialSub:"স্পেসবার, Enter আর ?১২৩-কে আলাদা রং দিন। স্পেসবারে ছবিও বসানো যাবে।",
   specialSpace:"স্পেসবার", specialEnter:"Enter", specialSymbols:"?১২৩", specialAuto:"স্বয়ংক্রিয়", specialClear:"স্বয়ংক্রিয় করুন",
   spaceImgPick:"স্পেসবারের ছবি", spaceImgRemove:"স্পেসবারের ছবি সরান", spaceImgZoom:"ছবি বড় করা", spaceImgPosX:"ছবি ডানে-বাঁয়ে", spaceImgPosY:"ছবি উপরে-নিচে",
@@ -1321,6 +1327,7 @@ var I18N = {
   paintClearH:"Clear painted keys", paintClearSub:"All keys return to their usual colour", clearBtn:"Clear",
   paintNone:"No keys painted", paintCount:"{n} keys painted", paintCountOne:"{n} key painted",
   paintOn:"Paint mode on — tap a key", paintOff:"Paint mode off",
+  paintKey:"Key", paintLabel:"Letter",
   specialH:"Special keys", specialSub:"Give the spacebar, Enter and ?123 their own colours. The spacebar can also carry a photo.",
   specialSpace:"Spacebar", specialEnter:"Enter", specialSymbols:"?123", specialAuto:"Automatic", specialClear:"Use automatic",
   spaceImgPick:"Spacebar photo", spaceImgRemove:"Remove spacebar photo", spaceImgZoom:"Photo zoom", spaceImgPosX:"Photo left–right", spaceImgPosY:"Photo up–down",
@@ -1489,6 +1496,7 @@ var state = {
   suggestedStyle:PRESETS[0].style,
   colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
   mixSeed:PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name, handPainted:{},
+  textExplicit:false, hintExplicit:false, labelPainted:{},
   special:{space:null, enter:null, symbols:null},
   pattern:null, mixPalette:null, mixAccentChance:null,
   painted:mixPainted(PRESETS[0].colors, PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name)
@@ -1611,6 +1619,8 @@ function currentVariantData(){
     special:cloneSpecial(state.special), pattern:clonePattern(state.pattern),
     mixPalette:state.mixPalette ? clone(state.mixPalette) : null,
     mixAccentChance:(state.mixAccentChance === undefined ? null : state.mixAccentChance),
+    textExplicit:!!state.textExplicit, hintExplicit:!!state.hintExplicit,
+    labelPainted:clone(state.labelPainted || {}),
     mixSeed:(state.mixSeed === undefined ? null : state.mixSeed) };
 }
 function loadVariantData(v){
@@ -1621,6 +1631,9 @@ function loadVariantData(v){
   state.pattern = clonePattern(v.pattern);
   state.mixPalette = v.mixPalette ? clone(v.mixPalette) : null;
   state.mixAccentChance = (v.mixAccentChance === undefined ? null : v.mixAccentChance);
+  state.textExplicit = !!v.textExplicit;
+  state.hintExplicit = !!v.hintExplicit;
+  state.labelPainted = clone(v.labelPainted || {});
   state.mixSeed = (v.mixSeed === undefined ? null : v.mixSeed);
 }
 function syncVariantSeg(){
@@ -1651,11 +1664,12 @@ function switchVariant(to){
     loadVariantData({ colors:c, gradient:true, angle:state.angle, painted:nightPainted,
       special:cloneSpecial(state.special), pattern:clonePattern(state.pattern),
       mixPalette:null, mixAccentChance:null,
-      handPainted:clone(state.handPainted || {}), mixSeed:nightSeed });
+      handPainted:clone(state.handPainted || {}),
+      labelPainted:clone(state.labelPainted || {}), mixSeed:nightSeed });
   }
   syncVariantSeg(); syncAll(); renderKeys(); pulsePreview();
 }
-var paintMode = false;
+var paintMode = false, paintTarget = "key";
 var history = [];
 
 var kb = $("kb"), keysEl = $("keys"), stripEl = $("strip");
@@ -1800,6 +1814,16 @@ function hexToRgba(hex, alpha){
 }
 
 /* ---------------- render ---------------- */
+/* Label ink: preset/generated themes keep the readability rule
+   (text colour only where it contrasts, else black/white ink).
+   But once the user picks the Text colour themselves, it applies
+   to EVERY key exactly as chosen — painted backgrounds stay,
+   only the label follows Text. Exported as textExplicit. */
+function labelInk(bg){
+  if(state.textExplicit) return state.colors.text;
+  return contrastRatio(state.colors.text, bg) >= 3
+    ? state.colors.text : contrastInk(bg);
+}
 function applyVars(){
   var c = state.colors;
   kb.style.setProperty("--key", c.key);
@@ -1817,7 +1841,8 @@ function applyVars(){
      the strip is transparent over a background photo */
   kb.style.setProperty("--strip", bg.dataUrl ? "transparent" : adjustedColor(c.board));
   kb.style.setProperty("--strip-text",
-    contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board));
+    state.textExplicit ? c.text
+      : contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board));
   kb.style.setProperty("--key-pressed", adjustedColor(c.key));
   kb.style.setProperty("--func-pressed", adjustedColor(c.func));
   kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
@@ -1831,15 +1856,17 @@ function applyVars(){
   kb.style.setProperty("--sym-pressed", adjustedColor(effSym));
   var accN = parseInt(effEnter.slice(1),16);
   var accBright = 0.299*((accN>>16)&255) + 0.587*((accN>>8)&255) + 0.114*(accN&255);
-  kb.style.setProperty("--enter-ink", accBright >= 210 ? "#444444" : "#ffffff");
+  kb.style.setProperty("--enter-ink",
+    state.textExplicit ? c.text : accBright >= 210 ? "#444444" : "#ffffff");
   kb.style.setProperty("--globe-ink",
-    (state.style === "mechanical" && luminance(c.board) > 0.55) ? "#4d4d4d" : c.text);
+    (!state.textExplicit && state.style === "mechanical" && luminance(c.board) > 0.55) ? "#4d4d4d" : c.text);
   kb.style.setProperty("--hint-weight",
     (state.style === "mechanical" && luminance(c.board) > 0.55) ? "400" : "700");
   kb.style.background = state.gradient
     ? "linear-gradient(" + state.angle + "deg," + c.board + "," + c.board2 + ")"
     : c.board;
-  kb.className = "kb style-" + state.style + (paintMode ? " painting" : "");
+  kb.className = "kb style-" + state.style + (paintMode ? " painting" : "") +
+    (state.textExplicit ? " text-explicit" : "");
   var patEl = $("patternLayer"), patStyle = patternLayerStyle(clonePattern(state.pattern));
   if(patEl){
     patEl.style.backgroundImage = patStyle ? patStyle.image : "";
@@ -1905,11 +1932,10 @@ function renderKeys(animateRows){
         b.classList.add("painted");
         b.style.background = hexToRgba(state.painted[kid], bg.dataUrl ? bg.keyOpacity/100 : 1);
         b.style.setProperty("--painted", hexToRgba(state.painted[kid], bg.dataUrl ? bg.keyOpacity/100 : 1));
-        b.style.color = contrastRatio(state.colors.text, state.painted[kid]) >= 3
-          ? state.colors.text : contrastInk(state.painted[kid]);
+        b.style.color = labelInk(state.painted[kid]);
         var hintEl = b.querySelector(".hint");
-        if(hintEl) hintEl.style.color =
-          contrastRatio(state.colors.hint, state.painted[kid]) >= 2.5
+        if(hintEl) hintEl.style.color = state.hintExplicit ? state.colors.hint
+          : contrastRatio(state.colors.hint, state.painted[kid]) >= 2.5
             ? state.colors.hint : contrastInk(state.painted[kid]);
       }
       var specialKind = key.a === "space" ? "space" : key.a === "enter" ? "enter" :
@@ -1919,8 +1945,7 @@ function renderKeys(animateRows){
         if(spCol){
           b.classList.remove("painted");
           b.style.background = hexToRgba(spCol, bg.dataUrl ? bg.keyOpacity/100 : 1);
-          b.style.color = contrastRatio(state.colors.text, spCol) >= 3
-            ? state.colors.text : contrastInk(spCol);
+          b.style.color = labelInk(spCol);
         }
         if(specialKind === "space" && spaceImg.dataUrl){
           b.classList.add("has-space-img");
@@ -1930,6 +1955,8 @@ function renderKeys(animateRows){
           b.style.backgroundRepeat = "no-repeat";
         }
       }
+      if(state.labelPainted && state.labelPainted[kid])
+        b.style.color = state.labelPainted[kid];
       b.setAttribute("aria-label", label);
       b.addEventListener("click", function(){ onKey(key, kid); });
       rowEl.appendChild(b);
@@ -1953,10 +1980,16 @@ function renderKeys(animateRows){
 function onKey(key, kid){
   if(paintMode){
     var color = $("paintColor").value.toLowerCase();
-    if(!state.handPainted) state.handPainted = {};
-    if(state.handPainted[kid] === color) delete state.handPainted[kid];
-    else state.handPainted[kid] = color;
-    refreshAutoMix();
+    if(paintTarget === "label"){
+      if(!state.labelPainted) state.labelPainted = {};
+      if(state.labelPainted[kid] === color) delete state.labelPainted[kid];
+      else state.labelPainted[kid] = color;
+    } else {
+      if(!state.handPainted) state.handPainted = {};
+      if(state.handPainted[kid] === color) delete state.handPainted[kid];
+      else state.handPainted[kid] = color;
+      refreshAutoMix();
+    }
     renderKeys(); syncPaintUI();
     return;
   }
@@ -2061,6 +2094,7 @@ function renderHarmonies(animateCards){
     b.addEventListener("click", function(){
       snapshot();
       state.colors = clone(c); state.gradient = true; state.special = emptySpecial();
+      state.textExplicit = false; state.hintExplicit = false;
       state.pattern = null; state.mixPalette = null; state.mixAccentChance = null;
       if(state.mixSeed === null || state.mixSeed === undefined)
         state.mixSeed = "harmony-" + v.name;
@@ -2140,12 +2174,14 @@ function miniKbSvg(p){
   var inkCache = {};
   function inkOn(bg){
     if(!inkCache[bg])
-      inkCache[bg] = contrastRatio(c.text, bg) >= 3 ? c.text : contrastInk(bg);
+      inkCache[bg] = p.textExplicit ? c.text
+        : contrastRatio(c.text, bg) >= 3 ? c.text : contrastInk(bg);
     return inkCache[bg];
   }
   /* suggestion strip, exactly as applyVars colours it */
   var stripBg = adjustedColor(c.board);
-  var stripInk = contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board);
+  var stripInk = p.textExplicit ? c.text
+    : contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board);
   addFill(stripBg, rr(0, 0, 1080, 110, 0, 0));
   icons += '<svg x="25" y="30" width="50" height="50" viewBox="0 0 24 24" fill="' + stripInk +
     '"><path d="M7.41,8.59L12,13.17l4.59,-4.58L18,10l-6,6 -6,-6z"/></svg>';
@@ -2169,7 +2205,10 @@ function miniKbSvg(p){
         : cls0(key) === "space" && spT.space ? spT.space
         : cls0(key) === "sym" && spT.symbols ? spT.symbols
         : (painted["english:" + ri + ":" + key.t] || (key.f ? c.func : c.key));
-      var ink = isEnter
+      var ink = (p.labelPainted && p.labelPainted["english:" + ri + ":" + key.t])
+        ? p.labelPainted["english:" + ri + ":" + key.t]
+        : isEnter && p.textExplicit ? c.text
+        : isEnter
         ? (((parseInt(bg.slice(1), 16) >> 16) * .299 +
             ((parseInt(bg.slice(1), 16) >> 8) & 255) * .587 +
             (parseInt(bg.slice(1), 16) & 255) * .114) >= 210 ? "#444444" : "#ffffff")
@@ -2308,6 +2347,7 @@ function renderPresets(animateCards){
         state.suggestedStyle = p.style;
         state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
         state.mixSeed = p.seed||p.nameEn||p.name; state.handPainted = {};
+        state.textExplicit = false; state.hintExplicit = false; state.labelPainted = {};
         state.special = cloneSpecial(p.special);
         state.pattern = clonePattern(p.pattern);
         state.mixPalette = p.mix ? clone(p.mix) : null;
@@ -2364,6 +2404,8 @@ function renderColorRows(){
     colorInputs[f.key] = {hex:hex, picker:picker, row:row};
     picker.addEventListener("input", function(){
       state.colors[f.key] = picker.value.toLowerCase();
+      if(f.key === "text") state.textExplicit = true;
+      if(f.key === "hint") state.hintExplicit = true;
       hex.value = picker.value.toUpperCase();
       markCustom();
       if(["key","func","border","accent"].indexOf(f.key) >= 0){ state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); }
@@ -2377,9 +2419,11 @@ function renderColorRows(){
       if(/^#[0-9a-fA-F]{6}$/.test(v)){
         snapshot();
         state.colors[f.key] = v.toLowerCase();
+        if(f.key === "text") state.textExplicit = true;
+        if(f.key === "hint") state.hintExplicit = true;
         picker.value = v; hex.value = v.toUpperCase();
         markCustom();
-        if(["key","func","border","accent"].indexOf(f.key) >= 0) refreshAutoMix();
+        if(["key","func","border","accent"].indexOf(f.key) >= 0){ state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); }
         if(["key","func","border","accent","text","hint"].indexOf(f.key) >= 0) renderKeys();
         else applyVars();
       } else { hex.value = state.colors[f.key].toUpperCase(); toast(t("hexError")); }
@@ -2451,10 +2495,18 @@ $("gradToggle").addEventListener("click", function(){
 
 /* ---------------- paint ---------------- */
 function syncPaintUI(){
-  var n = Object.keys(state.painted).length;
+  var n = Object.keys(state.painted).length +
+    Object.keys(state.labelPainted || {}).length;
   $("paintCount").textContent = n ? tf(n === 1 ? "paintCountOne" : "paintCount", {n: numStr(n)}) : t("paintNone");
   $("paintClear").disabled = !n;
 }
+$("paintTargetSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  paintTarget = btn.dataset.paintTarget;
+  Array.prototype.forEach.call(this.children, function(b){
+    b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  });
+});
 $("paintToggle").addEventListener("click", function(){
   paintMode = !paintMode;
   this.setAttribute("aria-pressed", paintMode ? "true" : "false");
@@ -2462,7 +2514,8 @@ $("paintToggle").addEventListener("click", function(){
   toast(paintMode ? t("paintOn") : t("paintOff"));
 });
 $("paintClear").addEventListener("click", function(){
-  snapshot(); state.painted = {}; state.handPainted = {}; state.mixSeed = null; renderKeys(); syncPaintUI();
+  snapshot(); state.painted = {}; state.handPainted = {}; state.labelPainted = {};
+  state.mixSeed = null; renderKeys(); syncPaintUI();
 });
 
 /* ---------------- special keys ---------------- */
@@ -2681,6 +2734,7 @@ function themeFromImage(image){
   }
   snapshot();
   state.colors = palette; state.gradient = true; state.angle = 135;
+  state.textExplicit = false; state.hintExplicit = false;
   state.pattern = null; state.mixPalette = null; state.mixAccentChance = null;
   state.mixSeed = "photo-" + Math.round(domHue) + "-" + (accent ? Math.round(accent.hue) : 0);
   refreshAutoMix();
@@ -2751,8 +2805,10 @@ $("shuffleBtn").addEventListener("click", function(){
     };
   }
   Object.keys(lockedColors).forEach(function(k){ if(lockedColors[k]) state.colors[k] = preShuffle[k]; });
+  if(!lockedColors.text) state.textExplicit = false;
+  if(!lockedColors.hint) state.hintExplicit = false;
   state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
-  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; state.special = emptySpecial(); state.pattern = null; state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); state.name = t("shuffleTheme");
+  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; state.labelPainted = {}; state.special = emptySpecial(); state.pattern = null; state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); state.name = t("shuffleTheme");
   activePresetIdx = null;
   clearActivePresetCard();
   morphApply(function(){ syncAll(); renderKeys(); });
@@ -2787,6 +2843,7 @@ $("resetBtn").addEventListener("click", function(){
     suggestedStyle:p.style, colors:clone(p.colors),
     gradient:p.gradient, angle:p.angle, mixSeed:p.seed||p.nameEn||p.name, handPainted:{},
     special:emptySpecial(), pattern:null, mixPalette:null, mixAccentChance:null,
+    textExplicit:false, hintExplicit:false, labelPainted:{},
     painted:mixPainted(p.colors, p.seed||p.nameEn||p.name) };
   variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
   clearBg(); clearSpaceImg();
@@ -2811,6 +2868,8 @@ function undoLast(){
 function exportVariant(v){
   return { colors:clone(v.colors), gradient:v.gradient, angle:v.angle,
     painted:clone(v.painted), special:cloneSpecial(v.special),
+    textExplicit:!!v.textExplicit, hintExplicit:!!v.hintExplicit,
+    labelPainted:clone(v.labelPainted || {}),
     pattern:clonePattern(v.pattern) };
 }
 function themeJSON(){
@@ -2822,6 +2881,8 @@ function themeJSON(){
     suggestedStyle:state.suggestedStyle || state.style, colors:clone(day.colors),
     gradient:day.gradient, angle:day.angle,
     painted:clone(day.painted), special:cloneSpecial(day.special),
+    textExplicit:!!day.textExplicit, hintExplicit:!!day.hintExplicit,
+    labelPainted:clone(day.labelPainted || {}),
     pattern:clonePattern(day.pattern),
     variants:{ day:exportVariant(day),
       night: variantSlots.night ? exportVariant(variantSlots.night) : null },
@@ -2886,6 +2947,8 @@ $("importFile").addEventListener("change", function(){
           vc[f.key] = v.colors[f.key].toLowerCase();
         });
         if(v.gradient !== undefined && typeof v.gradient !== "boolean") throw new Error("bad");
+        if(v.textExplicit !== undefined && typeof v.textExplicit !== "boolean") throw new Error("bad");
+        if(v.hintExplicit !== undefined && typeof v.hintExplicit !== "boolean") throw new Error("bad");
         var va = v.angle === undefined ? 135 : +v.angle;
         if(!isFinite(va) || va < 0 || va > 360) throw new Error("bad");
         var vp = {};
@@ -2896,6 +2959,16 @@ $("importFile").addEventListener("change", function(){
           vk.forEach(function(k){
             if(k.length > 60 || !hexRe.test(v.painted[k])) throw new Error("bad paint");
             vp[k] = v.painted[k].toLowerCase();
+          });
+        }
+        var vlp = {};
+        if(v.labelPainted !== undefined){
+          if(!v.labelPainted || typeof v.labelPainted !== "object" || Array.isArray(v.labelPainted)) throw new Error("bad");
+          var vlk = Object.keys(v.labelPainted);
+          if(vlk.length > 200) throw new Error("bad");
+          vlk.forEach(function(k){
+            if(k.length > 60 || !hexRe.test(v.labelPainted[k])) throw new Error("bad label paint");
+            vlp[k] = v.labelPainted[k].toLowerCase();
           });
         }
         var vs = emptySpecial();
@@ -2913,7 +2986,9 @@ $("importFile").addEventListener("change", function(){
           vpat = clonePattern(v.pattern);
           if(!vpat) throw new Error("bad pattern");
         }
-        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp, special:vs, pattern:vpat };
+        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp, special:vs,
+          textExplicit:!!v.textExplicit, hintExplicit:!!v.hintExplicit,
+          labelPainted:vlp, pattern:vpat };
       }
       var impDay = null, impNight = null;
       if(d.variants !== undefined){
@@ -2928,6 +3003,8 @@ $("importFile").addEventListener("change", function(){
         colors[f.key] = d.colors[f.key].toLowerCase();
       });
       if(d.gradient !== undefined && typeof d.gradient !== "boolean") throw new Error("bad");
+      if(d.textExplicit !== undefined && typeof d.textExplicit !== "boolean") throw new Error("bad");
+      if(d.hintExplicit !== undefined && typeof d.hintExplicit !== "boolean") throw new Error("bad");
       var angle = d.angle === undefined ? 135 : +d.angle;
       if(!isFinite(angle) || angle < 0 || angle > 360) throw new Error("bad");
       var painted = {};
@@ -2938,6 +3015,16 @@ $("importFile").addEventListener("change", function(){
         keys.forEach(function(k){
           if(k.length > 60 || !hexRe.test(d.painted[k])) throw new Error("bad paint");
           painted[k] = d.painted[k].toLowerCase();
+        });
+      }
+      var labelPainted = {};
+      if(d.labelPainted !== undefined){
+        if(!d.labelPainted || typeof d.labelPainted !== "object" || Array.isArray(d.labelPainted)) throw new Error("bad");
+        var lkeys = Object.keys(d.labelPainted);
+        if(lkeys.length > 200) throw new Error("bad");
+        lkeys.forEach(function(k){
+          if(k.length > 60 || !hexRe.test(d.labelPainted[k])) throw new Error("bad label paint");
+          labelPainted[k] = d.labelPainted[k].toLowerCase();
         });
       }
       var special = emptySpecial();
@@ -3023,6 +3110,9 @@ $("importFile").addEventListener("change", function(){
       state.gradient = !!d.gradient;
       state.angle = angle;
       state.painted = painted;
+      state.textExplicit = impDay ? !!impDay.textExplicit : !!d.textExplicit;
+      state.hintExplicit = impDay ? !!impDay.hintExplicit : !!d.hintExplicit;
+      state.labelPainted = impDay ? clone(impDay.labelPainted || {}) : labelPainted;
       state.special = cloneSpecial(special);
       state.pattern = clonePattern(pattern);
       state.mixPalette = null; state.mixAccentChance = null;
@@ -3180,6 +3270,8 @@ function renderMyThemes(){
       myThumbCache[entry.id] = miniKbSvg({ colors:c, style:th.suggestedStyle || "bordered",
         gradient:!!day.gradient, angle:day.angle || 135, painted:day.painted || th.painted,
         special:day.special || th.special, pattern:day.pattern || th.pattern,
+        textExplicit:!!(day.textExplicit || th.textExplicit),
+        labelPainted:day.labelPainted || th.labelPainted || {},
         name:th.name || "", seed:"my-" + entry.id });
     }
     var open = document.createElement("button");

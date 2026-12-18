@@ -13,7 +13,7 @@ identically so a theme made on the page looks exactly the same in the app
   - Whole file ≤ 900 KB.
   - Background image decoded bytes ≤ 512,000 (500 KB).
   - Spacebar image decoded bytes ≤ 102,400 (100 KB).
-  - `painted` entries ≤ 200 per variant; each key ≤ 60 chars.
+  - `painted` and `labelPainted` entries ≤ 200 each per variant; each key ≤ 60 chars.
   - `name`, `author` ≤ 40 chars (truncate, do not reject).
 
 ## Top-level fields
@@ -30,6 +30,9 @@ identically so a theme made on the page looks exactly the same in the app
 | `angle` | number 0–360 | Day variant gradient angle (mirror). |
 | `painted` | object | Day variant per-key colours (mirror). |
 | `special` | object | Day variant special-key colours (mirror, see Variant). |
+| `textExplicit` | boolean | Day variant label-ink mode (mirror, see Variant). |
+| `hintExplicit` | boolean | Day variant hint-ink mode (mirror, see Variant). |
+| `labelPainted` | object | Day variant per-key label colours (mirror, see Variant). |
 | `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
@@ -58,6 +61,9 @@ A file with no `variants` is a day-only theme built from the top-level
   "angle": 135,
   "painted": { "<keyId>": "#rrggbb" },
   "special": { "space": null, "enter": "#rrggbb", "symbols": null },
+  "textExplicit": false,
+  "hintExplicit": false,
+  "labelPainted": { "<keyId>": "#rrggbb" },
   "pattern": { "kind": "crescent", "color": "#rrggbb", "opacity": 34 }
 }
 ```
@@ -96,6 +102,35 @@ A file with no `variants` is a day-only theme built from the top-level
   as drawn by the page's `patternMotif()` in `index.html`, which is
   the reference implementation both sides must match. Draw once into
   the board background at apply time, never per frame or keystroke.
+- `textExplicit` default `false`. Label ink rule, both modes:
+  - `false` (preset/generated themes): on a `painted` or `special` key
+    face, the label is `text` when contrast(text, face) ≥ 3, otherwise
+    `#101318` on a light face / `#efe7e5` on a dark face (face
+    brightness (0.3R + 0.6G + 0.1B) > 140 counts as light). The
+    suggestion strip follows the same rule against `board`. Enter ink
+    is `#444444` when the effective Enter colour brightness
+    (0.299R + 0.587G + 0.114B) ≥ 210, else `#ffffff`.
+  - `true` (the user picked the Text colour themselves): **every**
+    key label/icon, the Enter ink, the globe ink and the suggestion
+    strip use `text` exactly, whatever the key face colour — painted
+    and special backgrounds are unchanged, only the ink follows
+    `text`. No contrast fallback anywhere.
+  - Hint ink: `hint` when contrast(hint, face) ≥ 2.5, else the
+    light/dark ink above — unless `hintExplicit` is `true` (the user
+    picked the Hint colour themselves), when every corner hint uses
+    `hint` exactly, no fallback. Same validation/default as
+    `textExplicit`.
+  Any non-boolean value rejects the whole file. Older files without
+  it import as `false`; older readers ignore it.
+- `labelPainted` default `{}`. Optional per-key label (letter/icon)
+  colours, same key ids and caps as `painted` (≤ 200 entries, key
+  ≤ 60 chars, `#rrggbb` values; anything else rejects the file). A
+  `labelPainted` colour wins over every other label-ink rule for that
+  key — including `textExplicit` and the Enter/globe ink rules — in
+  every style. It never changes the key face, hint ink, shape or size.
+  Unknown ids are ignored by the app but preserved on re-export if
+  possible. Older files without it import as `{}`; older readers
+  ignore it.
 - Night variant: when `night` is null, the day variant is used always.
   When present, the app uses it exactly where it would use its
   Colour (night) choice. Importing never changes the day/night setting.
@@ -178,10 +213,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 ## Export rules (page and app)
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
-  day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`.
-  `special`, `spacebar` and `pattern` are optional additions within
+  day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit` and `labelPainted` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
-  import with all special colours automatic, no spacebar photo and no
-  board pattern.
+  import with all special colours automatic, no spacebar photo, no
+  board pattern, `textExplicit`/`hintExplicit: false` and no `labelPainted`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
