@@ -150,7 +150,7 @@ A file with no `variants` is a day-only theme built from the top-level
 `font` default `"default"`. Optional letter font for key labels, hints
 and the suggestion strip, shared by both variants. One of exactly:
 "default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
-`"Galada"`, `"Atma"`, `"Poppins"`, `"Press Start 2P"`, `"DotGothic16"`,
+`"Galada"`, `"Atma"`, `"Poppins"`, `"Press Start 2P"`, `"Doto"`,
 `"Hadi Rounded"`, `"Hadi Matra"`, `"Hadi 3D"`, `"Hadi Sketch"`,
 `"SolaimanLipi"`.
 Removed near-duplicate names (`"Mina"`, `"Comfortaa"`, `"Hadi"`,
@@ -164,7 +164,7 @@ Missing/`null` imports as `"default"`; older readers ignore it.
   (Ekushey).
 - Apply the chosen font first, then fall back per glyph to the app's
   usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
-  `Poppins`, `Press Start 2P` (pixel/arcade Latin) and `DotGothic16` (dotted Latin, SIL OFL 1.1)
+  `Poppins`, `Press Start 2P` (pixel/arcade Latin) and `Doto` (fine round dot-matrix Latin, SIL OFL 1.1; older files naming `DotGothic16` open as `Doto`)
 have no Bangla glyphs, so Bangla letters
   fall back while Latin letters use the chosen font — exactly as the
   page preview shows.
@@ -177,8 +177,7 @@ have no Bangla glyphs, so Bangla letters
   file. It never changes key size or shape.
 - Intrinsic font scale (wide display fonts render far larger than a
   normal font at the same px size; the importer MUST multiply by
-  this on top of `fontScale`): `Press Start 2P` 0.58, `DotGothic16`
-  0.85, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
+  this on top of `fontScale`): `Press Start 2P` 0.58, `Doto` 0.95, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
   `Hadi Sketch` 0.80, `Galada` 0.88, `Baloo Da 2` 0.92, `Atma`
   0.95, `Poppins` 0.95, every other font 1.
 - `showHints` default `true`: when `false`, corner hints are hidden
