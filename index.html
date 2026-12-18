@@ -1106,6 +1106,38 @@ header{padding-top:2px;margin-bottom:32px}
 header .header-actions{top:20px;right:2px}
 @media(min-width:700px){header{padding-top:2px}header .header-actions{top:22px}}
 </style>
+
+<style>
+/* Pohela Boishakh FULL decoration TEST — only ?date=2026-04-14.
+   Normal days and other occasions: card ordering only, unchanged. */
+body.boishakh-test{--accent:#c1272d;--accent2:#e07a1f;--accent-line:rgba(193,39,45,.55);
+  --glow-a:rgba(244,162,33,.28);--glow-b:rgba(193,39,45,.16);--glow-c:rgba(23,185,106,.14);
+  --focus-ring:0 0 0 4px rgba(193,39,45,.18)}
+body.boishakh-test header{position:relative}
+body.boishakh-test header .titles{position:relative;z-index:2}
+body.boishakh-test header .header-actions{z-index:4}
+.boishakh-doodle{position:absolute;inset:-14px -10px auto -10px;height:118px;pointer-events:none;z-index:1;overflow:hidden;border-radius:0 0 28px 28px}
+.boishakh-doodle .sun{position:absolute;right:76px;top:-30px;width:66px;height:66px;border-radius:50%;
+  background:radial-gradient(circle at 38% 38%,#ffd98a,#f42a41 62%,#c1272d);opacity:.9;
+  box-shadow:0 0 0 10px rgba(244,162,33,.16),0 0 44px rgba(244,42,65,.35);animation:boishakh-sun 5s ease-in-out infinite}
+@keyframes boishakh-sun{50%{transform:scale(1.045)}}
+.boishakh-doodle svg{position:absolute;inset:0;width:100%;height:100%}
+.boishakh-greeting{display:inline-flex;align-items:center;gap:7px;margin-top:9px;padding:5px 12px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(193,39,45,.12),rgba(244,162,33,.16),rgba(23,185,106,.12));
+  border:1px solid rgba(193,39,45,.28);color:var(--ink);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.boishakh-greeting i{width:7px;height:7px;border-radius:50%;background:#f42a41;box-shadow:0 0 0 3px rgba(244,42,65,.18)}
+body.boishakh-test .cat-head .cat-num{background:linear-gradient(145deg,#f42a41,#e07a1f);color:#fff}
+@media(prefers-reduced-motion:reduce){.boishakh-doodle .sun{animation:none}}
+</style>
+
+<style>
+/* Preset cards: exactly equal 3 columns (user 2026-12-18) */
+.preset-grid,.my-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(min-width:880px){.preset-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.preset,.my-card{min-width:0;width:100%;height:100%}
+.preset .pname{width:100%}
+.preset .mini-kb{max-width:100%}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2914,6 +2946,26 @@ var OCCASION=(function(){
   var q=new URLSearchParams(location.search).get("date"); /* ?date=YYYY-MM-DD preview/test */
   var now=q?new Date(q+"T12:00:00"):new Date();
   return isNaN(now)?null:occasionFor(now);
+})();
+/* Full Boishakh decoration is a TEST gated to the exact test date only. */
+(function(){
+  var q=new URLSearchParams(location.search).get("date");
+  if(q!=="2026-04-14"||!OCCASION||OCCASION.id!=="boishakh") return;
+  document.body.classList.add("boishakh-test");
+  var header=document.querySelector("header"); if(!header) return;
+  var petals="",i,a,x,y;
+  for(i=0;i<12;i++){a=i*Math.PI/6;x=52+Math.cos(a)*34;y=58+Math.sin(a)*34;
+    petals+='<ellipse cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" rx="13" ry="6" transform="rotate('+(i*30)+' '+x.toFixed(1)+' '+y.toFixed(1)+')"/>';}
+  var d=document.createElement("div"); d.className="boishakh-doodle"; d.setAttribute("aria-hidden","true");
+  d.innerHTML='<span class="sun"></span><svg viewBox="0 0 390 118" preserveAspectRatio="none">'
+    +'<g fill="none" stroke="#c1272d" stroke-width="1.6" opacity=".32"><circle cx="52" cy="58" r="20"/><circle cx="52" cy="58" r="42" stroke-dasharray="3 6"/></g>'
+    +'<g fill="rgba(244,162,33,.20)" stroke="rgba(193,39,45,.55)" stroke-width="1">'+petals+'</g>'
+    +'<path d="M0 104 Q65 84 130 104 T260 104 T390 104" fill="none" stroke="#0a8a4d" stroke-width="2.4" opacity=".55"/>'
+    +'<path d="M0 112 Q65 94 130 112 T260 112 T390 112" fill="none" stroke="#f4a221" stroke-width="2.4" opacity=".65"/></svg>';
+  header.insertBefore(d,header.firstChild);
+  var titles=header.querySelector(".titles");
+  if(titles){var g=document.createElement("div");g.className="boishakh-greeting";
+    g.innerHTML="<i></i>Shubho Noboborsho · Pohela Boishakh";titles.appendChild(g);}
 })();
 function occasionOrder(){
   var idx=PRESETS.map(function(_,i){return i;});
