@@ -164,7 +164,7 @@ Missing/`null` imports as `"default"`; older readers ignore it.
   (Ekushey).
 - Apply the chosen font first, then fall back per glyph to the app's
   usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
-  `Poppins`, `Press Start 2P` (pixel/arcade Latin) and `Doto` (fine round dot-matrix Latin, SIL OFL 1.1; older files naming `DotGothic16` open as `Doto`)
+  `Poppins`, `Press Start 2P` (pixel/arcade Latin) and `Doto` (fine round dot-matrix Latin, SIL OFL 1.1, wght 550 / ROND 100 instance — the variable default wght 900 is far too heavy; older files naming `DotGothic16` open as `Doto`)
 have no Bangla glyphs, so Bangla letters
   fall back while Latin letters use the chosen font — exactly as the
   page preview shows.
