@@ -22,11 +22,10 @@ files.
   both auto-downscaled on the page.
 - Import validates everything before applying; a bad file changes nothing.
 - Bangla/English UI (English by default), light/dark page modes, harmony
-  suggestions, mobile sticky preview. Undo is Ctrl+Z only.
+  suggestions, mobile sticky preview, preset search and favourites, undo/redo buttons.
 
 ## Privacy
 
 Everything runs on the visitor's device. Photos and themes are never sent
-anywhere; there are no trackers. The only external request is Google Fonts
-(Tenor Sans, Allura, Baloo Da 2, Hind Siliguri, Roboto,
-Noto Sans Bengali, Tiro Bangla, Galada, Atma, Mina, Poppins, Comfortaa).
+anywhere; there are no trackers and no external requests at all — every
+font is self-hosted from this repository (fonts/).

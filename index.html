@@ -13,9 +13,6 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 </script>
 <link rel="icon" href="data:," />
 <title>Lipik Studio — নিজের কীবোর্ড নিজের সাজে</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Tenor+Sans&family=Allura&family=Baloo+Da+2:wght@600;700;800&family=Hind+Siliguri:wght@400;500;600;700&family=Roboto:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;700&family=Tiro+Bangla&family=Galada&family=Atma:wght@500;600;700&family=Poppins:wght@500;600;700&family=Press+Start+2P&display=swap" rel="stylesheet" />
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
@@ -204,6 +201,44 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 @font-face{font-family:"Press Start 2P";src:url("fonts/press-start-2p.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"Doto";src:url("fonts/doto.woff2") format("woff2");font-display:swap}
 @font-face{font-family:"SolaimanLipi";src:url("fonts/solaimanlipi.woff2") format("woff2");font-display:swap}
+/* self-hosted fonts (no Google Fonts request leaves the device) */
+@font-face{font-family:"Allura";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/allura-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Atma";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/atma-500-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Atma";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/atma-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Atma";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/atma-600-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Atma";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/atma-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Atma";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/atma-700-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Atma";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/atma-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Baloo Da 2";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/baloo-da-2-600-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Baloo Da 2";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/baloo-da-2-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Baloo Da 2";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/baloo-da-2-700-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Baloo Da 2";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/baloo-da-2-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Baloo Da 2";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/baloo-da-2-800-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Baloo Da 2";font-style:normal;font-weight:800;font-display:swap;src:url("fonts/baloo-da-2-800-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Galada";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/galada-400-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Galada";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/galada-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/hind-siliguri-400-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/hind-siliguri-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/hind-siliguri-500-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/hind-siliguri-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/hind-siliguri-600-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/hind-siliguri-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/hind-siliguri-700-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Hind Siliguri";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/hind-siliguri-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/noto-sans-bengali-400-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/noto-sans-bengali-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/noto-sans-bengali-700-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Noto Sans Bengali";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/noto-sans-bengali-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/poppins-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/poppins-600-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Poppins";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/poppins-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/roboto-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/roboto-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Roboto";font-style:normal;font-weight:700;font-display:swap;src:url("fonts/roboto-700-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Tenor Sans";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/tenor-sans-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Tiro Bangla";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/tiro-bangla-400-bengali.woff2") format("woff2");unicode-range:U+0951-0952, U+0964-0965, U+0980-09FE, U+1CD0, U+1CD2, U+1CD5-1CD6, U+1CD8, U+1CE1, U+1CEA, U+1CED, U+1CF2, U+1CF5-1CF7, U+200C-200D, U+20B9, U+25CC, U+A8F1, U+11DF0-11DF1}
+@font-face{font-family:"Tiro Bangla";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/tiro-bangla-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
   /* font picker */
   .font-toggle{width:100%;display:flex;align-items:center;gap:8px;background:none;border:0;padding:2px 0;color:inherit;font:inherit;text-align:left;cursor:pointer}
   .font-toggle h2{margin:0}
@@ -926,6 +961,40 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .my-del svg{width:9px;height:9px}
 .my-empty{font-size:12px;margin:6px 2px 0}
 .kb .pattern-layer{position:absolute;inset:0;z-index:2;pointer-events:none;background-repeat:repeat;background-size:22.222cqw 22.222cqw}
+
+/* 2026-12-18 five upgrades: search/favourite, undo/redo, categories,
+   wordmark intro. Preview geometry untouched. */
+header h1{animation:wordmark-in .7s var(--ease) both}
+header h1 .thin{display:inline-block;animation:wordmark-studio .7s var(--ease) .18s both}
+@keyframes wordmark-in{from{opacity:0;transform:translateY(7px);letter-spacing:.04em}to{opacity:1;transform:none;letter-spacing:0}}
+@keyframes wordmark-studio{0%{opacity:0;transform:translateY(6px)}60%{opacity:1;text-shadow:.9px 0 0 #16a34a,-.4px 0 0 #16a34a,0 0 14px rgba(22,163,74,.55)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){header h1,header h1 .thin{animation:none}}
+.name-reset-row{grid-template-columns:auto auto 1fr auto auto}
+.name-reset-row .hist-btn{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;display:grid;place-items:center;background:transparent;border:0;box-shadow:none;color:var(--ink);opacity:.75;transition:opacity .18s,transform .18s var(--ease)}
+.name-reset-row .hist-btn svg{width:18px;height:18px}
+.name-reset-row .hist-btn:active{transform:scale(.9)}
+.name-reset-row .hist-btn:disabled{opacity:.22;cursor:default}
+.preset-search{width:100%;box-sizing:border-box;margin:2px 0 10px;padding:11px 14px 11px 38px;border-radius:999px;border:1px solid var(--line);background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") no-repeat 13px center/16px;font:inherit;font-size:14.5px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
+.preset-search:focus{border-color:rgba(22,163,74,.6);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.preset .fav{position:absolute;top:4px;left:4px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:inherit;opacity:.55;transition:transform .18s var(--spring),opacity .18s;z-index:2}
+.preset .fav svg{width:14px;height:14px}
+.preset .fav.on{opacity:1;color:#e0245e}
+.preset .fav:active{transform:scale(1.25)}
+.preset{position:relative}
+#filterChips .chip{font-size:13.5px;padding:10px 2px}
+.preset-empty{grid-column:1/-1;text-align:center;color:var(--ink2);font-size:13.5px;padding:18px 8px}
+.cat{margin-top:14px}
+.cat-head{width:100%;display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 16px;color:inherit;font:inherit;text-align:left;cursor:pointer;box-shadow:0 8px 24px -20px rgba(20,26,46,.4);transition:border-color .2s,transform .18s var(--ease)}
+.cat-head:active{transform:scale(.995)}
+.cat-num{flex:none;font-family:"Baloo Da 2";font-weight:800;font-size:12px;color:#16a34a;background:rgba(22,163,74,.12);border-radius:8px;padding:3px 7px}
+.cat-head h2{font-size:16.5px;margin:0}
+.cat-head .chev{margin-left:auto;flex:none;width:18px;height:18px;color:var(--ink2);transition:transform .3s var(--ease)}
+.cat-head[aria-expanded="true"] .chev{transform:rotate(180deg)}
+.cat-body{display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows .38s var(--ease),opacity .3s var(--ease),visibility .38s}
+.cat-body.open{grid-template-rows:1fr;opacity:1;visibility:visible}
+.cat-inner{overflow:hidden;min-height:0}
+.cat-inner>.panel:first-child{margin-top:10px}
+@media(prefers-reduced-motion:reduce){.cat-body,.cat-head .chev{transition:none}}
 </style>
 </head>
 <body>
@@ -963,7 +1032,9 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
         </div></div>
         <div class="name-reset-row">
           <button class="btn dl-btn" id="quickDownloadBtn" type="button" title="Download theme" aria-label="Download theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></button>
+          <button class="btn hist-btn" id="undoBtn" type="button" title="Undo" aria-label="Undo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg></button>
           <button class="current-name" id="renameBtn" type="button" title="Rename"><b id="currentName">বৈশাখ</b></button>
+          <button class="btn hist-btn" id="redoBtn" type="button" title="Redo" aria-label="Redo" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg></button>
           <button class="btn reset-btn" id="resetBtn" type="button" title="Reset" aria-label="Reset"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/></svg></button>
         </div>
       </div>
@@ -1013,11 +1084,13 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 
       <section class="panel rise d2" id="step-preset">
         <div class="panel-head"><h2><span data-i18n="presetsH">প্রিসেট বাছুন</span></h2></div>
+        <input class="preset-search" id="presetSearch" type="search" placeholder="Search presets…" aria-label="Search presets" data-i18n-ph="searchPh" />
         <div class="chips" id="filterChips">
           <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
           <button class="chip" data-filter="dark" aria-pressed="false" data-i18n="dark">Dark</button>
           <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">Light</button>
           <button class="chip" data-filter="gradient" aria-pressed="false" data-i18n="gradient">Gradient</button>
+          <button class="chip" data-filter="fav" aria-pressed="false" data-i18n="favourites">Favourites</button>
         </div>
         <div class="chips family-chips" id="familyChips"><button class="chip" data-family="all" aria-pressed="true">All colours</button><button class="chip" data-family="warm" aria-pressed="false">Warm</button><button class="chip" data-family="cool" aria-pressed="false">Cool</button><button class="chip" data-family="green" aria-pressed="false">Green</button><button class="chip" data-family="pink" aria-pressed="false">Pink</button><button class="chip" data-family="neutral" aria-pressed="false">Neutral</button></div><div class="preset-grid" id="presetGrid"></div>
         <button class="btn preset-more" id="presetMoreBtn" type="button" data-i18n="morePresets">More</button>
@@ -1350,7 +1423,7 @@ var I18N = {
   langSegAria:"ভাষা বাছুন", langToast:"ভাষা: বাংলা",
   themeSegAria:"পেজের রং — লাইট বা ডার্ক", light:"লাইট", dark:"ডার্ক",
   lightTitle:"লাইট মোড", darkTitle:"ডার্ক মোড", lightOn:"লাইট মোড চালু হলো", darkOn:"ডার্ক মোড চালু হলো",
-  undo:"ফিরুন", undoTitle:"আগের অবস্থায় ফিরুন (Ctrl+Z)", undoAria:"আগের অবস্থায় ফিরুন",
+  undo:"ফিরুন", undoTitle:"আগের অবস্থায় ফিরুন (Ctrl+Z)", undoAria:"আগের অবস্থায় ফিরুন", redoAria:"আবার করুন", favourites:"পছন্দের", searchPh:"প্রিসেট খুঁজুন…", noPresetFound:"কোনো প্রিসেট পাওয়া গেল না", cat1:"প্রিসেট ও রং", cat2:"কী ও খুঁটিনাটি", cat3:"ব্যাকগ্রাউন্ড ও নকশা", cat4:"অক্ষর", cat5:"রূপ ও লাইব্রেরি",
   stepsAria:"থিম বানানোর ধাপ", stepPreset:"প্রিসেট", stepColors:"রং", stepPhoto:"ছবি", stepShare:"শেয়ার",
   boardAria:"বোর্ড", boardBangla:"বাংলা", boardPhonetic:"ফনেটিক", boardEnglish:"ইংরেজি",
   fixText:"লেখা ঠিক করুন", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
@@ -1431,7 +1504,7 @@ var I18N = {
   langSegAria:"Choose language", langToast:"Language: English",
   themeSegAria:"Page colour — light or dark", light:"Light", dark:"Dark",
   lightTitle:"Light mode", darkTitle:"Dark mode", lightOn:"Light mode on", darkOn:"Dark mode on",
-  undo:"Undo", undoTitle:"Go back to the previous state (Ctrl+Z)", undoAria:"Undo last change",
+  undo:"Undo", undoTitle:"Go back to the previous state (Ctrl+Z)", undoAria:"Undo last change", redoAria:"Redo", favourites:"Favourites", searchPh:"Search presets…", noPresetFound:"No preset found", cat1:"Presets & colours", cat2:"Keys & details", cat3:"Background & patterns", cat4:"Typography", cat5:"Variants & library",
   stepsAria:"Steps to make a theme", stepPreset:"Presets", stepColors:"Colours", stepPhoto:"Photo", stepShare:"Share",
   boardAria:"Board", boardBangla:"Bangla", boardPhonetic:"Phonetic", boardEnglish:"English",
   fixText:"Fix text", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
@@ -2002,9 +2075,12 @@ document.addEventListener("pointerdown", function(e){
   el.appendChild(ink);
   setTimeout(function(){ ink.remove(); }, 600);
 });
+var redoStack = [];
+function syncHistBtns(){ var u=$("undoBtn"), r=$("redoBtn"); if(u) u.disabled=!history.length; if(r) r.disabled=!redoStack.length; }
 function snapshot(){
   history.push(JSON.stringify({state:state, slots:variantSlots, editing:editingVariant}));
   if(history.length > 40) history.shift();
+  redoStack = []; syncHistBtns();
 }
 function luminance(hex){
   var n = parseInt(hex.slice(1),16);
@@ -2344,9 +2420,11 @@ $("harmonyRefresh").addEventListener("click", function(){
   renderHarmonies(true);
 });
 document.addEventListener("keydown", function(e){
-  if((e.ctrlKey||e.metaKey) && e.key.toLowerCase()==="z" &&
-     !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
-    e.preventDefault(); undoLast();
+  if((e.ctrlKey||e.metaKey) && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)){
+    var k=e.key.toLowerCase();
+    if(k==="z" && e.shiftKey){ e.preventDefault(); redoLast(); }
+    else if(k==="z"){ e.preventDefault(); undoLast(); }
+    else if(k==="y"){ e.preventDefault(); redoLast(); }
   }
 });
 
@@ -2517,7 +2595,23 @@ function miniKbSvg(p){
 }
 
 /* ---------------- presets ---------------- */
-var activePresetIdx = 0, presetFilter = "all", presetFamily = "all", presetsExpanded = false;
+var activePresetIdx = 0, presetFilter = "all", presetFamily = "all", presetsExpanded = false, presetQuery = "";
+var favPresets = {};
+try{ (JSON.parse(localStorage.getItem("lipik-fav-presets")||"[]")||[]).forEach(function(n){ favPresets[n]=1; }); }catch(e){}
+function presetKey(p){ return p.nameEn || p.name; }
+function presetMatches(p){
+  if(presetFilter === "light" && p.tag !== "light") return false;
+  if(presetFilter === "dark" && p.tag !== "dark") return false;
+  if(presetFilter === "mechanical" && p.style !== "mechanical") return false;
+  if(presetFilter === "gradient" && !p.gradient) return false;
+  if(presetFilter === "fav" && !favPresets[presetKey(p)]) return false;
+  if(presetFamily !== "all" && presetFamilyOf(p) !== presetFamily) return false;
+  if(presetQuery){
+    var hay = ((p.nameEn||"")+" "+(p.name||"")+" "+(p.nameBn||"")).toLowerCase();
+    if(hay.indexOf(presetQuery) < 0) return false;
+  }
+  return true;
+}
 function presetFamilyOf(p){ var c=p.colors.board, n=parseInt(c.slice(1),16), r=(n>>16)&255,g=(n>>8)&255,b=n&255, mx=Math.max(r,g,b),mn=Math.min(r,g,b); if(mx-mn<28) return "neutral"; var h=hexHue(c); if(h>=70&&h<170) return "green"; if(h>=285&&h<345) return "pink"; if(h<70||h>=345) return "warm"; return "cool"; }
 function clearActivePresetCard(){
   Array.prototype.forEach.call($("presetGrid").children, function(card){
@@ -2529,7 +2623,7 @@ function renderPresets(animateCards){
   var grid = $("presetGrid");
   /* cards only depend on filter + language: on preset apply just move
      the selected check instead of rebuilding all cards (jank) */
-  var renderKey = presetFilter + "|" + presetFamily + "|" + lang + "|" + presetsExpanded;
+  var renderKey = presetFilter + "|" + presetFamily + "|" + lang + "|" + presetsExpanded + "|" + presetQuery + "|" + Object.keys(favPresets).join(",");
   if(!animateCards && renderKey === lastPresetRenderKey && grid.children.length){
     Array.prototype.forEach.call(grid.children, function(card){
       card.classList.toggle("active", Number(card.dataset.pi) === activePresetIdx);
@@ -2538,21 +2632,10 @@ function renderPresets(animateCards){
   }
   lastPresetRenderKey = renderKey;
   grid.innerHTML = ""; var shown = 0, matched = 0;
-  PRESETS.forEach(function(p){
-    if(presetFilter === "light" && p.tag !== "light") return;
-    if(presetFilter === "dark" && p.tag !== "dark") return;
-    if(presetFilter === "mechanical" && p.style !== "mechanical") return;
-    if(presetFilter === "gradient" && !p.gradient) return;
-    if(presetFamily !== "all" && presetFamilyOf(p) !== presetFamily) return;
-    matched++;
-  });
+  PRESETS.forEach(function(p){ if(presetMatches(p)) matched++; });
   $("presetMoreBtn").hidden = presetsExpanded || matched <= 30;
   PRESETS.forEach(function(p, pi){
-    if(presetFilter === "light" && p.tag !== "light") return;
-    if(presetFilter === "dark" && p.tag !== "dark") return;
-    if(presetFilter === "mechanical" && p.style !== "mechanical") return;
-    if(presetFilter === "gradient" && !p.gradient) return;
-    if(presetFamily !== "all" && presetFamilyOf(p) !== presetFamily) return;
+    if(!presetMatches(p)) return;
     if(!presetsExpanded && shown >= 30) return;
     var c = p.colors;
     var b = document.createElement("button");
@@ -2567,12 +2650,20 @@ function renderPresets(animateCards){
       ? "linear-gradient(" + p.angle + "deg," + c.board + "," + c.board2 + ")" : c.board;
     b.style.color = luminance(c.board) > 0.55 ? "#1b2420" : "#f4f7f4";
     b.innerHTML =
+      '<span class="fav' + (favPresets[presetKey(p)] ? ' on' : '') + '" role="button" aria-label="Favourite"><svg viewBox="0 0 24 24" fill="' + (favPresets[presetKey(p)] ? 'currentColor' : 'none') + '" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.4 5 7.8 5c1.7 0 3.3.9 4.2 2.3C12.9 5.9 14.5 5 16.2 5c2.4 0 4.3 2 4.3 4.6 0 3.7-3.5 6.9-8.5 10.9Z"/></svg></span>' +
       '<span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span>' +
       '<span class="pname"></span><span class="ptag">' + styleName(p.style) + '</span>' +
       '<span class="mini-kb" style="background:' + (p.gradient
         ? "linear-gradient(" + p.angle + "deg," + c.board + "," + c.board2 + ")" : c.board) +
       '">' + miniKbSvg(p) + '</span>';
     b.querySelector(".pname").textContent = displayPresetName(p);
+    b.querySelector(".fav").addEventListener("click", function(e){
+      e.stopPropagation(); e.preventDefault();
+      var k = presetKey(p);
+      if(favPresets[k]) delete favPresets[k]; else favPresets[k] = 1;
+      try{ localStorage.setItem("lipik-fav-presets", JSON.stringify(Object.keys(favPresets))); }catch(err){}
+      lastPresetRenderKey = null; renderPresets(false);
+    });
     b.addEventListener("click", function(){
       snapshot();
       activePresetIdx = pi;
@@ -2641,6 +2732,15 @@ $("filterChips").addEventListener("click", function(e){
 $("presetMoreBtn").addEventListener("click", function(){
   presetsExpanded = true; renderPresets(true);
 });
+$("presetSearch").addEventListener("input", function(){
+  presetQuery = this.value.trim().toLowerCase();
+  presetsExpanded = !!presetQuery;
+  renderPresets(false);
+  if(presetQuery && !$("presetGrid").children.length){
+    var d=document.createElement("div"); d.className="preset-empty"; d.textContent=t("noPresetFound");
+    $("presetGrid").appendChild(d);
+  }
+});
 
 /* ---------------- colour controls ---------------- */
 var colorInputs = {}; var lockedColors = {}; var colorsExpanded = false;
@@ -2707,7 +2807,7 @@ function renderColorRows(){
 /* colour pickers stream 'input' then one 'change': keep one undo step per pick */
 var prePickState = null;
 function snapshotBefore(){
-  if(prePickState){ history.push(prePickState); if(history.length > 40) history.shift();
+  if(prePickState){ history.push(prePickState); if(history.length > 40) history.shift(); redoStack=[]; syncHistBtns();
     prePickState = null; }
 }
 document.addEventListener("pointerdown", function(e){
@@ -3098,9 +3198,7 @@ $("resetBtn").addEventListener("click", function(){
   morphApply(function(){ syncAll(); renderKeys(); });
   renderPresets(false);
 });
-function undoLast(){
-  if(!history.length) return;
-  var snap = JSON.parse(history.pop());
+function applySnap(snap){
   if(snap && snap.state){ state = snap.state; variantSlots = snap.slots || {day:null,night:null}; editingVariant = snap.editing || "day"; }
   else state = snap;
   syncVariantSeg();
@@ -3108,9 +3206,20 @@ function undoLast(){
   PRESETS.forEach(function(p, pi){
     if(state.name === p.name || state.name === p.nameBn || state.name === p.nameEn) activePresetIdx = pi;
   });
-  syncAll(); renderKeys();
+  syncAll(); renderKeys(); syncHistBtns();
 }
-
+function undoLast(){
+  if(!history.length) return;
+  redoStack.push(JSON.stringify({state:state, slots:variantSlots, editing:editingVariant}));
+  applySnap(JSON.parse(history.pop()));
+}
+function redoLast(){
+  if(!redoStack.length) return;
+  history.push(JSON.stringify({state:state, slots:variantSlots, editing:editingVariant}));
+  applySnap(JSON.parse(redoStack.pop()));
+}
+$("undoBtn").addEventListener("click", undoLast);
+$("redoBtn").addEventListener("click", redoLast);
 /* ---------------- export / import ---------------- */
 function exportVariant(v){
   return { colors:clone(v.colors), gradient:v.gradient, angle:v.angle,
@@ -3780,6 +3889,47 @@ function restoreDraft(){
     return true;
   }catch(e){ return false; }
 }
+
+
+/* ---- five categories, collapsible premium (2026-12-18) ----
+   Existing panels are moved, not rebuilt: preview, ids and the
+   theme format are untouched. Style/number-row stay loose above
+   presets exactly as before. */
+(function(){
+  var col = document.querySelector(".controls-col"); if(!col) return;
+  function panel(id){ return document.getElementById(id); }
+  var paintPanel = null;
+  Array.prototype.forEach.call(col.querySelectorAll("section.panel"), function(sec){
+    if(!sec.id) paintPanel = sec;
+  });
+  var toggleRows = Array.prototype.slice.call(col.querySelectorAll(".numrow-line")).slice(1); /* hints/caps/snow */
+  var cats = [
+    {key:"cat1", num:"01", open:true,  nodes:[panel("step-preset"), panel("step-colors")]},
+    {key:"cat2", num:"02", open:false, nodes:toggleRows.concat([panel("step-special"), paintPanel])},
+    {key:"cat3", num:"03", open:false, nodes:[panel("step-bg")]},
+    {key:"cat4", num:"04", open:false, nodes:[panel("step-font")]},
+    {key:"cat5", num:"05", open:false, nodes:[panel("step-mythemes"), panel("step-export")]}
+  ];
+  var anchor = document.querySelector(".shuffle-row");
+  cats.forEach(function(c){
+    var wrap = document.createElement("div"); wrap.className = "cat";
+    var head = document.createElement("button");
+    head.type = "button"; head.className = "cat-head";
+    head.setAttribute("aria-expanded", c.open ? "true" : "false");
+    head.innerHTML = '<span class="cat-num">' + c.num + '</span><h2><span data-i18n="' + c.key + '"></span></h2>' +
+      '<svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
+    var body = document.createElement("div"); body.className = "cat-body" + (c.open ? " open" : "");
+    var inner = document.createElement("div"); inner.className = "cat-inner";
+    body.appendChild(inner); wrap.appendChild(head); wrap.appendChild(body);
+    c.nodes.forEach(function(n){ if(n) inner.appendChild(n); });
+    head.addEventListener("click", function(){
+      var open = body.classList.toggle("open");
+      head.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+    anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+    anchor = wrap;
+  });
+})();
 
 renderColorRows();
 syncAll();
