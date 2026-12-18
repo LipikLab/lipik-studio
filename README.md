@@ -19,11 +19,12 @@ files.
 - Generic presets only; signature designs stay inside the app.
 - Background photo capped at 500 KB, auto-downscaled on the page.
 - Import validates everything before applying; a bad file changes nothing.
-- Bangla/English UI, light/dark page modes, contrast warning, harmony
-  suggestions, undo, mobile sticky preview.
+- Bangla/English UI (English by default), light/dark page modes, harmony
+  suggestions, mobile sticky preview. Undo is Ctrl+Z only.
 
 ## Privacy
 
 Everything runs on the visitor's device. Photos and themes are never sent
 anywhere; there are no trackers. The only external request is Google Fonts
-(Baloo Da 2, Hind Siliguri, Roboto, Noto Sans Bengali).
+(Tenor Sans, Allura, Baloo Da 2, Hind Siliguri, Roboto,
+Noto Sans Bengali).
