@@ -901,18 +901,21 @@ header .header-actions{position:absolute;top:0;right:2px;margin:0;flex-wrap:nowr
 @media(min-width:700px){header{padding-top:44px}}
 /* Preview height never changes (user 2026-12-18) */
 .kb{aspect-ratio:1080/777}
-/* Special-day cards: premium glow halo, same grid (user 2026-12-18).
-   Halo contained within the 11px grid gap — no scale, ring+glow
-   reach at most ~5px past the card edge, never over neighbours. */
+/* Special-day cards: thin 2px bright multicolour running border
+   (demo approved by user 2026-12-18). Ring sits ON the card edge
+   (::before mask ring, no scale); glow reaches at most ~5px past
+   the edge, inside the grid gap — never over neighbours. */
+@property --occ-a{syntax:'<angle>';initial-value:0deg;inherits:false}
+@keyframes occ-run{to{--occ-a:360deg}}
 .preset.occasion-card{position:relative;z-index:1;
-  box-shadow:0 0 0 1px rgba(255,255,255,.9),
-  0 0 0 2.5px color-mix(in srgb,var(--occ,#0e9f5a) 92%,#fff),
-  0 0 5px 0 color-mix(in srgb,var(--occ,#0e9f5a) 55%,transparent),
-  0 5px 9px -6px color-mix(in srgb,var(--occ,#0e9f5a) 65%,transparent);
-  animation:occ-halo 2.8s ease-in-out infinite}
-@keyframes occ-halo{0%,100%{box-shadow:0 0 0 1px rgba(255,255,255,.9),0 0 0 2.5px color-mix(in srgb,var(--occ,#0e9f5a) 88%,#fff),0 0 4px 0 color-mix(in srgb,var(--occ,#0e9f5a) 45%,transparent),0 5px 9px -6px color-mix(in srgb,var(--occ,#0e9f5a) 55%,transparent)}
-50%{box-shadow:0 0 0 1px rgba(255,255,255,.95),0 0 0 2.5px color-mix(in srgb,var(--occ,#0e9f5a) 100%,#fff),0 0 5px 0 color-mix(in srgb,var(--occ,#0e9f5a) 62%,transparent),0 5px 9px -6px color-mix(in srgb,var(--occ,#0e9f5a) 70%,transparent)}}
-@media(prefers-reduced-motion:reduce){.preset.occasion-card{animation:none}}
+  box-shadow:0 0 5px 0 rgba(255,149,0,.55),0 5px 9px -6px rgba(255,149,0,.5)}
+.preset.occasion-card::before{content:"";position:absolute;inset:0;
+  border-radius:inherit;padding:2px;pointer-events:none;z-index:3;
+  background:conic-gradient(from var(--occ-a),#fff200,#ff9500,#ff2e93,#00ffe0,#00c2ff,#b537f2,#fff200);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  mask-composite:exclude;animation:occ-run 3.2s linear infinite}
+@media(prefers-reduced-motion:reduce){.preset.occasion-card::before{animation:none}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
