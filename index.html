@@ -539,6 +539,15 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.style-mechanical .key.func:active,.kb.style-mechanical .key.comma:active,
   .kb.style-mechanical .key.period:active,.kb.style-mechanical .key.globe:active{background:var(--func-pressed)}
   .kb.style-mechanical .key.enter:active{background:var(--accent-pressed)}
+  /* special keys: user colour wins over style defaults in every style */
+  .kb .krow.bottom .key.space{background:var(--spacebg,var(--keybg))}
+  .kb .krow.bottom .key.enter{background:var(--enterbg,var(--accentbg)); color:var(--enter-ink,#fff)}
+  .kb .krow.bottom .key.sym{background:var(--symbg,var(--funcbg))}
+  .kb .krow.bottom .key.space:active{background:var(--space-pressed,var(--key-pressed))}
+  .kb .krow.bottom .key.enter:active{background:var(--enter-pressed,var(--accent-pressed))}
+  .kb .krow.bottom .key.sym:active{background:var(--sym-pressed,var(--func-pressed))}
+  .kb .key.space.has-space-img{background-repeat:no-repeat}
+  .special-clear{flex:none}
   .kb.style-mechanical .key:active svg{transform:translate(-.528cqw,-.528cqw)}
   .kb.style-mechanical .key .hint{top:.6cqw; right:.52cqw}
   /* scroll performance: no fixed-attachment gradients, no backdrop blur,
@@ -899,6 +908,23 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
         <div class="harmony-grid" id="harmonyGrid"></div>
       </section>
 
+      <section class="panel" id="step-special">
+        <div class="panel-head"><h2><span data-i18n="specialH">Special keys</span></h2></div>
+        <p class="sub" data-i18n="specialSub">Give the spacebar, Enter and ?123 their own colours. The spacebar can also carry a photo.</p>
+        <div id="specialRows"></div>
+        <div class="btn-row" style="margin-top:10px">
+          <button class="btn" id="spaceImgPick" type="button"><span data-i18n="spaceImgPick">Spacebar photo</span></button>
+          <button class="btn hidden" id="spaceImgRemove" type="button" data-i18n="spaceImgRemove">Remove spacebar photo</button>
+        </div>
+        <input type="file" id="spaceImgFile" accept="image/*" class="hidden" />
+        <div id="spaceImgControls" class="hidden" style="margin-top:8px">
+          <div class="rowline"><div class="rlabel"><b data-i18n="spaceImgZoom">Photo zoom</b></div><span class="rval" id="spaceImgZoomVal">100%</span><input type="range" id="spaceImgZoom" min="100" max="300" step="5" value="100" /></div>
+          <div class="rowline"><div class="rlabel"><b data-i18n="spaceImgPosX">Photo left–right</b></div><span class="rval" id="spaceImgPosXVal">50%</span><input type="range" id="spaceImgPosX" min="0" max="100" step="1" value="50" /></div>
+          <div class="rowline"><div class="rlabel"><b data-i18n="spaceImgPosY">Photo up–down</b></div><span class="rval" id="spaceImgPosYVal">50%</span><input type="range" id="spaceImgPosY" min="0" max="100" step="1" value="50" /></div>
+          <p class="note" id="spaceImgNote"></p>
+        </div>
+      </section>
+
       <section class="panel">
         <div class="panel-head"><h2><span data-i18n="styleH">কী-স্টাইল দেখুন</span></h2></div>
         <div class="seg grow style-seg" id="styleSeg" role="group" aria-label="কী-স্টাইল" data-i18n-aria="styleSegAria">
@@ -1173,6 +1199,10 @@ var I18N = {
   paintClearH:"রাঙানো কী মুছুন", paintClearSub:"সব কী আগের রঙে ফিরবে", clearBtn:"মুছুন",
   paintNone:"কোনো কী রাঙানো হয়নি", paintCount:"{n}টি কী রাঙানো হয়েছে", paintCountOne:"{n}টি কী রাঙানো হয়েছে",
   paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
+  specialH:"বিশেষ কী", specialSub:"স্পেসবার, Enter আর ?১২৩-কে আলাদা রং দিন। স্পেসবারে ছবিও বসানো যাবে।",
+  specialSpace:"স্পেসবার", specialEnter:"Enter", specialSymbols:"?১২৩", specialAuto:"স্বয়ংক্রিয়", specialClear:"স্বয়ংক্রিয় করুন",
+  spaceImgPick:"স্পেসবারের ছবি", spaceImgRemove:"স্পেসবারের ছবি সরান", spaceImgZoom:"ছবি বড় করা", spaceImgPosX:"ছবি ডানে-বাঁয়ে", spaceImgPosY:"ছবি উপরে-নিচে",
+  spaceImgNote:"ছবি {kb} KB (সীমা ১০০ KB) — প্রিভিউতে স্পেসবার টেনে বা pinch করে বসানো যাবে।",
   bgH:"ব্যাকগ্রাউন্ড ছবি",
   bgSub:"Max 500 KB — larger photos shrink automatically.",
   bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান", photoColors:"ছবি থেকে রং", photoTheme:"ছবির থিম", photoColorsToast:"ছবির রং দিয়ে থিম তৈরি হলো",
@@ -1243,6 +1273,10 @@ var I18N = {
   paintClearH:"Clear painted keys", paintClearSub:"All keys return to their usual colour", clearBtn:"Clear",
   paintNone:"No keys painted", paintCount:"{n} keys painted", paintCountOne:"{n} key painted",
   paintOn:"Paint mode on — tap a key", paintOff:"Paint mode off",
+  specialH:"Special keys", specialSub:"Give the spacebar, Enter and ?123 their own colours. The spacebar can also carry a photo.",
+  specialSpace:"Spacebar", specialEnter:"Enter", specialSymbols:"?123", specialAuto:"Automatic", specialClear:"Use automatic",
+  spaceImgPick:"Spacebar photo", spaceImgRemove:"Remove spacebar photo", spaceImgZoom:"Photo zoom", spaceImgPosX:"Photo left–right", spaceImgPosY:"Photo up–down",
+  spaceImgNote:"Photo {kb} KB (limit 100 KB) — drag or pinch the spacebar in the preview to position it.",
   bgH:"Background photo",
   bgSub:"Put your own photo across the whole keyboard — up to 500 KB, larger photos shrink automatically. Skip this step if you don't want a photo.",
   bgPick:"Choose photo", bgRemove:"Remove photo", photoColors:"Colours from photo", photoTheme:"Photo theme", photoColorsToast:"Theme built from your photo's colours",
@@ -1403,6 +1437,7 @@ var state = {
   suggestedStyle:PRESETS[0].style,
   colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
   mixSeed:PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name, handPainted:{},
+  special:{space:null, enter:null, symbols:null},
   painted:mixPainted(PRESETS[0].colors, PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name)
 };
 /* painted = auto colour mix (from key/func/border/accent) with the
@@ -1421,6 +1456,20 @@ function refreshAutoMix(){
 /* background image lives outside undo history (it can be up to 500 KB) */
 var BG_MAX_BYTES = 500 * 1024;
 var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:88, zoom:100, posX:50, posY:50 };
+/* spacebar photo: shared by day/night like the background, outside undo */
+var SPACE_IMG_MAX_BYTES = 100 * 1024;
+var spaceImg = { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
+function emptySpecial(){ return {space:null, enter:null, symbols:null}; }
+function cloneSpecial(v){
+  var out = emptySpecial();
+  if(v && typeof v === "object") ["space","enter","symbols"].forEach(function(k){
+    if(typeof v[k] === "string" && /^#[0-9a-fA-F]{6}$/.test(v[k])) out[k] = v[k].toLowerCase();
+  });
+  return out;
+}
+function specialDefault(k){
+  return k === "enter" ? state.colors.accent : k === "symbols" ? state.colors.func : state.colors.key;
+}
 var board = "english", prevBoard = "english", shifted = false;
 /* day/night variants: colours only; background photo is shared by both */
 var variantSlots = { day:null, night:null };
@@ -1428,12 +1477,14 @@ var editingVariant = "day";
 function currentVariantData(){
   return { colors:clone(state.colors), gradient:state.gradient, angle:state.angle,
     painted:clone(state.painted), handPainted:clone(state.handPainted || {}),
+    special:cloneSpecial(state.special),
     mixSeed:(state.mixSeed === undefined ? null : state.mixSeed) };
 }
 function loadVariantData(v){
   state.colors = clone(v.colors); state.gradient = v.gradient; state.angle = v.angle;
   state.painted = clone(v.painted);
   state.handPainted = clone(v.handPainted || {});
+  state.special = cloneSpecial(v.special);
   state.mixSeed = (v.mixSeed === undefined ? null : v.mixSeed);
 }
 function syncVariantSeg(){
@@ -1462,6 +1513,7 @@ function switchVariant(to){
       nightPainted[k] = state.handPainted[k];
     });
     loadVariantData({ colors:c, gradient:true, angle:state.angle, painted:nightPainted,
+      special:cloneSpecial(state.special),
       handPainted:clone(state.handPainted || {}), mixSeed:nightSeed });
   }
   syncVariantSeg(); syncAll(); renderKeys(); pulsePreview();
@@ -1632,7 +1684,15 @@ function applyVars(){
   kb.style.setProperty("--key-pressed", adjustedColor(c.key));
   kb.style.setProperty("--func-pressed", adjustedColor(c.func));
   kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
-  var accN = parseInt(c.accent.slice(1),16);
+  var sp = cloneSpecial(state.special);
+  var effSpace = sp.space || c.key, effEnter = sp.enter || c.accent, effSym = sp.symbols || c.func;
+  kb.style.setProperty("--spacebg", hexToRgba(effSpace, keyAlpha));
+  kb.style.setProperty("--enterbg", hexToRgba(effEnter, keyAlpha));
+  kb.style.setProperty("--symbg", hexToRgba(effSym, keyAlpha));
+  kb.style.setProperty("--space-pressed", adjustedColor(effSpace));
+  kb.style.setProperty("--enter-pressed", adjustedColor(effEnter));
+  kb.style.setProperty("--sym-pressed", adjustedColor(effSym));
+  var accN = parseInt(effEnter.slice(1),16);
   var accBright = 0.299*((accN>>16)&255) + 0.587*((accN>>8)&255) + 0.114*(accN&255);
   kb.style.setProperty("--enter-ink", accBright >= 210 ? "#444444" : "#ffffff");
   kb.style.setProperty("--globe-ink",
@@ -1709,6 +1769,24 @@ function renderKeys(animateRows){
         if(hintEl) hintEl.style.color =
           contrastRatio(state.colors.hint, state.painted[kid]) >= 2.5
             ? state.colors.hint : contrastInk(state.painted[kid]);
+      }
+      var specialKind = key.a === "space" ? "space" : key.a === "enter" ? "enter" :
+        key.a === "symbols" ? "symbols" : null;
+      if(specialKind){
+        var spCol = cloneSpecial(state.special)[specialKind];
+        if(spCol){
+          b.classList.remove("painted");
+          b.style.background = hexToRgba(spCol, bg.dataUrl ? bg.keyOpacity/100 : 1);
+          b.style.color = contrastRatio(state.colors.text, spCol) >= 3
+            ? state.colors.text : contrastInk(spCol);
+        }
+        if(specialKind === "space" && spaceImg.dataUrl){
+          b.classList.add("has-space-img");
+          b.style.backgroundImage = "url(" + spaceImg.dataUrl + ")";
+          b.style.backgroundSize = spaceImg.zoom <= 100 ? "cover" : spaceImg.zoom + "% auto";
+          b.style.backgroundPosition = spaceImg.posX + "% " + spaceImg.posY + "%";
+          b.style.backgroundRepeat = "no-repeat";
+        }
       }
       b.setAttribute("aria-label", label);
       b.addEventListener("click", function(){ onKey(key, kid); });
@@ -1840,7 +1918,7 @@ function renderHarmonies(animateCards){
     b.setAttribute("aria-label", tf("harmonyAria", {name: v.name}));
     b.addEventListener("click", function(){
       snapshot();
-      state.colors = clone(c); state.gradient = true;
+      state.colors = clone(c); state.gradient = true; state.special = emptySpecial();
       if(state.mixSeed === null || state.mixSeed === undefined)
         state.mixSeed = "harmony-" + v.name;
       refreshAutoMix();
@@ -2073,6 +2151,7 @@ function renderPresets(animateCards){
         state.suggestedStyle = p.style;
         state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
         state.mixSeed = p.seed||p.nameEn||p.name; state.handPainted = {};
+        state.special = emptySpecial();
         state.painted = mixPainted(p.colors, state.mixSeed);
         variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
         /* a preset has no photo of its own — the user's background stays */
@@ -2224,6 +2303,100 @@ $("paintToggle").addEventListener("click", function(){
 });
 $("paintClear").addEventListener("click", function(){
   snapshot(); state.painted = {}; state.handPainted = {}; state.mixSeed = null; renderKeys(); syncPaintUI();
+});
+
+/* ---------------- special keys ---------------- */
+var SPECIAL_FIELDS = [
+  {key:"space", labelKey:"specialSpace"},
+  {key:"enter", labelKey:"specialEnter"},
+  {key:"symbols", labelKey:"specialSymbols"}
+];
+function renderSpecialRows(){
+  var wrap = $("specialRows"); if(!wrap) return;
+  wrap.innerHTML = "";
+  SPECIAL_FIELDS.forEach(function(f){
+    var row = document.createElement("div"); row.className = "color-row";
+    row.innerHTML = '<div class="clabel"><b></b><span></span></div>' +
+      '<button class="mini-btn special-clear" type="button"></button>' +
+      '<label class="swatch"><input type="color" /></label>';
+    row.querySelector(".clabel b").textContent = t(f.labelKey);
+    var clear = row.querySelector(".special-clear"), picker = row.querySelector('input[type="color"]');
+    clear.textContent = t("specialClear");
+    picker.setAttribute("aria-label", tf("colorPickAria", {name:t(f.labelKey)}));
+    picker.addEventListener("input", function(){
+      if(!state.special) state.special = emptySpecial();
+      state.special[f.key] = picker.value.toLowerCase();
+      markCustom(); renderKeys(); syncSpecialUI();
+    });
+    picker.addEventListener("change", function(){ snapshotBefore(); });
+    clear.addEventListener("click", function(){
+      snapshot();
+      if(!state.special) state.special = emptySpecial();
+      state.special[f.key] = null;
+      markCustom(); renderKeys(); syncSpecialUI();
+    });
+    row.dataset.special = f.key;
+    wrap.appendChild(row);
+  });
+  syncSpecialUI();
+}
+function syncSpecialUI(){
+  var sp = cloneSpecial(state.special);
+  Array.prototype.forEach.call($("specialRows").children, function(row){
+    var k = row.dataset.special, val = sp[k];
+    row.querySelector('input[type="color"]').value = val || specialDefault(k);
+    row.querySelector(".clabel span").textContent = val ? val.toUpperCase() : t("specialAuto");
+    row.querySelector(".special-clear").disabled = !val;
+  });
+  var has = !!spaceImg.dataUrl;
+  $("spaceImgRemove").classList.toggle("hidden", !has);
+  $("spaceImgControls").classList.toggle("hidden", !has);
+  $("spaceImgZoom").value = spaceImg.zoom; $("spaceImgZoomVal").textContent = spaceImg.zoom + "%";
+  $("spaceImgPosX").value = spaceImg.posX; $("spaceImgPosXVal").textContent = spaceImg.posX + "%";
+  $("spaceImgPosY").value = spaceImg.posY; $("spaceImgPosYVal").textContent = spaceImg.posY + "%";
+  $("spaceImgNote").textContent = has
+    ? tf("spaceImgNote", {kb:numStr(Math.max(1, Math.round(spaceImg.bytes / 1024)))}) : "";
+}
+function clearSpaceImg(){
+  spaceImg = { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
+  syncSpecialUI(); renderKeys();
+}
+$("spaceImgPick").addEventListener("click", function(){ $("spaceImgFile").click(); });
+$("spaceImgRemove").addEventListener("click", clearSpaceImg);
+$("spaceImgFile").addEventListener("change", function(){
+  var file = this.files && this.files[0]; this.value = "";
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast(t("chooseImage")); return; }
+  var url = URL.createObjectURL(file), image = new Image();
+  image.onload = function(){
+    URL.revokeObjectURL(url);
+    var w = image.naturalWidth, h = image.naturalHeight;
+    if(!w || !h || w > 12000 || h > 12000){ toast(t("imageBad")); return; }
+    /* spacebar is a wide strip: cap dimensions hard, then compress <= 100 KB */
+    var scale = Math.min(1, 840 / w, 240 / h), dataUrl = null, bytes = 0;
+    for(var attempt = 0; attempt < 24; attempt++){
+      var cw = Math.max(1, Math.round(w * scale)), ch = Math.max(1, Math.round(h * scale));
+      var canvas = document.createElement("canvas"); canvas.width = cw; canvas.height = ch;
+      var ctx = canvas.getContext("2d");
+      ctx.fillStyle = cloneSpecial(state.special).space || state.colors.key;
+      ctx.fillRect(0, 0, cw, ch); ctx.drawImage(image, 0, 0, cw, ch);
+      dataUrl = canvas.toDataURL("image/jpeg", Math.max(0.45, 0.9 - attempt * 0.06));
+      bytes = Math.round((dataUrl.length - dataUrl.indexOf(",") - 1) * 3 / 4);
+      if(bytes <= SPACE_IMG_MAX_BYTES) break;
+      scale *= 0.85;
+    }
+    if(bytes > SPACE_IMG_MAX_BYTES){ toast(t("imageTooBig")); return; }
+    spaceImg = { dataUrl:dataUrl, bytes:bytes, zoom:100, posX:50, posY:50 };
+    markCustom(); syncSpecialUI(); renderKeys();
+    toast(tf("imageSet", {kb:numStr(Math.max(1, Math.round(bytes / 1024)))}));
+  };
+  image.onerror = function(){ URL.revokeObjectURL(url); toast(t("imageOpenError")); };
+  image.src = url;
+});
+[["spaceImgZoom","zoom"],["spaceImgPosX","posX"],["spaceImgPosY","posY"]].forEach(function(pair){
+  $(pair[0]).addEventListener("input", function(){
+    spaceImg[pair[1]] = parseFloat(this.value); syncSpecialUI(); renderKeys();
+  });
 });
 
 /* ---------------- background image ---------------- */
@@ -2418,7 +2591,7 @@ $("shuffleBtn").addEventListener("click", function(){
   }
   Object.keys(lockedColors).forEach(function(k){ if(lockedColors[k]) state.colors[k] = preShuffle[k]; });
   state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
-  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; refreshAutoMix(); state.name = t("shuffleTheme");
+  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; state.special = emptySpecial(); refreshAutoMix(); state.name = t("shuffleTheme");
   activePresetIdx = null;
   clearActivePresetCard();
   morphApply(function(){ syncAll(); renderKeys(); });
@@ -2435,6 +2608,9 @@ $("shadeBtn").addEventListener("click", function(){
   snapshot();
   var deg = 25 + Math.floor(Math.random()*70);
   Object.keys(state.colors).forEach(function(k){ if(!lockedColors[k]) state.colors[k]=rotateHue(state.colors[k],deg); });
+  ["space","enter","symbols"].forEach(function(k){
+    if(state.special && state.special[k]) state.special[k] = rotateHue(state.special[k], deg);
+  });
   state.mixSeed = "shade"+Date.now(); state.handPainted = {}; refreshAutoMix();
   activePresetIdx = null;
   clearActivePresetCard();
@@ -2446,9 +2622,10 @@ $("resetBtn").addEventListener("click", function(){
   state = { name:displayPresetName(p), author:state.author, style:p.style,
     suggestedStyle:p.style, colors:clone(p.colors),
     gradient:p.gradient, angle:p.angle, mixSeed:p.seed||p.nameEn||p.name, handPainted:{},
+    special:emptySpecial(),
     painted:mixPainted(p.colors, p.seed||p.nameEn||p.name) };
   variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
-  clearBg();
+  clearBg(); clearSpaceImg();
   activePresetIdx = 0;
   morphApply(function(){ syncAll(); renderKeys(); });
   renderPresets(false);
@@ -2468,7 +2645,8 @@ function undoLast(){
 
 /* ---------------- export / import ---------------- */
 function exportVariant(v){
-  return { colors:clone(v.colors), gradient:v.gradient, angle:v.angle, painted:clone(v.painted) };
+  return { colors:clone(v.colors), gradient:v.gradient, angle:v.angle,
+    painted:clone(v.painted), special:cloneSpecial(v.special) };
 }
 function themeJSON(){
   variantSlots[editingVariant] = currentVariantData();
@@ -2478,12 +2656,16 @@ function themeJSON(){
     name:state.name || t("myTheme"), author:state.author || "",
     suggestedStyle:state.suggestedStyle || state.style, colors:clone(day.colors),
     gradient:day.gradient, angle:day.angle,
-    painted:clone(day.painted),
+    painted:clone(day.painted), special:cloneSpecial(day.special),
     variants:{ day:exportVariant(day),
       night: variantSlots.night ? exportVariant(variantSlots.night) : null },
     background: bg.dataUrl ? {
       dataUrl:bg.dataUrl, opacity:bg.opacity, keyOpacity:bg.keyOpacity,
       zoom:bg.zoom, posX:bg.posX, posY:bg.posY
+    } : null,
+    spacebar: spaceImg.dataUrl ? {
+      dataUrl:spaceImg.dataUrl, zoom:spaceImg.zoom,
+      posX:spaceImg.posX, posY:spaceImg.posY
     } : null
   };
 }
@@ -2550,7 +2732,17 @@ $("importFile").addEventListener("change", function(){
             vp[k] = v.painted[k].toLowerCase();
           });
         }
-        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp };
+        var vs = emptySpecial();
+        if(v.special !== undefined){
+          if(!v.special || typeof v.special !== "object" || Array.isArray(v.special)) throw new Error("bad special");
+          ["space","enter","symbols"].forEach(function(k){
+            var val = v.special[k];
+            if(val === undefined || val === null) vs[k] = null;
+            else if(typeof val === "string" && hexRe.test(val)) vs[k] = val.toLowerCase();
+            else throw new Error("bad special colour");
+          });
+        }
+        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp, special:vs };
       }
       var impDay = null, impNight = null;
       if(d.variants !== undefined){
@@ -2577,7 +2769,17 @@ $("importFile").addEventListener("change", function(){
           painted[k] = d.painted[k].toLowerCase();
         });
       }
-      var newBg = null;
+      var special = emptySpecial();
+      if(d.special !== undefined){
+        if(!d.special || typeof d.special !== "object" || Array.isArray(d.special)) throw new Error("bad special");
+        ["space","enter","symbols"].forEach(function(k){
+          var val = d.special[k];
+          if(val === undefined || val === null) special[k] = null;
+          else if(typeof val === "string" && hexRe.test(val)) special[k] = val.toLowerCase();
+          else throw new Error("bad special colour");
+        });
+      }
+      var newBg = null, newSpaceImg = null;
       if(d.background){
         var b = d.background;
         if(typeof b !== "object" || typeof b.dataUrl !== "string") throw new Error("bad bg");
@@ -2593,19 +2795,42 @@ $("importFile").addEventListener("change", function(){
           opacity:num(b.opacity,55,10,100), keyOpacity:num(b.keyOpacity,88,35,100),
           zoom:num(b.zoom,100,100,300), posX:num(b.posX,50,0,100), posY:num(b.posY,50,0,100) };
       }
+      if(d.spacebar){
+        var sb = d.spacebar;
+        if(typeof sb !== "object" || Array.isArray(sb) || typeof sb.dataUrl !== "string") throw new Error("bad spacebar");
+        if(!/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/]+={0,2}$/.test(sb.dataUrl)) throw new Error("bad spacebar");
+        var sbBytes = Math.round((sb.dataUrl.length - sb.dataUrl.indexOf(",") - 1) * 3 / 4);
+        if(sbBytes > SPACE_IMG_MAX_BYTES) throw new Error("spacebar too big");
+        function sbNum(v, def, lo, hi){
+          var n = v === undefined ? def : +v;
+          if(!isFinite(n) || n < lo || n > hi) throw new Error("bad spacebar num");
+          return n;
+        }
+        newSpaceImg = { dataUrl:sb.dataUrl, bytes:sbBytes,
+          zoom:sbNum(sb.zoom,100,100,300), posX:sbNum(sb.posX,50,0,100), posY:sbNum(sb.posY,50,0,100) };
+      }
       var suggested = ["flat","bordered","rounded","mechanical"].indexOf(d.suggestedStyle || d.style) >= 0
         ? (d.suggestedStyle || d.style) : null;
       /* everything validated — only now apply, colours + background only.
          Style, key shape/size and every app setting stay exactly as they are.
          A background photo must actually decode before anything changes. */
-      if(newBg){
-        var probe = new Image();
-        probe.onload = function(){
-          if(probe.naturalWidth > 0 && probe.naturalHeight > 0) applyImport();
-          else toast(t("importBad"));
-        };
-        probe.onerror = function(){ toast(t("importBad")); };
-        probe.src = newBg.dataUrl;
+      var probes = [];
+      if(newBg) probes.push(newBg.dataUrl);
+      if(newSpaceImg) probes.push(newSpaceImg.dataUrl);
+      if(probes.length){
+        var left = probes.length, failed = false;
+        probes.forEach(function(src){
+          var probe = new Image();
+          probe.onload = function(){
+            if(!(probe.naturalWidth > 0 && probe.naturalHeight > 0)) failed = true;
+            if(--left === 0){ if(failed) toast(t("importBad")); else applyImport(); }
+          };
+          probe.onerror = function(){
+            failed = true;
+            if(--left === 0) toast(t("importBad"));
+          };
+          probe.src = src;
+        });
         return;
       }
       applyImport();
@@ -2614,6 +2839,7 @@ $("importFile").addEventListener("change", function(){
       if(impDay){
         variantSlots = { day:impDay, night:impNight }; editingVariant = "day"; syncVariantSeg();
         colors = impDay.colors; d.gradient = impDay.gradient; angle = impDay.angle; painted = impDay.painted;
+        special = cloneSpecial(impDay.special);
       } else { variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg(); }
       state.colors = colors;
       state.name = typeof d.name === "string" && d.name ? d.name.slice(0,40) : t("importedTheme");
@@ -2621,6 +2847,7 @@ $("importFile").addEventListener("change", function(){
       state.gradient = !!d.gradient;
       state.angle = angle;
       state.painted = painted;
+      state.special = cloneSpecial(special);
       /* imported painted keys act as the auto mix: palette edits
          regenerate them, hand-painting from here on is preserved */
       state.handPainted = {};
@@ -2630,6 +2857,7 @@ $("importFile").addEventListener("change", function(){
         variantSlots.night.mixSeed = state.mixSeed + "-night"; }
       if(suggested) state.suggestedStyle = suggested;
       if(newBg){ bg = newBg; } else { bg.dataUrl = null; bg.bytes = 0; }
+      spaceImg = newSpaceImg || { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
       activePresetIdx = null;
       syncAll(); renderKeys();
       toast(tf("importOpened", {name: displayThemeName(state.name)}) +
@@ -2710,7 +2938,7 @@ $("langSeg").addEventListener("click", function(e){
 
 /* ---------------- sync + init ---------------- */
 function syncAll(){
-  renderPresets(); syncColorRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
+  renderPresets(); syncColorRows(); renderSpecialRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
   $("themeName").value = state.name || "";
   $("author").value = state.author || "";
   applyVars();
@@ -2749,12 +2977,12 @@ $("pasteImportBtn").addEventListener("click", function(){
   importThemeText(text);
 });
 $("shareLinkBtn").addEventListener("click", function(){
-  var data = themeJSON(); data.background = null;
+  var data = themeJSON(); data.background = null; data.spacebar = null;
   var bytes = new TextEncoder().encode(JSON.stringify(data));
   var bin = ""; bytes.forEach(function(b){ bin += String.fromCharCode(b); });
   var code = btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   var url = location.origin + location.pathname + "#t=" + code;
-  function done(){ toast(bg.dataUrl ? "Share link copied (photo not included)" : "Share link copied", true); }
+  function done(){ toast((bg.dataUrl || spaceImg.dataUrl) ? "Share link copied (photo not included)" : "Share link copied", true); }
   if(navigator.clipboard && navigator.clipboard.writeText)
     navigator.clipboard.writeText(url).then(done, function(){ prompt("Copy this link", url); });
   else prompt("Copy this link", url);
@@ -2778,10 +3006,13 @@ document.addEventListener("drop", function(e){
 (function(){
   var pointers = {}, start = null, dragged = false;
   kb.addEventListener("pointerdown", function(e){
-    if(!bg.dataUrl || paintMode) return;
+    if(paintMode) return;
+    var onSpace = e.target.closest && e.target.closest(".key.space");
+    var target = (onSpace && spaceImg.dataUrl) ? spaceImg : (bg.dataUrl ? bg : null);
+    if(!target) return;
     pointers[e.pointerId] = {x:e.clientX, y:e.clientY};
     var ids = Object.keys(pointers);
-    start = { posX:bg.posX, posY:bg.posY, zoom:bg.zoom,
+    start = { target:target, posX:target.posX, posY:target.posY, zoom:target.zoom,
       x:e.clientX, y:e.clientY,
       dist: ids.length === 2 ? Math.hypot(pointers[ids[0]].x-pointers[ids[1]].x,
                                           pointers[ids[0]].y-pointers[ids[1]].y) : 0 };
@@ -2794,17 +3025,20 @@ document.addEventListener("drop", function(e){
     if(ids.length === 2 && start.dist > 0){
       var d = Math.hypot(pointers[ids[0]].x-pointers[ids[1]].x,
                          pointers[ids[0]].y-pointers[ids[1]].y);
-      bg.zoom = Math.max(100, Math.min(300, Math.round(start.zoom * d / start.dist)));
+      start.target.zoom = Math.max(100, Math.min(300, Math.round(start.zoom * d / start.dist)));
       dragged = true;
     } else if(ids.length === 1){
       var dx = e.clientX - start.x, dy = e.clientY - start.y;
       if(Math.abs(dx) + Math.abs(dy) > 7) dragged = true;
       if(dragged){
-        bg.posX = Math.max(0, Math.min(100, Math.round(start.posX - dx / r.width * 100)));
-        bg.posY = Math.max(0, Math.min(100, Math.round(start.posY - dy / r.height * 100)));
+        start.target.posX = Math.max(0, Math.min(100, Math.round(start.posX - dx / r.width * 100)));
+        start.target.posY = Math.max(0, Math.min(100, Math.round(start.posY - dy / r.height * 100)));
       }
     }
-    if(dragged){ applyBg(); syncBgUI(); }
+    if(dragged){
+      if(start.target === spaceImg){ syncSpecialUI(); renderKeys(); }
+      else { applyBg(); syncBgUI(); }
+    }
   });
   function end(e){ delete pointers[e.pointerId]; if(!Object.keys(pointers).length) start = null; }
   kb.addEventListener("pointerup", end);
@@ -2822,7 +3056,7 @@ window.__lipikAutosave = function(){
     try{
       variantSlots[editingVariant] = currentVariantData();
       localStorage.setItem("lipik-studio-draft", JSON.stringify({
-        state:state, slots:variantSlots, editing:editingVariant, bg:bg, lang:lang }));
+        state:state, slots:variantSlots, editing:editingVariant, bg:bg, spaceImg:spaceImg, lang:lang }));
     }catch(e){}
   }, 700);
 };
@@ -2835,6 +3069,8 @@ function restoreDraft(){
     state = d.state; variantSlots = d.slots || {day:null,night:null};
     editingVariant = d.editing || "day";
     if(d.bg) bg = d.bg;
+    if(d.spaceImg && typeof d.spaceImg.dataUrl === "string") spaceImg = d.spaceImg;
+    state.special = cloneSpecial(state.special);
     activePresetIdx = null;
     syncVariantSeg(); syncAll(); renderKeys();
     return true;

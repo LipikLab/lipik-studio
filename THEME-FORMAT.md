@@ -12,6 +12,7 @@ identically so a theme made on the page looks exactly the same in the app
 - Hard caps (importer must reject above these, never crash):
   - Whole file ≤ 900 KB.
   - Background image decoded bytes ≤ 512,000 (500 KB).
+  - Spacebar image decoded bytes ≤ 102,400 (100 KB).
   - `painted` entries ≤ 200 per variant; each key ≤ 60 chars.
   - `name`, `author` ≤ 40 chars (truncate, do not reject).
 
@@ -28,6 +29,8 @@ identically so a theme made on the page looks exactly the same in the app
 | `gradient` | boolean | Day variant gradient on/off (mirror). |
 | `angle` | number 0–360 | Day variant gradient angle (mirror). |
 | `painted` | object | Day variant per-key colours (mirror). |
+| `special` | object | Day variant special-key colours (mirror, see Variant). |
+| `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
 
@@ -52,7 +55,8 @@ A file with no `variants` is a day-only theme built from the top-level
   },
   "gradient": true,
   "angle": 135,
-  "painted": { "<keyId>": "#rrggbb" }
+  "painted": { "<keyId>": "#rrggbb" },
+  "special": { "space": null, "enter": "#rrggbb", "symbols": null }
 }
 ```
 
@@ -65,6 +69,16 @@ A file with no `variants` is a day-only theme built from the top-level
 - `gradient` default `false`; `angle` default `135`, range 0–360.
 - `painted` default `{}`. Keys are app key ids; unknown ids are ignored
   by the app but must be preserved on re-export if possible.
+- `special` default all `null`. Optional per-variant overrides for three
+  keys only: `space` (spacebar), `enter` (Enter key), `symbols` (the
+  ?123 / ?১২৩ key that opens the symbols board — not the ABC/কখগ return
+  key). Each value is `null` (use the usual colour: `key` for space,
+  `accent` for enter, `func` for symbols) or `#rrggbb`. Any other value
+  rejects the whole file. A special colour wins over `painted` for that
+  key, in every style; shape, size and label ink rules stay as they are
+  (label ink follows the same contrast rule as painted keys; Enter ink
+  follows the accent-brightness rule applied to the effective colour).
+  Enter and ?123 take a colour only — no image.
 - Night variant: when `night` is null, the day variant is used always.
   When present, the app uses it exactly where it would use its
   Colour (night) choice. Importing never changes the day/night setting.
@@ -110,6 +124,27 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 - Decode and scale the image **once** at import/apply time, never per
   frame or per keystroke (typing must stay exactly as fast).
 
+## Spacebar photo object
+
+```json
+{
+  "dataUrl": "data:image/jpeg;base64,…",
+  "zoom": 100,
+  "posX": 50,
+  "posY": 50
+}
+```
+
+- Shared by both variants, like `background`. `null`/absent = no photo.
+- `dataUrl`: `data:image/(jpeg|png|webp);base64,…` only, decoded
+  ≤ 100 KB, must actually decode or the file is rejected. The page
+  downscales before export (max 840×240, then JPEG quality/scale steps).
+- Drawn clipped to the spacebar key face only, over its special/usual
+  colour, under the spacebar label. `zoom` 100–300 (default 100),
+  `posX`/`posY` 0–100 (default 50), same CSS cover/percentage mapping
+  as the background, against the spacebar rect instead of the keyboard
+  rect. Decode/scale once at import/apply, never per frame/keystroke.
+
 ## Import rules (app)
 
 1. Validate everything before applying anything. On any failure: show a
@@ -126,6 +161,9 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 ## Export rules (page and app)
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
-  day variant into the top-level `colors`/`gradient`/`angle`/`painted`.
+  day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`.
+  `special` and `spacebar` are optional additions within schemaVersion 1:
+  older readers ignore them, older files without them import with all
+  special colours automatic and no spacebar photo.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.

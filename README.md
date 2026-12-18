@@ -1,7 +1,8 @@
 # Lipik Studio
 
 Premium web page for making Lipik keyboard themes — colours, per-key paint,
-background photo, day/night variants — and sharing them as `.lipiktheme`
+background photo, spacebar photo,
+special-key colours (spacebar / Enter / ?123), day/night variants — and sharing them as `.lipiktheme`
 files.
 
 - `index.html` — the whole page, one self-contained file, no build step.
@@ -17,7 +18,8 @@ files.
   defaults (100% height): Bangla / Phonetic / English boards, all four
   styles (Flat, Bordered, Rounded, Mechanical) as preview only.
 - Generic presets only; signature designs stay inside the app.
-- Background photo capped at 500 KB, auto-downscaled on the page.
+- Background photo capped at 500 KB, spacebar photo at 100 KB,
+  both auto-downscaled on the page.
 - Import validates everything before applying; a bad file changes nothing.
 - Bangla/English UI (English by default), light/dark page modes, harmony
   suggestions, mobile sticky preview. Undo is Ctrl+Z only.
