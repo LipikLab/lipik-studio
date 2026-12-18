@@ -16,6 +16,30 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
 <style>
   button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.75rem; }
   body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+
+/* special-day occasion: subtle banner + accent, normal days untouched */
+.occasion{display:none;margin:2px 0 14px;padding:11px 16px;border-radius:16px;align-items:center;gap:10px;
+  background:linear-gradient(120deg,color-mix(in srgb,var(--occ,#0e9f5a) 16%,transparent),color-mix(in srgb,var(--occ,#0e9f5a) 6%,transparent));
+  border:1px solid color-mix(in srgb,var(--occ,#0e9f5a) 38%,transparent);position:relative;overflow:hidden}
+.occasion.on{display:flex}
+.occasion::after{content:"";position:absolute;inset:0;opacity:.16;pointer-events:none;
+  background-image:radial-gradient(circle at 6px 6px,var(--occ,#0e9f5a) 1.6px,transparent 1.7px);background-size:22px 22px}
+.occasion .occ-dot{width:9px;height:9px;border-radius:50%;background:var(--occ,#0e9f5a);flex:none;box-shadow:0 0 0 4px color-mix(in srgb,var(--occ,#0e9f5a) 22%,transparent)}
+.occasion b{font-size:14.5px;letter-spacing:.01em}
+.occasion span{font-size:12.5px;opacity:.75}
+
+/* Google-Doodle style header transform on special days */
+body.occasion-on header{position:relative}
+body.occasion-on .wm-lipik img{filter:drop-shadow(0 2px 10px color-mix(in srgb,var(--occ,#0e9f5a) 45%,transparent))}
+body.occasion-on .header-sub{position:relative;display:inline-block}
+body.occasion-on .header-sub::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:2px;border-radius:2px;
+  background:linear-gradient(90deg,transparent,var(--occ,#0e9f5a),transparent);background-size:200% 100%;
+  animation:occ-shine 3.2s ease-in-out infinite}
+@keyframes occ-shine{0%{background-position:120% 0}100%{background-position:-80% 0}}
+.occ-mote{position:absolute;border-radius:50%;background:var(--occ,#0e9f5a);opacity:0;pointer-events:none;
+  animation:occ-float 4.5s ease-in-out infinite}
+@keyframes occ-float{0%{transform:translateY(6px) scale(.7);opacity:0}35%{opacity:.75}70%{opacity:.5}100%{transform:translateY(-14px) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){.occ-mote,body.occasion-on .header-sub::after{animation:none}}
 </style>
 <style>
   :root{
@@ -1079,6 +1103,7 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
       </div>
     </div>
   </header>
+  <div class="occasion" id="occasionBanner" role="status"><span class="occ-dot"></span><b id="occTitle"></b><span id="occSub"></span></div>
 
 
   <div class="layout">
@@ -2909,6 +2934,73 @@ function clearActivePresetCard(){
   });
 }
 var lastPresetRenderKey = null;
+
+/* ---- special days (Bangladesh): relevant presets first + subtle decor.
+   Hijri via Intl islamic calendar when available, tabular fallback. ---- */
+function hijriParts(date){
+  try{
+    var parts=new Intl.DateTimeFormat("en-u-ca-islamic",{day:"numeric",month:"numeric"}).formatToParts(date);
+    var d=0,m=0; parts.forEach(function(x){ if(x.type==="day")d=+x.value; if(x.type==="month")m=+x.value; });
+    if(d&&m) return {day:d,month:m};
+  }catch(e){}
+  var jd=Math.floor(date.getTime()/86400000)+2440588;
+  var l=jd-1948440+10632, n=Math.floor((l-1)/10631); l=l-10631*n+354;
+  var j=Math.floor((10985-l)/5316)*Math.floor(50*l/17719)+Math.floor(l/5670)*Math.floor(43*l/15238);
+  l=l-Math.floor((30-j)/15)*Math.floor(17719*j/50)-Math.floor(j/16)*Math.floor(15238*j/43)+29;
+  var month=Math.floor(24*l/709), day=l-Math.floor(709*month/24);
+  return {day:day,month:month};
+}
+function occasionFor(date){
+  var mo=date.getMonth()+1, d=date.getDate(), h=hijriParts(date);
+  function between(m1,d1,m2,d2){ var v=mo*100+d; return v>=m1*100+d1 && v<=m2*100+d2; }
+  if(h.month===10&&h.day<=3) return {id:"eid",accent:"#0e9f5a",presets:["Eid Crescent","Ramadan Lantern"],en:"Eid Mubarak",bn:"ঈদ মোবারক",subEn:"Festive themes first",subBn:"উৎসবের থিম সবার আগে"};
+  if(h.month===12&&h.day>=9&&h.day<=13) return {id:"eid",accent:"#0e9f5a",presets:["Eid Crescent","Ramadan Lantern"],en:"Eid Mubarak",bn:"ঈদ মোবারক",subEn:"Festive themes first",subBn:"উৎসবের থিম সবার আগে"};
+  if(h.month===9) return {id:"ramadan",accent:"#c99700",presets:["Ramadan Lantern","Eid Crescent"],en:"Ramadan Mubarak",bn:"রমজান মোবারক",subEn:"Ramadan themes first",subBn:"রমজানের থিম সবার আগে"};
+  if(between(12,14,12,18)) return {id:"bijoy",accent:"#f42a41",presets:["Bijoy71","Bangladesh"],en:"Bijoy Dibosh",bn:"বিজয় দিবস",subEn:"16 December themes first",subBn:"১৬ ডিসেম্বরের থিম সবার আগে"};
+  if(between(3,24,3,27)) return {id:"independence",accent:"#006a4e",presets:["Bangladesh","Bijoy71"],en:"Independence Day",bn:"স্বাধীনতা দিবস",subEn:"26 March themes first",subBn:"২৬ মার্চের থিম সবার আগে"};
+  if(between(2,20,2,22)) return {id:"language",accent:"#006a4e",presets:["Bangladesh","Bijoy71"],en:"Language Martyrs' Day",bn:"শহীদ দিবস",subEn:"21 February themes first",subBn:"২১ ফেব্রুয়ারির থিম সবার আগে"};
+  if(between(4,12,4,16)) return {id:"boishakh",accent:"#d62828",presets:["Boishakh","Baishakhi Storm"],en:"Shubho Noboborsho",bn:"শুভ নববর্ষ",subEn:"Pohela Boishakh themes first",subBn:"পহেলা বৈশাখের থিম সবার আগে"};
+  if(between(2,13,2,16)) return {id:"falgun",accent:"#d94f7e",presets:["Falgun Bloom"],en:"Pohela Falgun",bn:"পহেলা ফাল্গুন",subEn:"Spring themes first",subBn:"বসন্তের থিম সবার আগে"};
+  if(between(10,8,10,25)) return {id:"puja",accent:"#b3202a",presets:["Durga Puja","Autumn Kash"],en:"Sharadiya Shubhechha",bn:"শারদীয় শুভেচ্ছা",subEn:"Puja season themes first",subBn:"পূজার থিম সবার আগে"};
+  if(between(6,15,7,31)) return {id:"monsoon",accent:"#2f9e94",presets:["Monsoon Rain","Shrabon Sky"],en:"Monsoon season",bn:"বর্ষাকাল",subEn:"Rainy-day themes first",subBn:"বর্ষার থিম সবার আগে"};
+  if(between(9,16,10,15)) return {id:"autumn",accent:"#4a90c4",presets:["Autumn Kash"],en:"Autumn",bn:"শরৎকাল",subEn:"Kash-flower themes first",subBn:"কাশফুলের থিম সবার আগে"};
+  if(between(11,16,12,13)) return {id:"hemanta",accent:"#a85f14",presets:["Hemanta Gold"],en:"Hemanta",bn:"হেমন্তকাল",subEn:"Harvest themes first",subBn:"হেমন্তের থিম সবার আগে"};
+  if(mo===12||mo===1) return {id:"winter",accent:"#4f8199",presets:["Winter Fog","Poush Morning","Winter Snow"],en:"Winter",bn:"শীতকাল",subEn:"Winter themes first",subBn:"শীতের থিম সবার আগে"};
+  if(between(3,15,4,11)) return {id:"chaitra",accent:"#dd5206",presets:["Chaitra Sun"],en:"Chaitra",bn:"চৈত্রকাল",subEn:"Summer themes first",subBn:"চৈত্রের থিম সবার আগে"};
+  return null;
+}
+var OCCASION=(function(){
+  var q=new URLSearchParams(location.search).get("date"); /* ?date=YYYY-MM-DD preview/test */
+  var now=q?new Date(q+"T12:00:00"):new Date();
+  return isNaN(now)?null:occasionFor(now);
+})();
+function occasionOrder(){
+  var idx=PRESETS.map(function(_,i){return i;});
+  if(!OCCASION) return idx;
+  var front=[];
+  OCCASION.presets.forEach(function(name){
+    PRESETS.forEach(function(p,i){ if((p.nameEn||p.name)===name) front.push(i); });
+  });
+  return front.concat(idx.filter(function(i){return front.indexOf(i)<0;}));
+}
+function renderOccasion(){
+  var b=$("occasionBanner"); if(!b) return;
+  if(!OCCASION){ b.classList.remove("on"); document.body.classList.remove("occasion-on"); return; }
+  document.body.classList.add("occasion-on");
+  document.body.style.setProperty("--occ",OCCASION.accent);
+  b.style.setProperty("--occ",OCCASION.accent);
+  var header=document.querySelector("header");
+  if(header && !header.querySelector(".occ-mote")){
+    [[8,6,5],[46,2,4],[72,10,6],[88,4,4],[30,52,4],[64,56,5]].forEach(function(m,i){
+      var s=document.createElement("span"); s.className="occ-mote";
+      s.style.left=m[0]+"%"; s.style.top=m[1]+"px"; s.style.width=m[2]+"px"; s.style.height=m[2]+"px";
+      s.style.animationDelay=(i*0.7)+"s"; header.appendChild(s);
+    });
+  }
+  $("occTitle").textContent=lang==="en"?OCCASION.en:OCCASION.bn;
+  $("occSub").textContent=lang==="en"?OCCASION.subEn:OCCASION.subBn;
+  b.classList.add("on");
+}
 function renderPresets(animateCards){
   var grid = $("presetGrid");
   /* cards only depend on filter + language: on preset apply just move
@@ -2924,7 +3016,8 @@ function renderPresets(animateCards){
   grid.innerHTML = ""; var shown = 0, matched = 0;
   PRESETS.forEach(function(p){ if(presetMatches(p)) matched++; });
   $("presetMoreBtn").hidden = presetsExpanded || matched <= 30;
-  PRESETS.forEach(function(p, pi){
+  occasionOrder().forEach(function(pi){
+    var p = PRESETS[pi];
     if(!presetMatches(p)) return;
     if(!presetsExpanded && shown >= 30) return;
     var c = p.colors;
@@ -4006,6 +4099,7 @@ function applyLanguage(next, animate){
   /* a preset/generated theme name follows the language; a name the user
      typed themselves is their own text and stays untouched */
   state.name = displayThemeName(state.name);
+  renderOccasion();
   renderColorRows();
   syncAll();
   if(animate && !prefersReduced() && document.querySelector(".wrap").animate){
