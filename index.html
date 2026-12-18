@@ -289,6 +289,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     transition:background-color .3s var(--ease), color .3s var(--ease),
       border-radius .3s var(--ease), box-shadow .12s var(--ease), transform .1s ease-out}
   .key .lbl-x{display:inline-block; transform:scaleX(.8)}
+  .key .kar-lbl{font-size:1.15em}
   .key .hint{position:absolute; top:.6cqw; right:.25cqw; font-size:calc(3.15cqw * var(--kb-font-scale,1)); line-height:1;
     color:var(--hint); font-weight:var(--hint-weight); pointer-events:none}
   .key.func{background:var(--funcbg); font-size:4.39cqw}
@@ -2215,18 +2216,20 @@ function renderKeys(animateRows){
         else if(state.uppercase && key.cls === "space") shown = label.toUpperCase();
         var lb = document.createElement("span");
         if(Array.from(shown).length > 2 && key.cls !== "space") lb.className = "lbl-x";
-        /* a lone vowel sign / combining mark takes an invisible base
-           so it draws as the bare sign, like the app board, instead
-           of with a dotted placeholder circle */
+        /* a lone vowel sign / combining mark takes a faint dotted
+           circle base so the sign itself reads clearly in every
+           font (bare marks blur together in display fonts) */
         if(/^[\u0981-\u0983\u09BC\u09BE-\u09CC\u09CD\u09D7]$/.test(shown)){
-          shown = "\u00A0" + shown;
-          lb.style.transform = "translateX(-.14em)";
-        }
-        lb.textContent = shown;
+          lb.className = (lb.className + " kar-lbl").trim();
+          lb.textContent = "\u25CC" + shown;
+        } else lb.textContent = shown;
         b.appendChild(lb);
       }
       if(key.h && state.showHints !== false && !(shifted && board === "bangla")){
-        var h = document.createElement("span"); h.className = "hint"; h.textContent = key.h;
+        var h = document.createElement("span"); h.className = "hint";
+        if(/^[\u0981-\u0983\u09BC\u09BE-\u09CC\u09CD\u09D7]$/.test(key.h)){
+          h.textContent = "\u25CC" + key.h;
+        } else h.textContent = key.h;
         b.appendChild(h);
       }
       if(state.painted[kid]){
