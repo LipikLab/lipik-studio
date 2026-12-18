@@ -1233,7 +1233,8 @@ header h1 .thin{display:inline-block;animation:wordmark-studio .7s var(--ease) .
   <footer>
     <p class="footer-main">Made with care by LipikLab</p>
     <p class="footer-privacy">Your theme, your phone. Nothing leaves your device.</p>
-    <p class="footer-copy">Lipik Studio © 2026</p>
+    <p class="footer-copy">Lipik Studio © 2026 LipikLab</p>
+    <p class="footer-copy" data-i18n="footerTerms">Please do not copy or redistribute this page, its presets or design without permission.</p>
   </footer>
 </div>
 <div class="drop-veil" id="dropVeil">Drop theme or photo</div><div class="toast" id="toast" role="status"></div>
@@ -1451,6 +1452,7 @@ var I18N = {
   exportBtn:"থিম নামান", copyBtn:"কোড কপি", importBtn:"থিম খুলুন",
   exportNote:"থিমে শুধু রং আর ব্যাকগ্রাউন্ড ছবি যাবে। ইমপোর্ট করলে কী-এর আকার, কীবোর্ডের উচ্চতা বা অ্যাপের কোনো সেটিং বদলাবে না।",
   footerText:"Studio · বাংলা লেখার নিজের কীবোর্ড, নিজের সাজে",
+  footerTerms:"অনুমতি ছাড়া এই পেজ, এর প্রিসেট বা ডিজাইন হুবহু কপি বা পুনর্বিতরণ করবেন না।",
   privacyNote:"সব ফোনেই হয়, কোথাও পাঠানো হয় না।",
   variantDay:"দিনের রূপ", variantNight:"রাতের রূপ", variantNote:"চাইলে রাতের জন্য আলাদা রং রাখুন — একই ফাইলে দুটোই যাবে। না রাখলে দিনের রূপটাই সবসময় চলবে।", variantAria:"থিমের রূপ বাছুন",
   myTheme:"নিজের থিম", shuffleTheme:"শাফল থিম", importedTheme:"আমদানি করা থিম",
@@ -1532,6 +1534,7 @@ var I18N = {
   exportBtn:"Download theme", copyBtn:"Copy code", importBtn:"Open theme",
   exportNote:"Only colours and the background photo go into the theme. Importing will not change key shape, keyboard height or any app setting.",
   footerText:"Studio · your own Bangla keyboard, styled your way",
+  footerTerms:"Please do not copy or redistribute this page, its presets or design without permission.",
   privacyNote:"Everything stays on your phone.",
   variantDay:"Day variant", variantNight:"Night variant", variantNote:"Optionally keep separate colours for night — both travel in one file. Without it, the day variant is always used.", variantAria:"Choose theme variant",
   myTheme:"My theme", shuffleTheme:"Shuffle theme", importedTheme:"Imported theme",
@@ -3211,7 +3214,7 @@ function themeJSON(){
   variantSlots[editingVariant] = currentVariantData();
   var day = variantSlots.day || currentVariantData();
   return {
-    format:"lipik-theme", schemaVersion:1,
+    format:"lipik-theme", schemaVersion:1, generator:"Made with Lipik Studio",
     name:state.name || t("myTheme"), author:state.author || "",
     suggestedStyle:state.suggestedStyle || state.style,
     font:validFont(state.font) || "default", numberRow:!!state.numberRow,
@@ -3277,6 +3280,7 @@ $("importFile").addEventListener("change", function(){
       if(!d || typeof d !== "object" || Array.isArray(d)) throw new Error("bad");
       if(d.format !== undefined && d.format !== "lipik-theme") throw new Error("bad");
       if(d.schemaVersion !== 1) throw new Error("bad version");
+      if(d.generator !== undefined && (typeof d.generator !== "string" || d.generator.length > 80)) throw new Error("bad generator");
       function validVariant(v){
         if(!v || typeof v !== "object" || Array.isArray(v)) throw new Error("bad variant");
         if(!v.colors || typeof v.colors !== "object") throw new Error("bad variant");

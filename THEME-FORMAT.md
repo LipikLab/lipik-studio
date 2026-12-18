@@ -22,6 +22,7 @@ identically so a theme made on the page looks exactly the same in the app
 |---|---|---|
 | `format` | string | Always `"lipik-theme"`. Reject if present and different. |
 | `schemaVersion` | number | `1`. Reject any other value. |
+| `generator` | string | Attribution, always `"Made with Lipik Studio"` when written by Lipik Studio. Optional on import (older files may lack it); if present it must be a string ≤ 80 chars, otherwise reject. Importers ignore its value; re-export from Lipik Studio writes it again, so export → import → export keeps it. |
 | `name` | string | Theme name shown in the app theme list. |
 | `author` | string | Creator name, may be empty. |
 | `font` | string | Letter font, shared by both variants (see Font). |
