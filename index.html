@@ -1166,6 +1166,11 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
           <span class="rval" id="keyOpacityVal">100%</span>
           <input type="range" id="keyOpacity" min="0" max="100" step="1" value="100" aria-label="কী-এর স্বচ্ছতা" data-i18n-aria="keyOpacity" />
         </div>
+        <div class="rowline">
+          <div class="rlabel"><b data-i18n="keyGlass">Key glass</b><span data-i18n="keyGlassSub">Glass sheen on every key</span></div>
+          <span class="rval" id="keyGlassVal">0%</span>
+          <input type="range" id="keyGlass" min="0" max="100" step="1" value="0" aria-label="Key glass" data-i18n-aria="keyGlass" />
+        </div>
         <div style="margin-top:6px">
           <div class="rowline">
             <div class="rlabel"><b data-i18n="gradientBoard">গ্র্যাডিয়েন্ট বোর্ড</b></div>
@@ -1219,6 +1224,16 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
           <button data-paint-target="key" aria-pressed="true" data-i18n="paintKey">Key</button>
           <button data-paint-target="label" aria-pressed="false" data-i18n="paintLabel">Letter</button>
         </div>
+        <div class="seg grow" id="paintGroupSeg" role="group" aria-label="Paint group" style="margin-top:8px">
+          <button data-group="single" aria-pressed="true" data-i18n="paintSingle">Single</button>
+          <button data-group="letters" aria-pressed="false" data-i18n="paintLetters">Letters</button>
+          <button data-group="numbers" aria-pressed="false" data-i18n="paintNumbers">Numbers</button>
+          <button data-group="selected" aria-pressed="false" data-i18n="paintSelected">Selected</button>
+        </div>
+        <div class="rowline">
+          <div class="rlabel"><b data-i18n="paintGroupApplyH">Paint the group</b><span id="paintGroupHint"></span></div>
+          <button class="mini-btn" id="paintGroupApply" type="button" data-i18n="paintGroupApply">Apply colour</button>
+        </div>
         <div class="rowline">
           <div class="rlabel"><b data-i18n="paintMode">পেইন্ট মোড</b><span id="paintCount">কোনো কী রাঙানো হয়নি</span></div>
           <div class="paint-tools">
@@ -1253,6 +1268,11 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
             <div class="rlabel"><b data-i18n="bgOpacity">ছবির ঘনত্ব</b></div>
             <span class="rval" id="bgOpacityVal">55%</span>
             <input type="range" id="bgOpacity" min="10" max="100" step="5" value="55" aria-label="ছবির ঘনত্ব" data-i18n-aria="bgOpacity" />
+          </div>
+          <div class="rowline">
+            <div class="rlabel"><b data-i18n="bgBlur">Blur under keys</b><span data-i18n="bgBlurSub">Photo softens behind the keys</span></div>
+            <span class="rval" id="bgBlurVal">0</span>
+            <input type="range" id="bgBlur" min="0" max="40" step="1" value="0" aria-label="Blur under keys" data-i18n-aria="bgBlur" />
           </div>
           <div class="rowline">
             <div class="rlabel"><b data-i18n="bgZoom">ছবি বড় করা</b></div>
@@ -1310,6 +1330,41 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
     <p class="footer-copy">Lipik Studio © 2026 LipikLab</p>
     <p class="footer-copy" data-i18n="footerTerms">Please do not copy or redistribute this page, its presets or design without permission.</p>
   </footer>
+</div>
+<style>
+.kb{--key-blur:0px;--glass-a:0}
+.kb.has-blur .key{backdrop-filter:blur(var(--key-blur));-webkit-backdrop-filter:blur(var(--key-blur))}
+.kb.has-blur.style-flat .key:not(.sym):not(.space):not(.enter),
+.kb.has-blur.style-rounded .key.comma,.kb.has-blur.style-rounded .key.period,
+.kb.has-blur.style-rounded .key.globe{backdrop-filter:none;-webkit-backdrop-filter:none}
+.kb.has-glass .key{box-shadow:inset 0 1px 0 rgba(255,255,255,var(--glass-a)),inset 0 -9px 15px rgba(255,255,255,calc(var(--glass-a)*.32))}
+.kb.has-glass.style-mechanical .key{box-shadow:.352cqw .352cqw 0 var(--kshadow),inset 0 1px 0 rgba(255,255,255,var(--glass-a)),inset 0 -9px 15px rgba(255,255,255,calc(var(--glass-a)*.32))}
+.kb.has-glass.style-bordered .key{box-shadow:inset 0 1px 0 rgba(255,255,255,var(--glass-a)),inset 0 -.185cqw 0 var(--kborder)}
+.key.selected{outline:2.5px solid var(--accent);outline-offset:-2.5px}
+.mini-kb.borders-on .mini-key{stroke:rgba(0,0,0,.42);stroke-width:3}
+.ip-veil{position:fixed;inset:0;z-index:200;background:rgba(8,12,20,.55);display:grid;place-items:center;padding:18px}
+.ip-veil[hidden]{display:none}
+.ip-card{background:var(--panel);color:var(--ink);border-radius:22px;padding:18px;width:min(430px,100%);box-shadow:0 24px 60px -18px rgba(0,0,0,.5)}
+.ip-card h2{margin:0 0 2px;font-size:19px}
+.ip-author{color:var(--ink2);font-size:13.5px;margin:0 0 12px;min-height:18px}
+.ip-kb{border-radius:16px;overflow:hidden}
+.ip-kb svg{display:block;width:100%;height:auto}
+.ip-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:14px 0 4px;font-weight:600}
+.ip-btns{display:flex;gap:10px;margin-top:14px}
+.ip-btns .btn{flex:1}
+</style>
+<div class="ip-veil" id="importPreview" hidden role="dialog" aria-modal="true" aria-labelledby="ipName">
+  <div class="ip-card">
+    <h2 id="ipName">Theme</h2>
+    <p class="ip-author" id="ipAuthor"></p>
+    <div class="ip-kb mini-kb" id="ipKb"></div>
+    <div class="ip-row"><span data-i18n="keyBorders">Key borders</span>
+      <button class="switch" id="ipBorders" type="button" aria-pressed="false" aria-label="Key borders" data-i18n-aria="keyBorders"></button></div>
+    <div class="ip-btns">
+      <button class="btn" id="ipCancel" type="button" data-i18n="cancelBtn">Cancel</button>
+      <button class="btn primary" id="ipApply" type="button" data-i18n="applyBtn">Apply theme</button>
+    </div>
+  </div>
 </div>
 <div class="drop-veil" id="dropVeil">Drop theme or photo</div><div class="toast" id="toast" role="status"></div>
 <script>
@@ -1505,7 +1560,7 @@ var I18N = {
   paintClearH:"রাঙানো কী মুছুন", paintClearSub:"সব কী আগের রঙে ফিরবে", clearBtn:"মুছুন",
   paintNone:"কোনো কী রাঙানো হয়নি", paintCount:"{n}টি কী রাঙানো হয়েছে", paintCountOne:"{n}টি কী রাঙানো হয়েছে",
   paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
-  paintKey:"কী", paintLabel:"অক্ষর",
+  paintKey:"কী", paintLabel:"অক্ষর", paintSingle:"একটা", paintLetters:"অক্ষরগুলো", paintNumbers:"সংখ্যাগুলো", paintSelected:"বাছাই করা", paintGroupApplyH:"দলটা রাঙান", paintGroupApply:"রং বসান", paintGroupDone:"{n}টি কী রাঙানো হলো", paintSelectFirst:"আগে পেইন্ট মোডে কী বাছাই করুন", keyGlass:"কী-এর কাচ", keyGlassSub:"প্রতিটা কী-তে কাচের ঝিলিক", bgBlur:"কী-র নিচে blur", bgBlurSub:"কী-র পেছনে ছবি নরম হবে", keyBorders:"কী-এর বর্ডার", applyBtn:"থিম বসান", cancelBtn:"বাতিল", byAuthor:"তৈরি করেছেন {name}",
   specialH:"বিশেষ কী", specialSub:"স্পেসবার, Enter আর ?১২৩-কে আলাদা রং দিন। স্পেসবারে ছবিও বসানো যাবে।",
   specialSpace:"স্পেসবার", specialEnter:"Enter", specialSymbols:"?১২৩", specialAuto:"স্বয়ংক্রিয়", specialClear:"স্বয়ংক্রিয় করুন",
   spaceImgPick:"স্পেসবারের ছবি", spaceImgRemove:"স্পেসবারের ছবি সরান", spaceImgZoom:"ছবি বড় করা", spaceImgPosX:"ছবি ডানে-বাঁয়ে", spaceImgPosY:"ছবি উপরে-নিচে",
@@ -1587,7 +1642,7 @@ var I18N = {
   paintClearH:"Clear painted keys", paintClearSub:"All keys return to their usual colour", clearBtn:"Clear",
   paintNone:"No keys painted", paintCount:"{n} keys painted", paintCountOne:"{n} key painted",
   paintOn:"Paint mode on — tap a key", paintOff:"Paint mode off",
-  paintKey:"Key", paintLabel:"Letter",
+  paintKey:"Key", paintLabel:"Letter", paintSingle:"Single", paintLetters:"Letters", paintNumbers:"Numbers", paintSelected:"Selected", paintGroupApplyH:"Paint the group", paintGroupApply:"Apply colour", paintGroupDone:"{n} keys painted", paintSelectFirst:"Select keys in paint mode first", keyGlass:"Key glass", keyGlassSub:"Glass sheen on every key", bgBlur:"Blur under keys", bgBlurSub:"Photo softens behind the keys", keyBorders:"Key borders", applyBtn:"Apply theme", cancelBtn:"Cancel", byAuthor:"by {name}",
   specialH:"Special keys", specialSub:"Give the spacebar, Enter and ?123 their own colours. The spacebar can also carry a photo.",
   specialSpace:"Spacebar", specialEnter:"Enter", specialSymbols:"?123", specialAuto:"Automatic", specialClear:"Use automatic",
   spaceImgPick:"Spacebar photo", spaceImgRemove:"Remove spacebar photo", spaceImgZoom:"Photo zoom", spaceImgPosX:"Photo left–right", spaceImgPosY:"Photo up–down",
@@ -1845,7 +1900,7 @@ function refreshAutoMix(){
 }
 /* background image lives outside undo history (it can be up to 500 KB) */
 var BG_MAX_BYTES = 500 * 1024;
-var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:100, zoom:100, posX:50, posY:50 };
+var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:100, blur:0, glass:0, zoom:100, posX:50, posY:50 };
 /* spacebar photo: shared by day/night like the background, outside undo */
 var SPACE_IMG_MAX_BYTES = 100 * 1024;
 var spaceImg = { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
@@ -2055,7 +2110,7 @@ function switchVariant(to){
   }
   syncVariantSeg(); syncAll(); renderKeys(); pulsePreview();
 }
-var paintMode = false, paintTarget = "key";
+var paintMode = false, paintTarget = "key", paintGroup = "single", selectedKeys = {};
 var history = [];
 
 var kb = $("kb"), keysEl = $("keys"), stripEl = $("strip");
@@ -2294,7 +2349,10 @@ function applyVars(){
   var fStack = fontStack(state.font);
   if(fStack) kb.style.setProperty("--kb-font", fStack);
   else kb.style.removeProperty("--kb-font");
+  kb.style.setProperty("--key-blur", ((bg.blur||0) * (kb.clientWidth||360) / 1080).toFixed(2) + "px");
+  kb.style.setProperty("--glass-a", ((bg.glass||0) / 100 * 0.55).toFixed(3));
   kb.className = "kb style-" + state.style + (state.snowCap ? " snow-cap" : "") + (paintMode ? " painting" : "") +
+    ((bg.blur > 0 && bg.dataUrl) ? " has-blur" : "") + (bg.glass > 0 ? " has-glass" : "") +
     ((state.numberRow && board !== "symbols" && board !== "moreSymbols" && board !== "numpad") ? " numrow" : "") +
     (state.textExplicit ? " text-explicit" : "");
   var patEl = $("patternLayer"), patStyle = patternLayerStyle(clonePattern(state.pattern));
@@ -2342,6 +2400,7 @@ function renderKeys(animateRows){
       b.style.flexGrow = key.w || 10;
       var kid = key.num ? "symbols:0:" + key.num : keyId(ri, key);
       b.dataset.kid = kid;
+      if(selectedKeys[kid]) b.classList.add("selected");
       var label = key.t;
       if(ICONS[key.t]){
         var roundedIcons = state.style === "rounded";
@@ -2451,6 +2510,10 @@ function renderKeys(animateRows){
 
 function onKey(key, kid){
   if(paintMode){
+    if(paintGroup === "selected"){
+      if(selectedKeys[kid]) delete selectedKeys[kid]; else selectedKeys[kid] = 1;
+      renderKeys(); syncPaintGroupHint(); return;
+    }
     var color = $("paintColor").value.toLowerCase();
     if(paintTarget === "label"){
       if(!state.labelPainted) state.labelPainted = {};
@@ -2769,7 +2832,8 @@ function miniKbSvg(p){
     var bgY = (777 - bgH) * ((p.bg.posY === undefined ? 50 : p.bg.posY) / 100);
     out += '<image href="' + p.bg.dataUrl + '" x="' + bgX.toFixed(1) + '" y="' + bgY.toFixed(1) +
       '" width="' + bgW.toFixed(1) + '" height="' + bgH.toFixed(1) +
-      '" preserveAspectRatio="xMidYMid slice" opacity="' + ((p.bg.opacity === undefined ? 55 : p.bg.opacity) / 100) + '"/>';
+      '\' preserveAspectRatio="xMidYMid slice" opacity="' + ((p.bg.opacity === undefined ? 55 : p.bg.opacity) / 100) + '"' +
+      (p.blur ? ' style="filter:blur(' + (p.blur/3).toFixed(1) + 'px)"' : "") + '/>';
   }
   var patT = clonePattern(p.pattern);
   var keyAlpha = effKeyAlpha(p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100), !!(p.bg && p.bg.dataUrl));
@@ -2777,7 +2841,7 @@ function miniKbSvg(p){
   if(shadows) out += '<path fill="' + c.shadow + '" d="' + shadows + '"/>';
   fillOrder.forEach(function(k){
     var f = fills[k];
-    out += '<path fill="' + f.fill + '"' +
+    out += '<path class="mini-key" fill="' + f.fill + '"' +
       (f.stroke ? ' stroke="' + f.stroke + '" stroke-width="3"' : "") +
       ' d="' + f.d + '"/>';
   });
@@ -2796,6 +2860,7 @@ function miniKbSvg(p){
       '" width="' + sW.toFixed(1) + '" height="' + sH.toFixed(1) +
       '" preserveAspectRatio="xMidYMid slice" clip-path="url(#spc-' + Math.round(spaceRect.x) + ')"/>';
   }
+  if(p.glass) out += '<rect width="1080" height="777" fill="#ffffff" opacity="' + (p.glass/100*0.14).toFixed(3) + '"/>';
   if(keyAlpha < 1) out += '</g>';
   labelOrder.forEach(function(k){
     var l = labels[k];
@@ -2923,11 +2988,11 @@ function renderPresets(animateCards){
           /* exact preset carries its own background (or none) */
           if(p.bg && p.bg.dataUrl){
             bg = { dataUrl:p.bg.dataUrl, bytes:dataUrlByteSize(p.bg.dataUrl),
-              opacity:p.bg.opacity, keyOpacity:p.bg.keyOpacity,
+              opacity:p.bg.opacity, keyOpacity:p.bg.keyOpacity, blur:p.bg.blur||p.blur||0, glass:p.bg.glass||p.glass||0,
               specialKeyOpacity:p.bg.specialKeyOpacity,
               zoom:p.bg.zoom, posX:p.bg.posX, posY:p.bg.posY };
           } else {
-            bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:(p.keyOpacity===undefined?100:p.keyOpacity), zoom:100, posX:50, posY:50 };
+            bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:(p.keyOpacity===undefined?100:p.keyOpacity), blur:p.blur||0, glass:p.glass||0, zoom:100, posX:50, posY:50 };
           }
           spaceImg = p.spaceImg && p.spaceImg.dataUrl
             ? { dataUrl:p.spaceImg.dataUrl, bytes:dataUrlByteSize(p.spaceImg.dataUrl),
@@ -3227,6 +3292,8 @@ function syncBgUI(){
   $("bgControls").classList.toggle("hidden", !has);
   $("bgOpacity").value = bg.opacity;   $("bgOpacityVal").textContent = bg.opacity + "%";
   $("keyOpacity").value = bg.keyOpacity; $("keyOpacityVal").textContent = bg.keyOpacity + "%";
+  $("bgBlur").value = bg.blur||0; $("bgBlurVal").textContent = bg.blur||0;
+  $("keyGlass").value = bg.glass||0; $("keyGlassVal").textContent = (bg.glass||0) + "%";
   $("bgZoom").value = bg.zoom;         $("bgZoomVal").textContent = bg.zoom + "%";
   $("bgPosX").value = bg.posX;         $("bgPosXVal").textContent = bg.posX + "%";
   $("bgPosY").value = bg.posY;         $("bgPosYVal").textContent = bg.posY + "%";
@@ -3348,12 +3415,16 @@ $("photoColorFile").addEventListener("change", function(){
 function bindBgSlider(id, valId, prop, rerender){
   $(id).addEventListener("input", function(){
     bg[prop] = parseFloat(this.value);
-    $(valId).textContent = this.value + "%";
+    $(valId).textContent = prop === "blur" ? this.value : this.value + "%";
     applyBg();
     if(rerender) renderKeys();
   });
 }
 bindBgSlider("bgOpacity", "bgOpacityVal", "opacity", false);
+bindBgSlider("bgBlur", "bgBlurVal", "blur", false);
+$("keyGlass").addEventListener("input", function(){
+  bg.glass = parseFloat(this.value); $("keyGlassVal").textContent = this.value + "%"; applyVars();
+});
 bindBgSlider("keyOpacity", "keyOpacityVal", "keyOpacity", true);
 bindBgSlider("bgZoom", "bgZoomVal", "zoom", false);
 bindBgSlider("bgPosX", "bgPosXVal", "posX", false);
@@ -3457,6 +3528,86 @@ function redoLast(){
 }
 $("undoBtn").addEventListener("click", undoLast);
 $("redoBtn").addEventListener("click", redoLast);
+/* ---------------- multi-select paint groups ---------------- */
+function groupKeyIds(group){
+  var ids = [];
+  if(group === "numbers"){
+    "1234567890".split("").forEach(function(d){ ids.push("symbols:0:" + d); });
+    return ids;
+  }
+  ["english","phonetic","bangla"].forEach(function(bd){
+    LAYOUTS[bd].slice(0,3).forEach(function(row, ri){
+      row.forEach(function(k){ if(!k.spacer && !k.f) ids.push(bd + ":" + ri + ":" + k.t); });
+    });
+  });
+  return ids;
+}
+function syncPaintGroupHint(){
+  var el = $("paintGroupHint"); if(!el) return;
+  var n = Object.keys(selectedKeys).length;
+  el.textContent = paintGroup === "selected" && n ? tf("paintGroupDone", {n:numStr(n)}) : "";
+}
+$("paintGroupSeg").addEventListener("click", function(e){
+  var btn = e.target.closest("button"); if(!btn) return;
+  paintGroup = btn.dataset.group;
+  Array.prototype.forEach.call(this.children, function(b){
+    b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+  });
+  if(paintGroup === "selected" && !paintMode) $("paintToggle").click();
+  syncPaintGroupHint();
+});
+$("paintGroupApply").addEventListener("click", function(){
+  var ids = paintGroup === "selected" ? Object.keys(selectedKeys)
+    : paintGroup === "single" ? [] : groupKeyIds(paintGroup);
+  if(!ids.length){ toast(t("paintSelectFirst")); return; }
+  snapshot();
+  var color = $("paintColor").value.toLowerCase();
+  if(paintTarget === "label"){
+    if(!state.labelPainted) state.labelPainted = {};
+    ids.forEach(function(id){ state.labelPainted[id] = color; });
+  } else {
+    if(!state.handPainted) state.handPainted = {};
+    ids.forEach(function(id){ state.handPainted[id] = color; });
+    refreshAutoMix();
+  }
+  markCustom(); renderKeys(); syncPaintUI();
+  toast(tf("paintGroupDone", {n:numStr(ids.length)}), true);
+});
+
+/* ---------------- import preview ---------------- */
+var pendingImportApply = null;
+function showImportPreview(applyFn, pv){
+  pendingImportApply = applyFn;
+  $("ipName").textContent = displayThemeName(pv.name);
+  $("ipAuthor").textContent = pv.author ? tf("byAuthor", {name:pv.author}) : "";
+  var kbEl = $("ipKb");
+  kbEl.style.background = pv.gradient
+    ? "linear-gradient(" + pv.angle + "deg," + pv.colors.board + "," + pv.colors.board2 + ")"
+    : pv.colors.board;
+  kbEl.classList.remove("borders-on");
+  $("ipBorders").setAttribute("aria-pressed", "false");
+  kbEl.innerHTML = miniKbSvg(pv);
+  $("importPreview").hidden = false;
+  $("ipApply").focus();
+}
+function hideImportPreview(){ $("importPreview").hidden = true; pendingImportApply = null; }
+$("ipBorders").addEventListener("click", function(){
+  var on = this.getAttribute("aria-pressed") !== "true";
+  this.setAttribute("aria-pressed", on ? "true" : "false");
+  $("ipKb").classList.toggle("borders-on", on);
+});
+$("ipApply").addEventListener("click", function(){
+  var fn = pendingImportApply; hideImportPreview();
+  if(fn) fn();
+});
+$("ipCancel").addEventListener("click", hideImportPreview);
+$("importPreview").addEventListener("click", function(e){
+  if(e.target === this) hideImportPreview();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && !$("importPreview").hidden) hideImportPreview();
+});
+
 /* ---------------- export / import ---------------- */
 function exportVariant(v){
   return { colors:clone(v.colors), gradient:v.gradient, angle:v.angle,
@@ -3474,7 +3625,7 @@ function themeJSON(){
     suggestedStyle:state.suggestedStyle || state.style,
     font:validFont(state.font) || "default", numberRow:!!state.numberRow,
     fontScale:state.fontScale || 1, showHints:state.showHints !== false, uppercase:!!state.uppercase, snowCap:!!state.snowCap,
-    keyOpacity:bg.keyOpacity,
+    keyOpacity:bg.keyOpacity, blur:bg.blur||0, glass:bg.glass||0,
     specialKeyOpacity:(bg.specialKeyOpacity === undefined ? null : bg.specialKeyOpacity),
     colors:clone(day.colors),
     gradient:day.gradient, angle:day.angle,
@@ -3485,7 +3636,7 @@ function themeJSON(){
     variants:{ day:exportVariant(day),
       night: variantSlots.night ? exportVariant(variantSlots.night) : null },
     background: bg.dataUrl ? {
-      dataUrl:bg.dataUrl, opacity:bg.opacity, keyOpacity:bg.keyOpacity,
+      dataUrl:bg.dataUrl, opacity:bg.opacity, keyOpacity:bg.keyOpacity, blur:bg.blur||0, glass:bg.glass||0,
       specialKeyOpacity:(bg.specialKeyOpacity === undefined ? null : bg.specialKeyOpacity),
       zoom:bg.zoom, posX:bg.posX, posY:bg.posY
     } : null,
@@ -3661,6 +3812,7 @@ $("importFile").addEventListener("change", function(){
         newBg = { dataUrl:b.dataUrl, bytes:estBytes,
           opacity:num(b.opacity,55,10,100), keyOpacity:num(b.keyOpacity,88,0,100),
           specialKeyOpacity:(b.specialKeyOpacity === undefined || b.specialKeyOpacity === null ? null : num(b.specialKeyOpacity,100,0,100)),
+          blur:num(b.blur,0,0,40), glass:num(b.glass,0,0,100),
           zoom:num(b.zoom,100,100,300), posX:num(b.posX,50,0,100), posY:num(b.posY,50,0,100) };
       }
       if(d.spacebar){
@@ -3687,6 +3839,11 @@ $("importFile").addEventListener("change", function(){
          (!isFinite(+impSpecialKeyOpacity) || +impSpecialKeyOpacity < 0 || +impSpecialKeyOpacity > 100))
         throw new Error("bad specialKeyOpacity");
       if(impSpecialKeyOpacity !== null) impSpecialKeyOpacity = +impSpecialKeyOpacity;
+      var impBlur = d.blur === undefined ? (newBg && newBg.blur !== undefined ? newBg.blur : 0) : +d.blur;
+      if(!isFinite(impBlur) || impBlur < 0 || impBlur > 40) throw new Error("bad blur");
+      var impGlass = d.glass === undefined ? (newBg && newBg.glass !== undefined ? newBg.glass : 0) : +d.glass;
+      if(!isFinite(impGlass) || impGlass < 0 || impGlass > 100) throw new Error("bad glass");
+      if(d.author !== undefined && typeof d.author !== "string") throw new Error("bad author");
       var impFont = validFont(d.font);
       if(impFont === null) throw new Error("bad font");
       if(d.numberRow !== undefined && typeof d.numberRow !== "boolean")
@@ -3705,6 +3862,26 @@ $("importFile").addEventListener("change", function(){
       /* everything validated — only now apply, colours + background only.
          Style, key shape/size and every app setting stay exactly as they are.
          A background photo must actually decode before anything changes. */
+      var previewData = {
+        name: typeof d.name === "string" && d.name ? d.name.slice(0,40) : t("importedTheme"),
+        author: typeof d.author === "string" ? d.author.slice(0,40) : "",
+        colors: impDay ? impDay.colors : colors,
+        style: suggested || state.style,
+        gradient: impDay ? impDay.gradient : !!d.gradient,
+        angle: impDay ? impDay.angle : angle,
+        painted: impDay ? impDay.painted : painted,
+        special: impDay ? impDay.special : special,
+        pattern: impDay ? impDay.pattern : pattern,
+        labelPainted: impDay ? impDay.labelPainted : labelPainted,
+        textExplicit: impDay ? !!impDay.textExplicit : !!d.textExplicit,
+        hintExplicit: impDay ? !!impDay.hintExplicit : !!d.hintExplicit,
+        font: impFont, numberRow: !!d.numberRow, fontScale: impFontScale,
+        showHints: d.showHints !== false, uppercase: !!d.uppercase, snowCap: !!d.snowCap,
+        keyOpacity: impKeyOpacity, blur: impBlur, glass: impGlass,
+        bg: newBg ? { dataUrl:newBg.dataUrl, opacity:newBg.opacity, zoom:newBg.zoom,
+          posX:newBg.posX, posY:newBg.posY, keyOpacity:newBg.keyOpacity } : null,
+        spaceImg: newSpaceImg
+      };
       var probes = [];
       if(newBg) probes.push(newBg.dataUrl);
       if(newSpaceImg) probes.push(newSpaceImg.dataUrl);
@@ -3714,7 +3891,7 @@ $("importFile").addEventListener("change", function(){
           var probe = new Image();
           probe.onload = function(){
             if(!(probe.naturalWidth > 0 && probe.naturalHeight > 0)) failed = true;
-            if(--left === 0){ if(failed) toast(t("importBad")); else applyImport(); }
+            if(--left === 0){ if(failed) toast(t("importBad")); else showImportPreview(applyImport, previewData); }
           };
           probe.onerror = function(){
             failed = true;
@@ -3724,7 +3901,7 @@ $("importFile").addEventListener("change", function(){
         });
         return;
       }
-      applyImport();
+      showImportPreview(applyImport, previewData);
       function applyImport(){
       snapshot();
       if(impDay){
@@ -3760,6 +3937,7 @@ $("importFile").addEventListener("change", function(){
       state.snowCap = !!d.snowCap;
       if(newBg){ bg = newBg; } else { bg.dataUrl = null; bg.bytes = 0; }
       bg.keyOpacity = impKeyOpacity; bg.specialKeyOpacity = impSpecialKeyOpacity;
+      bg.blur = impBlur; bg.glass = impGlass;
       spaceImg = newSpaceImg || { dataUrl:null, bytes:0, zoom:100, posX:50, posY:50 };
       activePresetIdx = null;
       syncAll(); renderKeys();

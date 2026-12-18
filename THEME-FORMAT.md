@@ -24,7 +24,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `schemaVersion` | number | `1`. Reject any other value. |
 | `generator` | string | Attribution, always `"Made with Lipik Studio"` when written by Lipik Studio. Optional on import (older files may lack it); if present it must be a string ≤ 80 chars, otherwise reject. Importers ignore its value; re-export from Lipik Studio writes it again, so export → import → export keeps it. |
 | `name` | string | Theme name shown in the app theme list. |
-| `author` | string | Creator name, may be empty. |
+| `author` | string | Creator name, may be empty. Non-string rejects the file; longer than 40 chars truncates. Shown in the import preview and theme list ("by <author>") when non-empty. |
 | `font` | string | Letter font, shared by both variants (see Font). |
 | `numberRow` | boolean | Show the 1–0 row above the letters (see Number row). |
 | `fontScale` | number | Letter size scale, 0.5–1.35 (see Font). |
@@ -41,6 +41,8 @@ identically so a theme made on the page looks exactly the same in the app
 | `hintExplicit` | boolean | Day variant hint-ink mode (mirror, see Variant). |
 | `labelPainted` | object | Day variant per-key label colours (mirror, see Variant). |
 | `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
+| `blur` | number 0–40 | Blur under keys (see Blur & glass). |
+| `glass` | number 0–100 | Key glass sheen (see Blur & glass). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
@@ -240,6 +242,8 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
   "dataUrl": "data:image/jpeg;base64,…",
   "opacity": 55,
   "keyOpacity": 88,
+  "blur": 12,
+  "glass": 40,
   "zoom": 100,
   "posX": 50,
   "posY": 50
@@ -266,6 +270,41 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
     Offset = `(rectSize − imageSize) × pos/100` per axis.
 - Decode and scale the image **once** at import/apply time, never per
   frame or per keystroke (typing must stay exactly as fast).
+- `blur`/`glass` inside `background` mirror the top-level values below;
+  top level wins when both are present.
+
+## Blur & glass (top level)
+
+```json
+{ "blur": 12, "glass": 40 }
+```
+
+- `blur` 0–40 (default 0): blur radius **under the key faces only**,
+  in board units on a 1080-wide board (scale linearly with the real
+  keyboard width). Only meaningful with a background photo: the photo
+  behind each key face is blurred, the gaps between keys and the strip
+  stay sharp. Flat's bare keys (no face) and Rounded's bare bottom
+  keys get no blur rectangle — same no-face rule as key opacity.
+  **App implementation: pre-render once.** At import/apply (and on
+  keyboard-size change) decode/scale the photo, produce ONE blurred
+  copy of the composited background bitmap, and draw each key face by
+  clipping that pre-blurred bitmap to the key shape under the face
+  colour/alpha. Never blur per frame or per keystroke; typing cost
+  must be zero. Page preview uses CSS `backdrop-filter` with the same
+  radius scaling for WYSIWYG.
+- `glass` 0–100 (default 0): glass sheen on every key face, with or
+  without a photo. Drawn as an inner top highlight
+  `rgba(255,255,255, glass/100 × 0.55)` along the top edge plus a
+  softer inner bottom glow at 0.32× that alpha (page:
+  `inset 0 1px 0` + `inset 0 -9px 15px` at board scale), over the face
+  colour, under the label. Mechanical keeps its hard shadow and
+  Bordered keeps its bottom bevel in addition. Flat bare keys have no
+  face and get no sheen. Precompute the sheen drawable once at apply.
+- Any non-number or out-of-range `blur`/`glass` rejects the whole
+  file. Older files without them import as `blur: 0, glass: 0`
+  (falling back to `background.blur`/`background.glass` when present).
+  Page export always writes both top-level fields and mirrors them
+  into `background` when a photo exists.
 
 ## Key opacity (top level, with or without a photo)
 
@@ -344,21 +383,28 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
    never half-apply.
 2. Import changes **colours, background, letter font/size, hints, capitals and the number-row request only**. Style, key shape/size,
    keyboard height and every setting stay 100% as they were.
-3. Imported themes join the theme list with a delete icon; deleting one
+3. **Preview before apply.** After validation (and image decode), show
+   a full keyboard preview of the theme — name, author ("by <author>"
+   when present), day variant, suggested style for the preview only —
+   with a **Key borders** toggle that outlines every key face in the
+   preview (preview aid only, never stored in the theme or applied),
+   and Apply / Cancel. Nothing changes until Apply; Cancel leaves the
+   current theme 100% untouched. The page implements the same flow.
+4. Imported themes join the theme list with a delete icon; deleting one
    returns everything exactly to before. Maximum 20 imported themes.
-4. Signature designs (Ivory Crimson/Mint, Midnight Teal/Crimson/Navy)
+5. Signature designs (Ivory Crimson/Mint, Midnight Teal/Crimson/Navy)
    never export from the app and never appear on the page.
-5. No network, no tracking: the file is read on-device only.
+6. No network, no tracking: the file is read on-device only.
 
 ## Export rules (page and app)
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `specialKeyOpacity`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `specialKeyOpacity`, `blur`, `glass`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
-  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), strip = adjusted board colour and special keys following `keyOpacity`.
+  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), `blur: 0`, `glass: 0`, strip = adjusted board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
 
