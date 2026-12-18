@@ -17,7 +17,7 @@ files.
   defaults (100% height): Bangla / Phonetic / English boards, all four
   styles (Flat, Bordered, Rounded, Mechanical) as preview only.
 - Generic presets only; signature designs stay inside the app.
-- Background photo capped at 1 MB, auto-downscaled on the page.
+- Background photo capped at 500 KB, auto-downscaled on the page.
 - Import validates everything before applying; a bad file changes nothing.
 - Bangla/English UI, light/dark page modes, contrast warning, harmony
   suggestions, undo, mobile sticky preview.

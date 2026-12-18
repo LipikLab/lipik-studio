@@ -10,8 +10,8 @@ identically so a theme made on the page looks exactly the same in the app
 - Extension: `.lipiktheme`
 - Content: UTF-8 JSON, one object. No code, no external references.
 - Hard caps (importer must reject above these, never crash):
-  - Whole file ≤ 1,600 KB.
-  - Background image decoded bytes ≤ 1,048,576 (1 MB).
+  - Whole file ≤ 900 KB.
+  - Background image decoded bytes ≤ 512,000 (500 KB).
   - `painted` entries ≤ 200 per variant; each key ≤ 60 chars.
   - `name`, `author` ≤ 40 chars (truncate, do not reject).
 
@@ -92,7 +92,7 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 }
 ```
 
-- `dataUrl`: `data:image/(jpeg|png|webp);base64,…` only. Decoded ≤ 1 MB.
+- `dataUrl`: `data:image/(jpeg|png|webp);base64,…` only. Decoded ≤ 500 KB.
   The page downscales before export (max dimension 1600×1200, then JPEG
   quality/scale steps) so exported files already respect the cap.
 - `opacity` 10–100 (default 55): background image alpha = opacity/100,

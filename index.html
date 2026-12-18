@@ -876,7 +876,7 @@ header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;marg
 
       <section class="panel rise d3" id="step-bg">
         <div class="panel-head"><h2><span data-i18n="bgH">ব্যাকগ্রাউন্ড ছবি</span></h2></div>
-        <p class="sub" data-i18n="bgSub">সর্বোচ্চ ১ MB — বড় ছবি নিজে থেকে ছোট হবে।</p>
+        <p class="sub" data-i18n="bgSub">সর্বোচ্চ ৫০০ KB — বড় ছবি নিজে থেকে ছোট হবে।</p>
         <div class="btn-row">
           <button class="btn" id="bgPick">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-4.5-4.5L6 21"/></svg>
@@ -1118,7 +1118,7 @@ var I18N = {
   paintNone:"কোনো কী রাঙানো হয়নি", paintCount:"{n}টি কী রাঙানো হয়েছে", paintCountOne:"{n}টি কী রাঙানো হয়েছে",
   paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
   bgH:"ব্যাকগ্রাউন্ড ছবি",
-  bgSub:"Max 1 MB — larger photos shrink automatically.",
+  bgSub:"Max 500 KB — larger photos shrink automatically.",
   bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান",
   bgOpacity:"ছবির ঘনত্ব", bgOpacitySub:"বাড়ালে ছবি স্পষ্ট, কমালে হালকা",
   keyOpacity:"কী-এর স্বচ্ছতা", keyOpacitySub:"কমালে ছবি বেশি দেখা যাবে",
@@ -1147,7 +1147,7 @@ var I18N = {
   colorHexAria:"{name}-এর হেক্স কোড", colorPickAria:"{name}-এর রং বাছুন",
   hexError:"ঠিক হেক্স রং দিন, যেমন #0E9F5A",
   chooseImage:"ছবির ফাইল বাছুন", imageBad:"ছবিটা ঠিক নেই",
-  imageTooBig:"ছবিটা ১ MB-এর মধ্যে আনা গেল না",
+  imageTooBig:"ছবিটা ৫০০ KB-এর মধ্যে আনা গেল না",
   imageSet:"ছবি বসানো হলো ({kb} KB)", imageOpenError:"ছবিটা খোলা গেল না",
   shuffleToast:"নতুন রঙের মিশেল তৈরি", shadeToast:"নতুন shade চালু হলো", resetToast:"{name}-এ ফিরে গেল",
   exportToast:"থিম ফাইল নামানো হলো", copyToast:"থিমের কোড কপি হলো", copyFail:"কপি করা গেল না",
@@ -1188,14 +1188,14 @@ var I18N = {
   paintNone:"No keys painted", paintCount:"{n} keys painted", paintCountOne:"{n} key painted",
   paintOn:"Paint mode on — tap a key", paintOff:"Paint mode off",
   bgH:"Background photo",
-  bgSub:"Put your own photo across the whole keyboard — up to 1 MB, larger photos shrink automatically. Skip this step if you don't want a photo.",
+  bgSub:"Put your own photo across the whole keyboard — up to 500 KB, larger photos shrink automatically. Skip this step if you don't want a photo.",
   bgPick:"Choose photo", bgRemove:"Remove photo",
   bgOpacity:"Photo strength", bgOpacitySub:"Higher is clearer, lower is fainter",
   keyOpacity:"Key opacity", keyOpacitySub:"Lower it to see more of the photo",
   bgZoom:"Zoom photo", bgZoomSub:"Zoom in to keep the part you like",
   bgPosX:"Photo left–right", bgPosXSub:"Position ↔",
   bgPosY:"Photo up–down", bgPosYSub:"Position ↕",
-  bgSizeNote:"Photo size {kb} KB (limit 1 MB) — it travels with the theme file.",
+  bgSizeNote:"Photo size {kb} KB (limit 500 KB) — it travels with the theme file.",
   nextExport:"Final step: share your theme ↓",
   exportH:"Share your theme",
   exportSub:"Give it a name, download the file, send it to friends — they can use the same theme.",
@@ -1217,7 +1217,7 @@ var I18N = {
   colorHexAria:"{name} hex code", colorPickAria:"Pick the {name} colour",
   hexError:"Enter a valid hex colour, e.g. #0E9F5A",
   chooseImage:"Choose an image file", imageBad:"That image doesn't look right",
-  imageTooBig:"Couldn't shrink the photo to within 1 MB",
+  imageTooBig:"Couldn't shrink the photo to within 500 KB",
   imageSet:"Photo added ({kb} KB)", imageOpenError:"Couldn't open that photo",
   shuffleToast:"New colour mix created", shadeToast:"New shade applied", resetToast:"Back to {name}",
   exportToast:"Theme file downloaded", copyToast:"Theme code copied", copyFail:"Couldn't copy",
@@ -1347,8 +1347,8 @@ var state = {
   colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
   painted:mixPainted(PRESETS[0].colors, PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name)
 };
-/* background image lives outside undo history (it can be up to 1 MB) */
-var BG_MAX_BYTES = 1024 * 1024;
+/* background image lives outside undo history (it can be up to 500 KB) */
+var BG_MAX_BYTES = 500 * 1024;
 var bg = { dataUrl:null, bytes:0, opacity:55, keyOpacity:88, zoom:100, posX:50, posY:50 };
 var board = "english", prevBoard = "english", shifted = false;
 /* day/night variants: colours only; background photo is shared by both */
@@ -2016,7 +2016,7 @@ $("bgFile").addEventListener("change", function(){
     URL.revokeObjectURL(url);
     var w = image.naturalWidth, h = image.naturalHeight;
     if(!w || !h || w > 12000 || h > 12000){ toast(t("imageBad")); return; }
-    /* downscale dimensions to keyboard needs, then compress until <= 1 MB */
+    /* downscale dimensions to keyboard needs, then compress until <= 500 KB */
     var scale = Math.min(1, 1600 / w, 1200 / h);
     var dataUrl = null, bytes = 0;
     for(var attempt = 0; attempt < 24; attempt++){
@@ -2181,8 +2181,8 @@ $("importBtn").addEventListener("click", function(){ $("importFile").click(); })
 $("importFile").addEventListener("change", function(){
   var file = this.files && this.files[0]; this.value = "";
   if(!file) return;
-  /* 1 MB image cap, base64-inflated, plus room for the colour data */
-  if(file.size > 1600 * 1024){ toast(t("importTooBig")); return; }
+  /* 500 KB image cap, base64-inflated, plus room for the colour data */
+  if(file.size > 900 * 1024){ toast(t("importTooBig")); return; }
   var reader = new FileReader();
   reader.onload = function(){
     try{
