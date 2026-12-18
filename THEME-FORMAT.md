@@ -31,6 +31,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `showHints` | boolean | Show small corner hints on keys (see Font). |
 | `uppercase` | boolean | English letters in capitals (see Font). |
 | `snowCap` | boolean | White snow cap band on every key face (see Font). |
+| `iconStyle` | string | One of `material`, `holo`, `rounded` — the app's exact icon sets (see Icon style). |
 | `suggestedStyle` | string | One of `flat`, `bordered`, `rounded`, `mechanical`. **Information only** — import must never change the user's style, key shape/size, keyboard height, or any setting. |
 | `colors` | object | Day variant colours (mirror of `variants.day.colors`, for simple readers). |
 | `gradient` | boolean | Day variant gradient on/off (mirror). |
@@ -189,11 +190,13 @@ have no Bangla glyphs, so Bangla letters
   page preview shows.
 - Font choice never changes key size, shape, height or any setting.
   Load once at apply time, never per keystroke.
-- `fontScale` default `1`, range 0.5–1.35: key label, hint, spacebar
-  and suggestion-strip text size = the app's usual size × fontScale
-  × the font's intrinsic scale below, exactly as the page preview
-  shows. Any non-number or out-of-range value rejects the whole
-  file. It never changes key size or shape.
+- `fontScale` default `1`, range 0.5–1.35: validated and preserved
+  on round-trip, but **ignored for sizing in the app** (v473,
+  vc4552): the app's own key-letter size and suggestion size
+  settings always win. Only the font face and its intrinsic
+  scale below apply, on top of the app setting. Any non-number
+  or out-of-range value rejects the whole file. It never changes
+  key size or shape.
 - Intrinsic font scale (wide display fonts render far larger than a
   normal font at the same px size; the importer MUST multiply by
   this on top of `fontScale`): `Press Start 2P` 0.58, `Doto` 0.95, `Hadi Rounded` 0.82, `Hadi Matra` 0.80, `Hadi 3D` 0.80,
@@ -209,20 +212,38 @@ have no Bangla glyphs, so Bangla letters
   `#eef5fb`, rounded lower edge), under the label, exactly as the
   page preview shows. Any non-boolean value rejects the whole file.
 
+## Icon style
+
+`iconStyle` default `"material"` (older files without it import as
+Material, the app default). One of exactly `"material"`, `"holo"`,
+`"rounded"` — the app's three `KeyboardIconsSet` sets (Material =
+the `*_lxx` drawables, Holo = `*_holo`, Rounded = `*_rounded`;
+globe and numpad reuse the Material drawable in Rounded, exactly
+as the app table does). Any other value (including non-strings)
+rejects the whole file. Shared by both variants.
+
+While this theme is active the app draws shift / shifted /
+caps-lock, delete, Enter, globe, numpad and number-layout space
+icons from the named set, at each drawable's intrinsic size, in
+the theme's label ink exactly as the page preview shows (the page
+embeds the same vector paths). The user's per-icon Customise-icons
+choices still win over the set, as in the app today. Removing the
+theme restores the app's own icon style. Icon style never changes
+key size, shape, height, style or any other setting, and adds no
+typing-path cost (icons load once at apply).
+
 ## Number row
 
-`numberRow` default `false`. When `true`, the app shows its number
-row (1–0 English; ১–০ on Bangla and Phonetic boards) above the
-letter rows while this
-theme is active, exactly as the page preview shows; when `false` or
-missing, the row is hidden. Any non-boolean value rejects the whole
-file. Number-key colours come from `painted` keys `symbols:0:1` …
+`numberRow` default `false`. **The app setting comes first**
+(v473, vc4552): the theme's `numberRow` request never overrides
+the user's number-row on/off in the app - the app number-row
+button is always effective, in the preview and applied. The
+field is validated and preserved on round-trip. Any non-boolean
+value rejects the whole file. Number-key colours come from `painted` keys `symbols:0:1` …
 `symbols:0:0` (the same entries as the symbols board digit row),
 falling back to the normal key colour; label colours from the same
-`labelPainted` keys. Removing the theme restores the user's own
-number-row setting. This is the one layout element a theme may
-request; it never changes key size, shape, height or any other
-setting, and adds no typing-path cost (row built once at apply).
+`labelPainted` keys. A theme never changes key size, shape, height or any other
+setting, and adds no typing-path cost.
 
 ## Gradient angle convention
 
@@ -381,17 +402,24 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
 1. Validate everything before applying anything. On any failure: show a
    friendly error, keep the current theme untouched. Never crash,
    never half-apply.
-2. Import changes **colours, background, letter font/size, hints, capitals and the number-row request only**. Style, key shape/size,
-   keyboard height and every setting stay 100% as they were.
+2. Import changes **colours, background, letter font face, hints,
+   capitals and icon style only**. Style, key shape/size, keyboard height,
+   number row, letter/suggestion size and every app setting stay
+   100% as they were (app settings win over `numberRow` and
+   `fontScale`).
 3. **Preview before apply.** After validation (and image decode), show
    a full keyboard preview of the theme — name, author ("by <author>"
    when present), day variant, suggested style for the preview only —
-   with a **Key borders** toggle that outlines every key face in the
-   preview (preview aid only, never stored in the theme or applied),
-   and Apply / Cancel. Nothing changes until Apply; Cancel leaves the
+   with a **Key borders** toggle that switches the preview to the
+   Bordered style; when the user changed it, Apply also writes
+   that choice to the app key-style setting (on = Bordered,
+   off = Flat), so the applied keyboard matches the preview.
+   It is never stored in the theme file. Apply / Cancel. Nothing changes until Apply; Cancel leaves the
    current theme 100% untouched. The page implements the same flow.
 4. Imported themes join the theme list with a delete icon; deleting one
-   returns everything exactly to before. Maximum 20 imported themes.
+   returns everything exactly to before. Maximum 10 imported themes.
+   Re-importing a theme with the same name replaces the old one -
+   the name never appears twice in the list.
 5. Signature designs (Ivory Crimson/Mint, Midnight Teal/Crimson/Navy)
    never export from the app and never appear on the page.
 6. No network, no tracking: the file is read on-device only.

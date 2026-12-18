@@ -2,7 +2,8 @@
 
 Premium web page for making Lipik keyboard themes — colours, per-key paint,
 background photo, spacebar photo,
-special-key colours (spacebar / Enter / ?123), letter font picker, day/night variants — and sharing them as `.lipiktheme`
+special-key colours (spacebar / Enter / ?123), letter font picker, icon style
+(Material / Holo / Rounded, the app's exact sets), day/night variants — and sharing them as `.lipiktheme`
 files.
 
 Live: https://lipikstudio.pages.dev/ and
@@ -18,7 +19,7 @@ https://lipiklab.github.io/lipikstudio/
 
 ## Rules baked in
 
-- Import/export changes colours, background and letter font only — never key shape/size,
+- Import/export changes colours, background, letter font and icon style only — never key shape/size,
   keyboard height, style, or any app setting. `suggestedStyle` is info only.
 - Preview keyboard is built from the app's own measurements at fresh-install
   defaults (100% height): Bangla / Phonetic / English boards, all four
