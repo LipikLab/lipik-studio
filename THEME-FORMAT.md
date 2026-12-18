@@ -141,14 +141,16 @@ A file with no `variants` is a day-only theme built from the top-level
 `font` default `"default"`. Optional letter font for key labels, hints
 and the suggestion strip, shared by both variants. One of exactly:
 `"default"`, `"Hind Siliguri"`, `"Baloo Da 2"`, `"Tiro Bangla"`,
-`"Galada"`, `"Atma"`, `"Mina"`, `"Poppins"`, `"Comfortaa"`.
+`"Galada"`, `"Atma"`, `"Mina"`, `"Poppins"`, `"Comfortaa"`,
+`"Press Start 2P"`.
 Any other value (including non-strings) rejects the whole file.
 Missing/`null` imports as `"default"`; older readers ignore it.
 
 - The app bundles these OFL fonts; no font file travels in the theme.
 - Apply the chosen font first, then fall back per glyph to the app's
   usual stack (`Roboto`, `Noto Sans Bengali`, `Hind Siliguri`).
-  `Poppins` and `Comfortaa` have no Bangla glyphs, so Bangla letters
+  `Poppins`, `Comfortaa` and `Press Start 2P` (pixel/arcade Latin)
+have no Bangla glyphs, so Bangla letters
   fall back while Latin letters use the chosen font — exactly as the
   page preview shows.
 - Font choice never changes key size, shape, height or any setting.
