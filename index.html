@@ -902,9 +902,15 @@ header .header-actions{position:absolute;top:0;right:2px;margin:0;flex-wrap:nowr
 /* Preview height never changes (user 2026-12-18) */
 .kb{aspect-ratio:1080/777}
 /* Special-day cards: premium glow halo, same grid (user 2026-12-18) */
-.preset.occasion-card{box-shadow:0 0 0 2px color-mix(in srgb,var(--occ,#0e9f5a) 85%,#fff),
-  0 0 18px 3px color-mix(in srgb,var(--occ,#0e9f5a) 55%,transparent),
-  0 10px 26px -10px color-mix(in srgb,var(--occ,#0e9f5a) 65%,transparent)}
+.preset.occasion-card{position:relative;z-index:1;transform:scale(1.015);
+  box-shadow:0 0 0 1.5px rgba(255,255,255,.85),
+  0 0 0 3px color-mix(in srgb,var(--occ,#0e9f5a) 90%,#fff),
+  0 0 22px 5px color-mix(in srgb,var(--occ,#0e9f5a) 50%,transparent),
+  0 14px 30px -10px color-mix(in srgb,var(--occ,#0e9f5a) 70%,transparent);
+  animation:occ-halo 2.8s ease-in-out infinite}
+@keyframes occ-halo{0%,100%{box-shadow:0 0 0 1.5px rgba(255,255,255,.85),0 0 0 3px color-mix(in srgb,var(--occ,#0e9f5a) 90%,#fff),0 0 16px 3px color-mix(in srgb,var(--occ,#0e9f5a) 42%,transparent),0 12px 26px -10px color-mix(in srgb,var(--occ,#0e9f5a) 62%,transparent)}
+50%{box-shadow:0 0 0 1.5px rgba(255,255,255,.95),0 0 0 3px color-mix(in srgb,var(--occ,#0e9f5a) 100%,#fff),0 0 28px 7px color-mix(in srgb,var(--occ,#0e9f5a) 58%,transparent),0 16px 34px -10px color-mix(in srgb,var(--occ,#0e9f5a) 78%,transparent)}}
+@media(prefers-reduced-motion:reduce){.preset.occasion-card{animation:none}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
