@@ -820,6 +820,14 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .kb,.preset,.harmony,.mini-kb{forced-color-adjust:none}
 .borno-actions .btn svg{width:17px;height:17px;flex:none}
 @media(max-width:959px){.panel{padding:16px 13px}}
+.my-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+@media(min-width:1024px){.my-grid{grid-template-columns:repeat(4,1fr)}}
+.my-card{position:relative;border-radius:16px;padding:8px 7px 7px;text-align:center;overflow:hidden}
+.my-card .my-open{display:block;width:100%;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-align:center}
+.my-card .pname{font-size:13.5px;font-weight:600;line-height:1.2;padding:0 15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block}
+.my-del{position:absolute;top:5px;right:5px;width:22px;height:22px;min-height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
+.my-del svg{width:11px;height:11px}
+.my-empty{color:var(--ink2);font-size:13.5px;line-height:1.55;margin:10px 2px 2px}
 </style>
 </head>
 <body>
@@ -874,6 +882,14 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
         <button class="btn primary" id="shuffleBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg><span data-i18n="shuffle">Shuffle</span></button>
         <button class="btn primary shade" id="shadeBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1" fill="currentColor"/><circle cx="15.5" cy="10" r="1" fill="currentColor"/><path d="M12 21c4 0 2-4 5-4h2"/></svg><span data-i18n="newShade">New shade</span></button>
       </div>
+
+      <section class="panel" id="step-mythemes">
+        <div class="panel-head"><h2><span data-i18n="myThemesH">My themes</span></h2></div>
+        <p class="sub" data-i18n="myThemesSub"></p>
+        <div class="btn-row"><button class="btn primary" id="saveThemeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span data-i18n="saveTheme">Save this theme</span></button></div>
+        <div class="my-grid" id="myThemesGrid"></div>
+        <p class="my-empty" id="myThemesEmpty" data-i18n="myThemesEmpty"></p>
+      </section>
 
       <section class="panel rise d2" id="step-preset">
         <div class="panel-head"><h2><span data-i18n="presetsH">প্রিসেট বাছুন</span></h2></div>
@@ -1046,6 +1062,18 @@ var PRESETS = [
  {name:"বাংলাদেশ", nameBn:"বাংলাদেশ", nameEn:"Bangladesh", tag:"dark", style:"bordered", colors:{board:"#006a4e",board2:"#004d38",key:"#f4fff8",func:"#d9f2e3",text:"#073b2a",hint:"#5e8a76",accent:"#f42a41",shadow:"#003325",border:"#0b4a36"}, gradient:true, angle:140},
  {name:"Lipik Light", nameBn:"লিপিক লাইট", nameEn:"Lipik Light", tag:"light", style:"flat", colors:{board:"#e8eaed",board2:"#dfe3e6",key:"#ffffff",func:"#d3d8dd",text:"#202124",hint:"#80868b",accent:"#0e9f5a",shadow:"#b9c0c7",border:"#c9ced4"}, gradient:false, angle:135},
  {name:"Lipik Dark", nameBn:"লিপিক ডার্ক", nameEn:"Lipik Dark", tag:"dark", style:"flat", colors:{board:"#0e1512",board2:"#0a100d",key:"#1d2621",func:"#141e18",text:"#eaf2ec",hint:"#7e948a",accent:"#2fd67b",shadow:"#000000",border:"#2a3830"}, gradient:false, angle:135},
+ {name:"Eid Crescent", nameBn:"ঈদের চাঁদ", nameEn:"Eid Crescent", seed:"Eid Crescent", tag:"dark", style:"rounded", colors:{board:"#04382c",board2:"#0a5c46",key:"#fdf6e3",func:"#d9ecd9",text:"#123528",hint:"#6b8a7a",accent:"#d4a017",shadow:"#02241b",border:"#0e6b52"}, gradient:true, angle:145},
+ {name:"Ramadan Lantern", nameBn:"রমজানের ফানুস", nameEn:"Ramadan Lantern", seed:"Ramadan Lantern", tag:"dark", style:"bordered", colors:{board:"#101736",board2:"#1d2a5e",key:"#f7ead0",func:"#e3d3ae",text:"#23203a",hint:"#7d7a68",accent:"#e8a33d",shadow:"#0a0f28",border:"#33408a"}, gradient:true, angle:150},
+ {name:"Durga Puja", nameBn:"দুর্গা পূজা", nameEn:"Durga Puja", seed:"Durga Puja", tag:"light", style:"mechanical", colors:{board:"#fdf1dc",board2:"#fbe3bb",key:"#fffdf6",func:"#f6d9a8",text:"#6e1423",hint:"#a97a5e",accent:"#b3202a",shadow:"#d99a3d",border:"#7a3b2e"}, gradient:true, angle:135},
+ {name:"Monsoon Rain", nameBn:"বর্ষার বৃষ্টি", nameEn:"Monsoon Rain", seed:"Monsoon Rain", tag:"dark", style:"rounded", colors:{board:"#1d2f38",board2:"#2c4a52",key:"#dfeef0",func:"#b9d4d8",text:"#17313a",hint:"#6d8a90",accent:"#3fa7a0",shadow:"#12222a",border:"#3d5f6b"}, gradient:true, angle:160},
+ {name:"Winter Fog", nameBn:"শীতের কুয়াশা", nameEn:"Winter Fog", seed:"Winter Fog", tag:"light", style:"flat", colors:{board:"#e3e9ec",board2:"#cfdde3",key:"#ffffff",func:"#dbe6ea",text:"#2c3e46",hint:"#7d939c",accent:"#5b8a99",shadow:"#b9c9cf",border:"#c3d3d9"}, gradient:true, angle:150},
+ {name:"Falgun Bloom", nameBn:"ফাল্গুনের ফুল", nameEn:"Falgun Bloom", seed:"Falgun Bloom", tag:"light", style:"rounded", colors:{board:"#fde7ef",board2:"#fff3d6",key:"#ffffff",func:"#fbd9e6",text:"#5c2140",hint:"#b07d94",accent:"#e75480",shadow:"#f2b8cf",border:"#f0c4d8"}, gradient:true, angle:135},
+ {name:"Baishakhi Storm", nameBn:"বৈশাখী ঝড়", nameEn:"Baishakhi Storm", seed:"Baishakhi Storm", tag:"dark", style:"bordered", colors:{board:"#232a35",board2:"#39434f",key:"#e8edf2",func:"#c3cdd8",text:"#1d2733",hint:"#72808f",accent:"#f0b429",shadow:"#151b22",border:"#4a5766"}, gradient:true, angle:155},
+ {name:"Shrabon Sky", nameBn:"শ্রাবণ আকাশ", nameEn:"Shrabon Sky", seed:"Shrabon Sky", tag:"dark", style:"flat", colors:{board:"#2e4257",board2:"#46617c",key:"#e6eef5",func:"#c2d4e4",text:"#1e3247",hint:"#71879c",accent:"#7fc8bc",shadow:"#1d2c3c",border:"#55708c"}, gradient:true, angle:150},
+ {name:"Autumn Kash", nameBn:"শরতের কাশ", nameEn:"Autumn Kash", seed:"Autumn Kash", tag:"light", style:"flat", colors:{board:"#e8f2f8",board2:"#fdf6ec",key:"#ffffff",func:"#e2edf4",text:"#33475c",hint:"#8496a8",accent:"#4a90c4",shadow:"#c9dbe8",border:"#d4e3ee"}, gradient:true, angle:140},
+ {name:"Hemanta Gold", nameBn:"হেমন্ত সোনা", nameEn:"Hemanta Gold", seed:"Hemanta Gold", tag:"light", style:"bordered", colors:{board:"#f6e3ba",board2:"#eecf92",key:"#fffaf0",func:"#f0d9a8",text:"#5a3d14",hint:"#a8895c",accent:"#b46a1b",shadow:"#d9b878",border:"#cfa75e"}, gradient:true, angle:135},
+ {name:"Chaitra Sun", nameBn:"চৈত্র রোদ", nameEn:"Chaitra Sun", seed:"Chaitra Sun", tag:"light", style:"rounded", colors:{board:"#ffe3b3",board2:"#ffc98a",key:"#fffaf2",func:"#ffe0b8",text:"#66350f",hint:"#b08a5e",accent:"#e85d04",shadow:"#f0b878",border:"#eec39a"}, gradient:true, angle:140},
+ {name:"Poush Morning", nameBn:"পৌষের সকাল", nameEn:"Poush Morning", seed:"Poush Morning", tag:"light", style:"mechanical", colors:{board:"#f2ead9",board2:"#e6dcc4",key:"#fffdf6",func:"#e9dfc8",text:"#4a3f2a",hint:"#998a6b",accent:"#8a6d3b",shadow:"#c9b98f",border:"#6b5a3e"}, gradient:true, angle:145},
  {name:"Ocean", nameBn:"ওশান", nameEn:"Ocean", tag:"dark", style:"rounded", colors:{board:"#0b3954",board2:"#087e8b",key:"#eaf6f9",func:"#cde9ef",text:"#0b3954",hint:"#5e8a99",accent:"#ff7f51",shadow:"#062a3e",border:"#0b3954"}, gradient:true, angle:150},
  {name:"Sunset", nameBn:"সানসেট", nameEn:"Sunset", tag:"light", style:"rounded", colors:{board:"#ff9a8b",board2:"#ff6a88",key:"#fff5f2",func:"#ffe0d6",text:"#5a2333",hint:"#b07a86",accent:"#d62839",shadow:"#c75b6b",border:"#e8a0a8"}, gradient:true, angle:135},
  {name:"Forest", nameBn:"ফরেস্ট", nameEn:"Forest", tag:"dark", style:"bordered", colors:{board:"#12291c",board2:"#0c1f14",key:"#1e3a2a",func:"#152e1f",text:"#e6f2e8",hint:"#87a892",accent:"#e9c46a",shadow:"#08170e",border:"#2c4a36"}, gradient:true, angle:160},
@@ -1177,7 +1205,7 @@ var I18N = {
   stepsAria:"থিম বানানোর ধাপ", stepPreset:"প্রিসেট", stepColors:"রং", stepPhoto:"ছবি", stepShare:"শেয়ার",
   boardAria:"বোর্ড", boardBangla:"বাংলা", boardPhonetic:"ফনেটিক", boardEnglish:"ইংরেজি",
   fixText:"লেখা ঠিক করুন", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
-  presetsH:"109 presets", morePresets:"আরো দেখুন",
+  presetsH:"121 presets", morePresets:"আরো দেখুন",
   presetsSub:"এক ট্যাপেই তৈরি থিম — তারপর নিজের মতো বদলে নিন। উপরে প্রিভিউতে সঙ্গে সঙ্গে দেখা যাবে।",
   all:"সব", gradient:"গ্র্যাডিয়েন্ট", mechanical:"মেকানিক্যাল", flat:"ফ্ল্যাট", bordered:"বর্ডারড", rounded:"রাউন্ডেড",
   nextColors:"পরের ধাপ: রং বদলান ↓",
@@ -1240,7 +1268,11 @@ var I18N = {
   importTooBig:"ফাইলটা বেশি বড় — এই থিম ঠিক নেই",
   importOpened:"“{name}” থিম খোলা হলো",
   importStyleNote:" — {style} স্টাইলে বানানো হয়েছিল, আপনার স্টাইল বদলায়নি",
-  importBad:"এই থিম ফাইলটা ঠিক নেই — আগের থিমই চলছে"
+  importBad:"এই থিম ফাইলটা ঠিক নেই — আগের থিমই চলছে",
+  myThemesH:"আমার থিম", myThemesSub:"নিজের বানানো থিম এখানে জমিয়ে রাখুন — এই ফোনেই থাকবে, পরে আবার খুলে বদলানো যাবে।",
+  saveTheme:"এই থিমটা জমিয়ে রাখুন", myThemesEmpty:"এখনো কোনো থিম জমা নেই। পছন্দের থিম বানিয়ে উপরের বোতামে জমিয়ে রাখুন।",
+  themeSaved:"থিম জমা হলো", themeSavedNoPhoto:"থিম জমা হলো (জায়গা কম বলে ছবি ছাড়া)",
+  themeDeleted:"থিম মুছে গেল", deleteTheme:"মুছুন", myThemesFull:"জমা ভরে গেছে — আগে একটা মুছুন"
  },
  en:{
   headerSub:"Style your keyboard your way — colours, photo and more, in just four steps",
@@ -1251,7 +1283,7 @@ var I18N = {
   stepsAria:"Steps to make a theme", stepPreset:"Presets", stepColors:"Colours", stepPhoto:"Photo", stepShare:"Share",
   boardAria:"Board", boardBangla:"Bangla", boardPhonetic:"Phonetic", boardEnglish:"English",
   fixText:"Fix text", shuffle:"Shuffle", newShade:"New shade", reset:"Reset",
-  presetsH:"109 presets", morePresets:"More",
+  presetsH:"121 presets", morePresets:"More",
   presetsSub:"A ready-made theme in one tap — then make it your own. See it instantly in the preview above.",
   all:"All", gradient:"Gradient", mechanical:"Mechanical", flat:"Flat", bordered:"Bordered", rounded:"Rounded",
   nextColors:"Next step: change the colours ↓",
@@ -1314,7 +1346,11 @@ var I18N = {
   importTooBig:"That file is too big — this theme isn't valid",
   importOpened:"Opened the “{name}” theme",
   importStyleNote:" — it was styled in {style}; your style is unchanged",
-  importBad:"This theme file isn't valid — your current theme stays"
+  importBad:"This theme file isn't valid — your current theme stays",
+  myThemesH:"My themes", myThemesSub:"Keep your own themes here — they stay on this phone, reopen and edit them anytime.",
+  saveTheme:"Save this theme", myThemesEmpty:"No saved themes yet. Make one you love, then tap the button above to keep it.",
+  themeSaved:"Theme saved", themeSavedNoPhoto:"Theme saved (without photo — storage was full)",
+  themeDeleted:"Theme deleted", deleteTheme:"Delete", myThemesFull:"Saved list is full — delete one first"
  }
 };
 function t(key){
@@ -1969,7 +2005,7 @@ function mixPainted(colors, seed){
 function miniKbSvg(p){
   if(p._miniSvg) return p._miniSvg;
   var c = p.colors, style = p.style;
-  var painted = mixPainted(c, p.seed || p.nameEn || p.name);
+  var painted = p.painted || mixPainted(c, p.seed || p.nameEn || p.name);
   function n(v){ return Math.round(v); }
   function rr(x, y, w, h, rx, ry){
     rx = Math.min(rx, w / 2); ry = Math.min(ry, h / 2);
@@ -2019,7 +2055,7 @@ function miniKbSvg(p){
       x += slot;
       if(key.spacer) return;
       var isEnter = key.t === "enter";
-      var bg = isEnter ? c.accent : painted["english:" + ri + ":" + key.t];
+      var bg = isEnter ? c.accent : (painted["english:" + ri + ":" + key.t] || (key.f ? c.func : c.key));
       var ink = isEnter
         ? (((parseInt(c.accent.slice(1), 16) >> 16) * .299 +
             ((parseInt(c.accent.slice(1), 16) >> 8) & 255) * .587 +
@@ -2094,7 +2130,7 @@ var lastPresetRenderKey = null;
 function renderPresets(animateCards){
   var grid = $("presetGrid");
   /* cards only depend on filter + language: on preset apply just move
-     the selected check instead of rebuilding 109 cards (jank) */
+     the selected check instead of rebuilding all cards (jank) */
   var renderKey = presetFilter + "|" + presetFamily + "|" + lang + "|" + presetsExpanded;
   if(!animateCards && renderKey === lastPresetRenderKey && grid.children.length){
     Array.prototype.forEach.call(grid.children, function(card){
@@ -2938,7 +2974,7 @@ $("langSeg").addEventListener("click", function(e){
 
 /* ---------------- sync + init ---------------- */
 function syncAll(){
-  renderPresets(); syncColorRows(); renderSpecialRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
+  renderPresets(); renderMyThemes(); syncColorRows(); renderSpecialRows(); syncStyleSeg(); syncPaintUI(); syncBgUI(); applyBg(); renderHarmonies();
   $("themeName").value = state.name || "";
   $("author").value = state.author || "";
   applyVars();
@@ -2971,6 +3007,80 @@ function importThemeText(text){
   var input = $("importFile"); input.files = dt.files;
   input.dispatchEvent(new Event("change", {bubbles:true}));
 }
+/* ---------------- my themes (saved on this phone) ---------------- */
+var MY_THEMES_KEY = "lipik-studio-mythemes", MY_THEMES_MAX = 24;
+var myThumbCache = {};
+function loadMyThemes(){
+  try{
+    var raw = localStorage.getItem(MY_THEMES_KEY);
+    var arr = raw ? JSON.parse(raw) : [];
+    if(!Array.isArray(arr)) return [];
+    return arr.filter(function(e){ return e && e.theme && e.theme.colors; });
+  }catch(e){ return []; }
+}
+function storeMyThemes(arr){
+  localStorage.setItem(MY_THEMES_KEY, JSON.stringify(arr));
+}
+function renderMyThemes(){
+  var grid = $("myThemesGrid"); if(!grid) return;
+  var list = loadMyThemes();
+  $("myThemesEmpty").hidden = list.length > 0;
+  grid.innerHTML = "";
+  list.forEach(function(entry){
+    var th = entry.theme, day = (th.variants && th.variants.day) || th;
+    var c = day.colors || th.colors;
+    var card = document.createElement("div");
+    card.className = "my-card";
+    card.style.background = day.gradient
+      ? "linear-gradient(" + (day.angle || 135) + "deg," + c.board + "," + c.board2 + ")" : c.board;
+    card.style.color = luminance(c.board) > 0.55 ? "#1b2420" : "#f4f7f4";
+    if(!myThumbCache[entry.id]){
+      myThumbCache[entry.id] = miniKbSvg({ colors:c, style:th.suggestedStyle || "bordered",
+        gradient:!!day.gradient, angle:day.angle || 135, painted:day.painted || th.painted,
+        name:th.name || "", seed:"my-" + entry.id });
+    }
+    var open = document.createElement("button");
+    open.type = "button"; open.className = "my-open";
+    open.innerHTML = '<span class="pname"></span><span class="mini-kb" style="background:' +
+      (day.gradient ? "linear-gradient(" + (day.angle || 135) + "deg," + c.board + "," + c.board2 + ")" : c.board) +
+      '">' + myThumbCache[entry.id] + "</span>";
+    open.querySelector(".pname").textContent = displayThemeName(th.name || t("myTheme"));
+    open.addEventListener("click", function(){
+      importThemeText(JSON.stringify(entry.theme));
+    });
+    var del = document.createElement("button");
+    del.type = "button"; del.className = "my-del";
+    del.title = t("deleteTheme"); del.setAttribute("aria-label", t("deleteTheme"));
+    del.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>';
+    del.addEventListener("click", function(){
+      storeMyThemes(loadMyThemes().filter(function(e){ return e.id !== entry.id; }));
+      delete myThumbCache[entry.id];
+      renderMyThemes();
+      toast(t("themeDeleted"));
+    });
+    card.appendChild(open); card.appendChild(del);
+    grid.appendChild(card);
+  });
+}
+$("saveThemeBtn").addEventListener("click", function(){
+  var list = loadMyThemes();
+  if(list.length >= MY_THEMES_MAX){ toast(t("myThemesFull")); return; }
+  var entry = { id: Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
+    savedAt: Date.now(), theme: themeJSON() };
+  list.unshift(entry);
+  try{
+    storeMyThemes(list);
+    toast(t("themeSaved"), true);
+  }catch(e){
+    /* storage full (big photos): keep the theme, drop the photos */
+    entry.theme.background = null; entry.theme.spacebar = null;
+    try{
+      storeMyThemes(list);
+      toast(t("themeSavedNoPhoto"), true);
+    }catch(e2){ toast(t("myThemesFull")); return; }
+  }
+  renderMyThemes();
+});
 $("pasteImportBtn").addEventListener("click", function(){
   var text = $("pasteBox").value.trim();
   if(!text){ toast(lang === "bn" ? "আগে কোড বসান" : "Paste a theme code first"); return; }
