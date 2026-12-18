@@ -911,8 +911,6 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
   aspect-ratio:1080/777;line-height:0;box-shadow:inset 0 0 0 1px rgba(127,127,127,.2)}
 .mini-kb svg{width:100%;height:100%;display:block}
 .preset .dots{display:none}
-.family-chips{margin-top:8px}
-.family-chips .chip{padding:7px 4px;font-size:13px;min-height:36px}
 .lock-btn{flex:none;width:36px;height:36px;min-height:36px;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink3);display:grid;place-items:center;padding:0}
 .lock-btn svg{width:16px;height:16px}
 .lock-btn[aria-pressed="true"]{color:#16a34a;border-color:rgba(22,163,74,.5);background:rgba(22,163,74,.1)}
@@ -964,6 +962,19 @@ header h1 .thin{display:inline-block;animation:wordmark-studio .7s var(--ease) .
 .name-reset-row .hist-btn:disabled{opacity:.22;cursor:default}
 .preset-search{width:100%;box-sizing:border-box;margin:2px 0 10px;padding:11px 14px 11px 38px;border-radius:999px;border:1px solid var(--line);background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.8-3.8'/%3E%3C/svg%3E") no-repeat 13px center/16px;font:inherit;font-size:14.5px;color:var(--ink);outline:none;transition:border-color .2s,box-shadow .2s}
 .preset-search:focus{border-color:rgba(22,163,74,.6);box-shadow:0 0 0 3px rgba(22,163,74,.15)}
+.preset-search-row{display:flex;gap:8px;align-items:center;margin:2px 0 10px}
+.preset-search-row .preset-search{margin:0;flex:1;min-width:0}
+.filter-btn{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink2);display:grid;place-items:center;padding:0;box-shadow:0 2px 10px rgba(20,26,46,.06);transition:color .2s,background .2s,border-color .2s,transform .18s var(--ease)}
+.filter-btn svg{width:20px;height:20px}
+.filter-btn:active{transform:scale(.92)}
+.filter-btn[aria-expanded="true"]{color:#fff;background:#16a34a;border-color:#16a34a}
+.filter-panel{margin-bottom:12px;animation:filter-in .28s var(--ease) both}
+.filter-panel[hidden]{display:none}
+.filter-panel .chips{margin-bottom:8px}
+.filter-panel .family-chips{margin-bottom:0}
+.family-chips .chip{padding:7px 2px;font-size:12.5px;min-height:36px;min-width:0;line-height:1.15}
+@keyframes filter-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.filter-panel{animation:none}}
 .preset .fav{position:absolute;top:4px;left:4px;width:24px;height:24px;display:grid;place-items:center;border-radius:50%;color:inherit;opacity:.55;transition:transform .18s var(--spring),opacity .18s;z-index:2}
 .preset .fav svg{width:14px;height:14px}
 .preset .fav.on{opacity:1;color:#e0245e}
@@ -1093,15 +1104,18 @@ header h1 .wm-s{display:inline-block;transform-origin:20% 80%;
 
       <section class="panel rise d2" id="step-preset">
         <div class="panel-head"><h2><span data-i18n="presetsH">প্রিসেট বাছুন</span></h2></div>
-        <input class="preset-search" id="presetSearch" type="search" placeholder="Search presets…" aria-label="Search presets" data-i18n-ph="searchPh" />
-        <div class="chips" id="filterChips">
-          <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
-          <button class="chip" data-filter="dark" aria-pressed="false" data-i18n="dark">Dark</button>
-          <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">Light</button>
-          <button class="chip" data-filter="gradient" aria-pressed="false" data-i18n="gradient">Gradient</button>
-          <button class="chip" data-filter="fav" aria-pressed="false" data-i18n="favourites">Favourites</button>
+        <div class="preset-search-row"><input class="preset-search" id="presetSearch" type="search" placeholder="Search presets…" aria-label="Search presets" data-i18n-ph="searchPh" /><button class="filter-btn" id="filterToggle" type="button" aria-label="Show filters" aria-expanded="false" aria-controls="filterPanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/><circle cx="9" cy="6" r="2" fill="var(--panel)"/><circle cx="15" cy="12" r="2" fill="var(--panel)"/><circle cx="13" cy="18" r="2" fill="var(--panel)"/></svg></button></div>
+        <div class="filter-panel" id="filterPanel" hidden>
+          <div class="chips" id="filterChips">
+            <button class="chip" data-filter="all" aria-pressed="true" data-i18n="all">All</button>
+            <button class="chip" data-filter="dark" aria-pressed="false" data-i18n="dark">Dark</button>
+            <button class="chip" data-filter="light" aria-pressed="false" data-i18n="light">Light</button>
+            <button class="chip" data-filter="gradient" aria-pressed="false" data-i18n="gradient">Gradient</button>
+            <button class="chip" data-filter="fav" aria-pressed="false" data-i18n="favourites">Favourites</button>
+          </div>
+          <div class="chips family-chips" id="familyChips"><button class="chip" data-family="all" aria-pressed="true">All colours</button><button class="chip" data-family="warm" aria-pressed="false">Warm</button><button class="chip" data-family="cool" aria-pressed="false">Cool</button><button class="chip" data-family="green" aria-pressed="false">Green</button><button class="chip" data-family="pink" aria-pressed="false">Pink</button><button class="chip" data-family="neutral" aria-pressed="false">Neutral</button></div>
         </div>
-        <div class="chips family-chips" id="familyChips"><button class="chip" data-family="all" aria-pressed="true">All colours</button><button class="chip" data-family="warm" aria-pressed="false">Warm</button><button class="chip" data-family="cool" aria-pressed="false">Cool</button><button class="chip" data-family="green" aria-pressed="false">Green</button><button class="chip" data-family="pink" aria-pressed="false">Pink</button><button class="chip" data-family="neutral" aria-pressed="false">Neutral</button></div><div class="preset-grid" id="presetGrid"></div>
+        <div class="preset-grid" id="presetGrid"></div>
         <button class="btn preset-more" id="presetMoreBtn" type="button" data-i18n="morePresets">More</button>
       </section>
 
@@ -2723,6 +2737,19 @@ function renderPresets(animateCards){
     grid.appendChild(b);
   });
 }
+$("filterToggle").addEventListener("click", function(){
+  var row = $("filterPanel"), open = row.hidden;
+  row.hidden = !open;
+  this.setAttribute("aria-expanded", open ? "true" : "false");
+  this.setAttribute("aria-label", open ? "Hide filters" : "Show filters");
+});
+$("familyChips").addEventListener("click", function(e){
+  var btn = e.target.closest(".chip"); if(!btn) return;
+  presetFamily = btn.dataset.family; presetsExpanded = false;
+  Array.prototype.forEach.call(this.children, function(c){
+    c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
+  renderPresets(true);
+});
 $("filterChips").addEventListener("click", function(e){
   var btn = e.target.closest(".chip"); if(!btn) return;
   presetFilter = btn.dataset.filter; presetsExpanded = false;
@@ -3681,13 +3708,6 @@ $("renameBtn").addEventListener("click", function(){
   if(name === null) return;
   name = name.trim().slice(0,40); if(!name) return;
   snapshot(); state.name = name; syncAll();
-});
-$("familyChips").addEventListener("click", function(e){
-  var btn = e.target.closest(".chip"); if(!btn) return;
-  presetFamily = btn.dataset.family; presetsExpanded = false;
-  Array.prototype.forEach.call(this.children, function(c){
-    c.setAttribute("aria-pressed", c === btn ? "true" : "false"); });
-  renderPresets(true);
 });
 document.addEventListener("keydown", function(e){
   if(e.code === "Space" && !e.repeat && window.innerWidth >= 960 &&
