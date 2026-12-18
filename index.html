@@ -760,6 +760,21 @@ footer .footer-copy{font-size:11.5px;font-weight:400;color:var(--ink3);opacity:.
 /* Wordmark final (user 2026-12-18): Tenor Sans Lipik + Allura Studio, no logo */
 header h1{font-family:"Tenor Sans",sans-serif;font-size:clamp(33px,6.6vw,46px);font-weight:400;line-height:1.15;text-shadow:.8px 0 0 currentColor,-.3px 0 0 currentColor}
 header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;margin-left:.2em;text-shadow:.9px 0 0 #16a34a,-.4px 0 0 #16a34a,0 .4px 0 #16a34a}
+/* Large screens: preview sticky left, controls right.
+   Phone layout above is untouched. */
+@media (min-width:1024px){
+  .wrap{max-width:1180px;padding:26px 28px 56px}
+  .layout{display:grid;grid-template-columns:minmax(420px,500px) minmax(0,1fr);
+    gap:34px;align-items:start}
+  .preview-col{position:sticky;top:26px;padding:0}
+  .controls-col{margin-top:0;min-width:0}
+  .preset-grid{grid-template-columns:repeat(4,1fr)}
+  header{margin-bottom:18px}
+}
+@media (min-width:1400px){
+  .wrap{max-width:1280px}
+  .layout{grid-template-columns:520px minmax(0,1fr);gap:44px}
+}
 </style>
 </head>
 <body>
@@ -883,8 +898,13 @@ header h1 .thin{font-family:"Allura",cursive;font-size:1.18em;color:#16a34a;marg
             <span data-i18n="bgPick">ছবি বাছুন</span>
           </button>
           <button class="btn hidden" id="bgRemove" data-i18n="bgRemove">ছবি সরান</button>
+          <button class="btn" id="photoColorsBtn">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/></svg>
+            <span data-i18n="photoColors">Colours from photo</span>
+          </button>
         </div>
         <input type="file" id="bgFile" accept="image/*" class="hidden" />
+        <input type="file" id="photoColorFile" accept="image/*" class="hidden" />
         <div id="bgControls" class="hidden" style="margin-top:8px">
           <div class="rowline">
             <div class="rlabel"><b data-i18n="bgOpacity">ছবির ঘনত্ব</b></div>
@@ -1119,7 +1139,7 @@ var I18N = {
   paintOn:"পেইন্ট মোড চালু — কী-তে ট্যাপ করুন", paintOff:"পেইন্ট মোড বন্ধ",
   bgH:"ব্যাকগ্রাউন্ড ছবি",
   bgSub:"Max 500 KB — larger photos shrink automatically.",
-  bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান",
+  bgPick:"ছবি বাছুন", bgRemove:"ছবি সরান", photoColors:"ছবি থেকে রং", photoTheme:"ছবির থিম", photoColorsToast:"ছবির রং দিয়ে থিম তৈরি হলো",
   bgOpacity:"ছবির ঘনত্ব", bgOpacitySub:"বাড়ালে ছবি স্পষ্ট, কমালে হালকা",
   keyOpacity:"কী-এর স্বচ্ছতা", keyOpacitySub:"কমালে ছবি বেশি দেখা যাবে",
   bgZoom:"ছবি বড় করা", bgZoomSub:"জুম করে পছন্দের অংশ রাখুন",
@@ -1189,7 +1209,7 @@ var I18N = {
   paintOn:"Paint mode on — tap a key", paintOff:"Paint mode off",
   bgH:"Background photo",
   bgSub:"Put your own photo across the whole keyboard — up to 500 KB, larger photos shrink automatically. Skip this step if you don't want a photo.",
-  bgPick:"Choose photo", bgRemove:"Remove photo",
+  bgPick:"Choose photo", bgRemove:"Remove photo", photoColors:"Colours from photo", photoTheme:"Photo theme", photoColorsToast:"Theme built from your photo's colours",
   bgOpacity:"Photo strength", bgOpacitySub:"Higher is clearer, lower is fainter",
   keyOpacity:"Key opacity", keyOpacitySub:"Lower it to see more of the photo",
   bgZoom:"Zoom photo", bgZoomSub:"Zoom in to keep the part you like",
@@ -2089,6 +2109,85 @@ $("bgFile").addEventListener("change", function(){
   image.src = url;
 });
 $("bgRemove").addEventListener("click", function(){ clearBg(); renderKeys(); });
+
+/* Colours from photo: sample the image, find its dominant hue and
+   most vibrant accent, build a readable theme in those hues.
+   Uses the current background photo if there is one. */
+function themeFromImage(image){
+  var W = 72, H = Math.max(1, Math.round(72 * image.naturalHeight / image.naturalWidth));
+  var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+  var ctx = canvas.getContext("2d", { willReadFrequently:true });
+  ctx.drawImage(image, 0, 0, W, H);
+  var data;
+  try{ data = ctx.getImageData(0, 0, W, H).data; }
+  catch(e){ toast(t("imageOpenError")); return; }
+  var buckets = {}, total = 0, lumSum = 0;
+  for(var i = 0; i < data.length; i += 16){ /* every 4th pixel */
+    var r = data[i], g = data[i+1], b = data[i+2];
+    if(data[i+3] < 200) continue;
+    var key = (r >> 4) + "," + (g >> 4) + "," + (b >> 4);
+    var bk = buckets[key] || (buckets[key] = { n:0, r:0, g:0, b:0 });
+    bk.n++; bk.r += r; bk.g += g; bk.b += b;
+    total++; lumSum += (0.299*r + 0.587*g + 0.114*b) / 255;
+  }
+  if(!total){ toast(t("imageBad")); return; }
+  var list = Object.keys(buckets).map(function(k){
+    var bk = buckets[k];
+    var hex = "#" + [bk.r/bk.n, bk.g/bk.n, bk.b/bk.n].map(function(v){
+      return Math.round(v).toString(16).padStart(2, "0"); }).join("");
+    var mx = Math.max(bk.r, bk.g, bk.b)/bk.n, mn = Math.min(bk.r, bk.g, bk.b)/bk.n;
+    return { hex:hex, n:bk.n, hue:hexHue(hex), sat: mx ? (mx-mn)/mx : 0 };
+  }).sort(function(a, b){ return b.n - a.n; });
+  /* dominant hue: population weighted by colourfulness */
+  var hueVotes = new Array(36).fill(0);
+  list.forEach(function(c){ hueVotes[Math.floor(c.hue/10)%36] += c.n * (0.25 + c.sat); });
+  var domBin = hueVotes.indexOf(Math.max.apply(null, hueVotes));
+  var domHue = domBin * 10 + 5;
+  /* accent: most vibrant common colour away from the dominant hue */
+  var accent = null, bestScore = -1;
+  list.slice(0, 60).forEach(function(c){
+    var dist = Math.abs(c.hue - domHue); dist = Math.min(dist, 360 - dist);
+    var score = c.sat * Math.sqrt(c.n) * (dist > 35 ? 1 : 0.25);
+    if(score > bestScore){ bestScore = score; accent = c; }
+  });
+  var dark = (lumSum / total) < 0.45;
+  var palette = harmonyPalette(domHue, accent ? accent.hue : domHue + 40, dark, 38);
+  if(accent && accent.sat > 0.35){
+    palette.accent = accent.hex;
+    palette.shadow = adjustLum(accent.hex, dark ? -0.18 : -0.12);
+  }
+  var guard = 0;
+  while((contrastRatio(palette.text, palette.key) < 4.5 ||
+         contrastRatio(palette.text, palette.func) < 4.5) && guard++ < 20){
+    palette.text = adjustLum(palette.text, dark ? 0.04 : -0.04);
+  }
+  snapshot();
+  state.colors = palette; state.gradient = true; state.angle = 135;
+  state.mixSeed = "photo-" + Math.round(domHue) + "-" + (accent ? Math.round(accent.hue) : 0);
+  refreshAutoMix();
+  state.name = t("photoTheme");
+  activePresetIdx = null; clearActivePresetCard();
+  morphApply(function(){ syncAll(); renderKeys(); });
+  toast(t("photoColorsToast"), true);
+}
+$("photoColorsBtn").addEventListener("click", function(){
+  if(bg.dataUrl){
+    var img = new Image();
+    img.onload = function(){ themeFromImage(img); };
+    img.onerror = function(){ toast(t("imageOpenError")); };
+    img.src = bg.dataUrl;
+  } else $("photoColorFile").click();
+});
+$("photoColorFile").addEventListener("change", function(){
+  var file = this.files && this.files[0]; this.value = "";
+  if(!file) return;
+  if(!/^image\//.test(file.type)){ toast(t("chooseImage")); return; }
+  var url = URL.createObjectURL(file);
+  var image = new Image();
+  image.onload = function(){ URL.revokeObjectURL(url); themeFromImage(image); };
+  image.onerror = function(){ URL.revokeObjectURL(url); toast(t("imageOpenError")); };
+  image.src = url;
+});
 function bindBgSlider(id, valId, prop, rerender){
   $(id).addEventListener("input", function(){
     bg[prop] = parseFloat(this.value);
