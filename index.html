@@ -819,7 +819,8 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:18px 16px;box-shadow:0 8px 24px -18px rgba(20,26,46,.35)}
 .panel+.panel{margin-top:14px}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
-.name-reset-row .dl-btn{opacity:1;background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
+.name-reset-row .btn.dl-btn{opacity:.65;background:transparent;color:var(--ink);box-shadow:none;padding:7px 10px}
+.name-reset-row .btn.dl-btn svg{width:20px;height:20px}
 /* Correction 2026-12-18: the BOX gets thinner (less card bottom
    padding + row margin), the Download/Reset buttons stay normal size */
 .preview-card,.preview-card.sticky-part{padding-bottom:2px}
@@ -917,7 +918,7 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
         </div></div>
         <div class="name-reset-row">
           <button class="current-name" id="renameBtn" type="button" title="Rename"><b id="currentName">বৈশাখ</b></button>
-          <button class="btn dl-btn" id="quickDownloadBtn" type="button" title="Download theme"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg><span>Download</span></button><button class="btn" id="resetBtn"><span aria-hidden="true">↺</span><span data-i18n="reset">Reset</span></button>
+          <button class="btn dl-btn" id="quickDownloadBtn" type="button" title="Download theme" aria-label="Download theme"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg></button><button class="btn" id="resetBtn"><span aria-hidden="true">↺</span><span data-i18n="reset">Reset</span></button>
         </div>
       </div>
     </div>
