@@ -341,7 +341,7 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.style-rounded .krow:not(.bottom) .key.wide{background:transparent}
   .kb.style-rounded .krow:not(.bottom) .key.wide::before{content:""; position:absolute; left:50%; top:50%; z-index:-1;
     height:12.68cqw; aspect-ratio:1; transform:translate(-50%,-50%);
-    border-radius:50%; background:var(--funcbg)}
+    border-radius:50%; background:var(--widebg,var(--funcbg))}
   .kb.style-rounded .krow.bottom .key.sym{background:var(--funcbg); border-radius:999px; height:9.35cqw}
   .kb.style-rounded .krow.bottom .key.space{background:var(--keybg); border-radius:999px; height:9.54cqw}
   .kb.style-rounded .krow.bottom .key.enter{background:var(--accentbg); border-radius:999px; height:9.54cqw}
@@ -378,6 +378,9 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
     height:26%; background:linear-gradient(180deg,#ffffff,#eef5fb);
     border-radius:999px 999px 55% 55% / 999px 999px 90% 90%; pointer-events:none; z-index:0}
   .kb.snow-cap .key>*{position:relative; z-index:1}
+  .kb.snow-cap.style-flat .key:not(.sym):not(.space):not(.enter)::before,
+  .kb.snow-cap.style-rounded .key.comma::before,.kb.snow-cap.style-rounded .key.period::before,
+  .kb.snow-cap.style-rounded .key.globe::before{content:none}
   .kb.painting .key{cursor:crosshair}
   .kb.painting .key:hover{outline:2px dashed var(--accent); outline-offset:-2px}
   @media (max-width:560px){
@@ -569,16 +572,19 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .key .hint{top:0; right:.255cqw}
   .key.func{font-size:calc(3.9cqw * var(--kb-font-scale,1))}
   .key.comma,.key.period{font-size:calc(6.25cqw * var(--kb-font-scale,1))}
-  .key.space{font-size:calc(3.95cqw * var(--kb-font-scale,1)); color:color-mix(in srgb, var(--hint) 50%, transparent)}
+  .key.space{font-size:calc(3.95cqw * var(--kb-font-scale,1)); color:var(--hint)}
   .kb.text-explicit .key.space{color:var(--ktext)}
   .key.enter{color:var(--enter-ink,#fff)}
   .key.globe{color:var(--globe-ink,var(--ktext))}
   .krow.bottom .key.sym{width:13.796cqw; justify-self:center; margin:0}
   .krow.bottom .key.space{width:38.796cqw; justify-self:center; margin:0}
   .krow.bottom .key.enter{width:13.981cqw; justify-self:center; margin:0}
-  /* Flat/Rounded pressed: letters key colour unadjusted, bare keys nothing */
-  .kb.style-flat .key:active,.kb.style-rounded .key:active{background:var(--keybg)}
-  .kb.style-flat .key.func:active,.kb.style-rounded .key.func:active{background:var(--funcbg)}
+  /* Flat pressed: key colour unadjusted (app selector), square corners;
+     Rounded pressed: adjusted colour like the app; bare keys nothing */
+  .kb.style-flat .key:active{background:var(--keybg); border-radius:0}
+  .kb.style-flat .key.func:active{background:var(--keybg)}
+  .kb.style-rounded .key:active{background:var(--key-pressed)}
+  .kb.style-rounded .key.func:active{background:var(--func-pressed)}
   .kb.style-flat .key.comma:active,.kb.style-flat .key.period:active,.kb.style-flat .key.globe:active,
   .kb.style-rounded .key.comma:active,.kb.style-rounded .key.period:active,.kb.style-rounded .key.globe:active{background:transparent}
   .kb.style-flat .krow.bottom .key.sym:active,.kb.style-rounded .krow.bottom .key.sym:active{background:var(--func-pressed)}
@@ -590,16 +596,16 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.style-bordered .krow.bottom .key.sym,.kb.style-bordered .krow.bottom .key.space,
   .kb.style-bordered .krow.bottom .key.enter{width:auto; justify-self:stretch; margin:0 .5445cqw; height:12.778cqw; border-radius:1.273cqw}
   /* Rounded pill 93.5x142.1, circle = pill height, pressed darkens */
-  .kb.style-rounded .key{height:13.157cqw; margin:0 .671cqw; border-radius:42.8% / 32.2%}
-  .kb.style-rounded .krow:not(.bottom) .key.wide::before{height:13.157cqw}
+  .kb.style-rounded .key{height:13.07cqw; margin:0 .671cqw; border-radius:42.8% / 32.2%}
+  .kb.style-rounded .krow:not(.bottom) .key.wide::before{height:13.07cqw}
   .kb.style-rounded .krow:not(.bottom) .key.wide:active::before{background:var(--func-pressed)}
   .kb.style-rounded .key .hint{top:.63cqw}
   /* Mechanical face 93.8x128.7 (bottom 128), labels x0.81, enter = accent family */
-  .kb.style-mechanical .key{height:11.917cqw; margin:0 .657cqw; font-size:calc(5.1cqw * var(--kb-font-scale,1))}
+  .kb.style-mechanical .key{height:11.85cqw; margin:0 .657cqw; font-size:calc(5.1cqw * var(--kb-font-scale,1))}
   .kb.style-mechanical .key.func{font-size:calc(3.2cqw * var(--kb-font-scale,1))}
   .kb.style-mechanical .key.comma,.kb.style-mechanical .key.period{font-size:calc(5.1cqw * var(--kb-font-scale,1))}
   .kb.style-mechanical .key.sym{font-size:calc(3.35cqw * var(--kb-font-scale,1))}
-  .kb.style-mechanical .krow.bottom .key{height:11.852cqw}
+  .kb.style-mechanical .krow.bottom .key{height:11.78cqw}
   .kb.style-mechanical .krow.bottom .key.sym{width:13.796cqw; margin:0}
   .kb.style-mechanical .krow.bottom .key.space{width:38.796cqw; margin:0; font-size:calc(3.95cqw * var(--kb-font-scale,1))}
   .kb.style-mechanical .krow.bottom .key.enter{width:13.981cqw; margin:0; background:var(--accentbg); color:var(--enter-ink,#fff)}
@@ -620,10 +626,10 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.numrow .krow{height:10.147cqw; margin-bottom:1.691cqw}
   .kb.numrow .krow:last-child{margin-bottom:0}
   .kb.numrow .key{height:10.147cqw}
-  .kb.numrow.style-rounded .key{height:10.447cqw}
-  .kb.numrow.style-rounded .krow:not(.bottom) .key.wide::before{height:10.447cqw}
-  .kb.numrow.style-mechanical .key{height:9.462cqw}
-  .kb.numrow.style-mechanical .krow.bottom .key{height:9.410cqw}
+  .kb.numrow.style-rounded .key{height:10.378cqw}
+  .kb.numrow.style-rounded .krow:not(.bottom) .key.wide::before{height:10.378cqw}
+  .kb.numrow.style-mechanical .key{height:9.41cqw}
+  .kb.numrow.style-mechanical .krow.bottom .key{height:9.35cqw}
   .kb.numrow.style-flat .krow.bottom .key.sym,
   .kb.numrow.style-rounded .krow.bottom .key.sym{height:7.424cqw}
   .kb.numrow.style-flat .krow.bottom .key.space,
@@ -634,6 +640,8 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.numrow.style-bordered .krow.bottom .key.space,
   .kb.numrow.style-bordered .krow.bottom .key.enter{height:10.147cqw}
   .special-clear{flex:none}
+  .kb.style-mechanical .key{transition:transform .07s cubic-bezier(.34,1.4,.64,1)}
+  .kb.style-mechanical .key:active{transition-duration:.04s}
   .kb.style-mechanical .key:active svg{transform:translate(-.528cqw,-.528cqw)}
   .kb.style-mechanical .key .hint{top:.6cqw; right:.52cqw}
   /* scroll performance: no fixed-attachment gradients, no backdrop blur,
@@ -1451,8 +1459,8 @@ var COLOR_FIELDS = [
  {key:"text",   bn:"লেখা",         en:"Text",         hint:"কী-র উপর অক্ষরের রং", hintEn:"Letter colour on the keys"},
  {key:"hint",   bn:"হিন্ট",        en:"Hint",         hint:"কী-র কোণার ছোট্ট লেখা", hintEn:"Small text in the key corner"},
  {key:"accent", bn:"অ্যাকসেন্ট",   en:"Accent",       hint:"এন্টার কী-র রং", hintEn:"Colour of the Enter key"},
- {key:"shadow", bn:"শ্যাডো",       en:"Shadow",       hint:"মেকানিক্যাল ছায়ার রং", hintEn:"Mechanical shadow colour"},
- {key:"border", bn:"বর্ডার",       en:"Border",       hint:"কী-র ধারের রেখা", hintEn:"Line around each key"}
+ {key:"shadow", bn:"শ্যাডো",       en:"Shadow",       hint:"মেকানিক্যাল ছায়ার রং", hintEn:"Mechanical style shadow colour"},
+ {key:"border", bn:"বর্ডার",       en:"Border",       hint:"মেকানিক্যাল কী-র ধারের রেখা", hintEn:"Mechanical style key outline"}
 ];
 
 /* ---------------- language (বাংলা / English) ---------------- */
@@ -2211,6 +2219,12 @@ function flatInk(hex, board, opacity){
    But once the user picks the Text colour themselves, it applies
    to EVERY key exactly as chosen — painted backgrounds stay,
    only the label follows Text. Exported as textExplicit. */
+function enterInkFor(col){
+  if(state.textExplicit) return state.colors.text;
+  var n = parseInt(col.slice(1),16);
+  var bright = Math.sqrt(0.299*Math.pow((n>>16)&255,2) + 0.587*Math.pow((n>>8)&255,2) + 0.114*Math.pow(n&255,2));
+  return bright >= 210 ? "#444444" : "#ffffff";
+}
 function labelInk(bg){
   if(state.textExplicit) return state.colors.text;
   return contrastRatio(state.colors.text, bg) >= 3
@@ -2232,28 +2246,26 @@ function applyVars(){
   /* strip + pressed faces use the app's adjusted-colour rule;
      the strip is transparent over a background photo */
   if(!c.strip) c.strip = adjustedColor(c.board);
-  kb.style.setProperty("--strip", bg.dataUrl ? "transparent" : c.strip);
+  /* app: Bordered strip is always the board colour */
+  var effStrip = state.style === "bordered" ? c.board : c.strip;
+  kb.style.setProperty("--strip", bg.dataUrl ? "transparent" : effStrip);
   kb.style.setProperty("--strip-text",
     state.textExplicit ? c.text
-      : contrastRatio(c.text, c.strip || c.board) >= 3 ? c.text : contrastInk(c.strip || c.board));
-  kb.style.setProperty("--key-pressed", adjustedColor(c.key));
-  kb.style.setProperty("--func-pressed", adjustedColor(c.func));
-  kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
+      : contrastRatio(c.text, bg.dataUrl ? c.board : effStrip) >= 3 ? c.text : contrastInk(bg.dataUrl ? c.board : effStrip));
+  kb.style.setProperty("--key-pressed", hexToRgba(adjustedColor(c.key), keyAlpha));
+  kb.style.setProperty("--func-pressed", hexToRgba(adjustedColor(c.func), keyAlpha));
+  kb.style.setProperty("--accent-pressed", hexToRgba(adjustedColor(c.accent), keyAlpha));
   var sp = cloneSpecial(state.special);
   var spAlpha = (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? keyAlpha : effKeyAlpha(bg.specialKeyOpacity, !!bg.dataUrl));
   var effSpace = sp.space || c.key, effEnter = sp.enter || c.accent, effSym = sp.symbols || c.func;
   kb.style.setProperty("--spacebg", hexToRgba(effSpace, spAlpha));
   kb.style.setProperty("--enterbg", hexToRgba(effEnter, spAlpha));
   kb.style.setProperty("--symbg", hexToRgba(effSym, spAlpha));
-  kb.style.setProperty("--space-pressed", adjustedColor(effSpace));
-  kb.style.setProperty("--enter-pressed", adjustedColor(effEnter));
-  kb.style.setProperty("--sym-pressed", adjustedColor(effSym));
-  var accN = parseInt(effEnter.slice(1),16);
-  var accBright = 0.299*((accN>>16)&255) + 0.587*((accN>>8)&255) + 0.114*(accN&255);
-  kb.style.setProperty("--enter-ink",
-    state.textExplicit ? c.text : accBright >= 210 ? "#444444" : "#ffffff");
-  kb.style.setProperty("--globe-ink",
-    (!state.textExplicit && state.style === "mechanical" && luminance(c.board) > 0.55) ? "#4d4d4d" : c.text);
+  kb.style.setProperty("--space-pressed", hexToRgba(adjustedColor(effSpace), spAlpha));
+  kb.style.setProperty("--enter-pressed", hexToRgba(adjustedColor(effEnter), spAlpha));
+  kb.style.setProperty("--sym-pressed", hexToRgba(adjustedColor(effSym), spAlpha));
+  kb.style.setProperty("--enter-ink", enterInkFor(effEnter));
+  kb.style.setProperty("--globe-ink", c.text);
   kb.style.setProperty("--hint-weight",
     (state.style === "mechanical" && luminance(c.board) > 0.55) ? "400" : "700");
   kb.style.background = state.gradient
@@ -2341,7 +2353,8 @@ function renderKeys(animateRows){
       if(state.painted[kid]){
         b.classList.add("painted");
         var isPill = /(^| )(sym|space|enter)( |$)/.test(key.cls || "");
-        var flatBare = state.style === "flat" && !isPill && board !== "numpad";
+        var flatBare = board !== "numpad" && ((state.style === "flat" && !isPill) ||
+          (state.style === "rounded" && /(^| )(comma|period|globe)( |$)/.test(key.cls || "")));
         if(flatBare){
           /* app Flat: no key face at all — the painted colour
              becomes the label colour, no rectangle, no border */
@@ -2353,11 +2366,16 @@ function renderKeys(animateRows){
           if(hintElF) hintElF.style.color = state.hintExplicit ? state.colors.hint
             : contrastRatio(state.colors.hint, state.colors.board) >= 2.5
               ? state.colors.hint : contrastInk(state.colors.board);
+        } else if(state.style === "rounded" && /(^| )wide( |$)/.test(key.cls || "") && ri !== 3){
+          /* Rounded shift/delete: painted colour fills the circle only */
+          b.style.background = "transparent";
+          b.style.setProperty("--widebg", hexToRgba(state.painted[kid], effKeyAlpha(bg.keyOpacity, !!bg.dataUrl)));
+          b.style.color = labelInk(state.painted[kid]);
         } else {
           var pAlpha = effKeyAlpha(bg.keyOpacity, !!bg.dataUrl);
           b.style.background = hexToRgba(state.painted[kid], pAlpha);
           b.style.setProperty("--painted", hexToRgba(state.painted[kid], pAlpha));
-          b.style.color = labelInk(state.painted[kid]);
+          b.style.color = key.a === "enter" ? enterInkFor(state.painted[kid]) : labelInk(state.painted[kid]);
           var hintEl = b.querySelector(".hint");
           if(hintEl) hintEl.style.color = state.hintExplicit ? state.colors.hint
             : contrastRatio(state.colors.hint, state.painted[kid]) >= 2.5
@@ -2371,7 +2389,7 @@ function renderKeys(animateRows){
         if(spCol){
           b.classList.remove("painted");
           b.style.background = hexToRgba(spCol, effKeyAlpha(bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity, !!bg.dataUrl));
-          b.style.color = labelInk(spCol);
+          b.style.color = specialKind === "enter" ? enterInkFor(spCol) : labelInk(spCol);
         }
         if(specialKind === "space" && spaceImg.dataUrl){
           b.classList.add("has-space-img");
@@ -2589,7 +2607,7 @@ function miniKbSvg(p){
       "v" + n(-(h - 2 * ry)) +
       "a" + n(rx) + " " + n(ry) + " 0 0 1 " + n(rx) + " " + n(-ry) + "z";
   }
-  var fills = {}, fillOrder = [], shadows = "", bevels = "", labels = {}, labelOrder = [], icons = "";
+  var fills = {}, fillOrder = [], shadows = "", bevels = "", snowCaps = "", labels = {}, labelOrder = [], icons = "", spaceRect = null;
   function addFill(fill, d, stroke){
     var k = fill + "|" + (stroke || "");
     if(!fills[k]){ fills[k] = {fill:fill, stroke:stroke, d:""}; fillOrder.push(k); }
@@ -2608,87 +2626,119 @@ function miniKbSvg(p){
     return inkCache[bg];
   }
   /* suggestion strip, exactly as applyVars colours it */
-  var stripBg = c.strip || adjustedColor(c.board);
+  var stripBg = style === "bordered" ? c.board : (c.strip || adjustedColor(c.board));
   var stripInk = p.textExplicit ? c.text
-    : contrastRatio(c.text, c.board) >= 3 ? c.text : contrastInk(c.board);
+    : contrastRatio(c.text, stripBg) >= 3 ? c.text : contrastInk(stripBg);
   addFill(stripBg, rr(0, 0, 1080, 110, 0, 0));
   icons += '<svg x="25" y="30" width="50" height="50" viewBox="0 0 24 24" fill="' + stripInk +
     '"><path d="M7.41,8.59L12,13.17l4.59,-4.58L18,10l-6,6 -6,-6z"/></svg>';
   var sugX = [121 + 307 / 2, 121 + 307 + 345 / 2, 121 + 307 + 345 + 307 / 2];
   ["hello", "Lipik", "thanks"].forEach(function(s, i){
-    addLabel(stripInk, 50, i === 1 ? 700 : 400, sugX[i], 57, s);
+    addLabel(stripInk, Math.round(45 * ((p.fontScale||1) * fontScaleFactor(p.font||"default"))), i === 1 ? 700 : 400, sugX[i], 57, s);
   });
-  bevels += "M" + (121 + 307) + " 22h3v66h-3zM" + (121 + 307 + 345) + " 22h3v66h-3z";
+  var dividers = "M" + (121 + 307) + " 22h3v66h-3zM" + (121 + 307 + 345) + " 22h3v66h-3z";
   function cls0(key){ return (key.cls || "").split(" ")[0]; }
-  var rows = LAYOUTS.english, rowY = [125, 286, 447, 608];
+  var numRow = !!p.numberRow, pitch = numRow ? 127.85 : 161, hScale = numRow ? 0.794 : 1;
+  var rows = LAYOUTS.english.slice();
+  if(numRow) rows.unshift("1234567890".split("").map(function(d){ return {t:d, numKey:true}; }));
+  var rowY = rows.map(function(_, i){ return 125 + i * pitch; });
+  var fontScale = (p.fontScale || 1) * fontScaleFactor(p.font || "default");
+  var fontFamily = fontStack(p.font || "default");
   rows.forEach(function(row, ri){
     var total = row.reduce(function(s, k){ return s + (k.w || 10); }, 0);
     var x = 0, cy = rowY[ri] + 69;
+    var eri = numRow ? ri - 1 : ri;
     row.forEach(function(key){
       var slot = 1080 * (key.w || 10) / total, cx = x + slot / 2;
       x += slot;
       if(key.spacer) return;
       var isEnter = key.t === "enter";
       var spT = cloneSpecial(p.special);
-      var bg = isEnter ? (spT.enter || c.accent)
+      var bg = isEnter ? (spT.enter || painted["english:" + eri + ":" + key.t] || c.accent)
         : cls0(key) === "space" && spT.space ? spT.space
         : cls0(key) === "sym" && spT.symbols ? spT.symbols
-        : (painted["english:" + ri + ":" + key.t] || (key.f ? c.func : c.key));
-      var miniFlatBare = style === "flat" && ri !== 3;
-      var ink = (p.labelPainted && p.labelPainted["english:" + ri + ":" + key.t])
-        ? p.labelPainted["english:" + ri + ":" + key.t]
-        : miniFlatBare && painted["english:" + ri + ":" + key.t] && !p.textExplicit
-        ? flatInk(painted["english:" + ri + ":" + key.t], c.board,
-            p.keyOpacity !== undefined ? p.keyOpacity : 100)
+        : (painted[key.numKey ? "symbols:0:" + key.t : "english:" + eri + ":" + key.t] || (key.f ? c.func : c.key));
+      var bottom0 = eri === 3, fixedW0 = {sym:149, space:419, enter:151}[(key.cls || "").split(" ")[0]];
+      var miniFlatBare = (style === "flat" && !(bottom0 && fixedW0)) ||
+        (style === "rounded" && bottom0 && !fixedW0);
+      var kid = key.numKey ? "symbols:0:" + key.t : "english:" + eri + ":" + key.t;
+      var ink = (p.labelPainted && p.labelPainted[kid])
+        ? p.labelPainted[kid]
+        : (key.cls || "").indexOf("space") >= 0 && !p.textExplicit ? c.hint
+        : miniFlatBare && painted[kid] && !p.textExplicit
+        ? flatInk(painted[kid], c.board,
+            p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100))
         : isEnter && p.textExplicit ? c.text
         : isEnter
-        ? (((parseInt(bg.slice(1), 16) >> 16) * .299 +
-            ((parseInt(bg.slice(1), 16) >> 8) & 255) * .587 +
-            (parseInt(bg.slice(1), 16) & 255) * .114) >= 210 ? "#444444" : "#ffffff")
+        ? (Math.sqrt(Math.pow((parseInt(bg.slice(1), 16) >> 16), 2) * .299 +
+            Math.pow(((parseInt(bg.slice(1), 16) >> 8) & 255), 2) * .587 +
+            Math.pow((parseInt(bg.slice(1), 16) & 255), 2) * .114) >= 210 ? "#444444" : "#ffffff")
         : inkOn(bg);
-      var bottom = ri === 3, cls = key.cls || "";
+      var bottom = eri === 3, cls = key.cls || "";
       var fixedW = {sym:149, space:419, enter:151}[cls.split(" ")[0]];
       var fx, fy, fw, fh, frx, fry;
+      var faced = true;
       if(style === "rounded" && !bottom && cls.indexOf("wide") >= 0){
-        addFill(bg, rr(cx - 71, cy - 71, 142, 142, 71, 71));
+        fh = 141 * hScale; fw = fh; fx = cx - fw / 2; fy = cy - fh / 2;
+        addFill(bg, rr(fx, fy, fw, fh, fw / 2, fh / 2));
       } else if(style === "mechanical"){
-        fh = bottom ? 128 : 129; fy = cy - fh / 2;
+        fh = (bottom ? 127 : 128) * hScale; fy = cy - fh / 2;
         if(bottom && fixedW){ fw = fixedW; fx = cx - fw / 2; }
-        else { fx = x - slot + 7; fw = slot - 14; }
-        shadows += rr(fx + 4, fy + 4, fw, fh, 13, 13);
-        addFill(bg, rr(fx, fy, fw, fh, 13, 13), c.border);
+        else { fx = x - slot + 7.1; fw = slot - 14.2; }
+        shadows += rr(fx + 3.8, fy + 3.8, fw, fh, 12.66, 12.66);
+        addFill(bg, rr(fx, fy, fw, fh, 12.66, 12.66), c.border);
       } else if((style === "flat" || style === "rounded") && bottom && fixedW){
-        fh = cls.indexOf("sym") >= 0 ? 101 : 103; fy = cy - fh / 2;
+        fh = (cls.indexOf("sym") >= 0 ? 101 : 103) * hScale; fy = cy - fh / 2;
         fw = fixedW; fx = cx - fw / 2;
         addFill(bg, rr(fx, fy, fw, fh, fh / 2, fh / 2));
+      } else if(style === "rounded" && bottom){
+        faced = false; /* comma / globe / period bare */
       } else if(style === "rounded"){
-        fh = 142; fy = cy - fh / 2; fx = x - slot + 7; fw = slot - 14;
+        fh = 141 * hScale; fy = cy - fh / 2; fx = x - slot + 7.25; fw = slot - 14.5;
         addFill(bg, rr(fx, fy, fw, fh, fw * .428, fh * .322));
       } else if(style === "flat"){
-        /* Flat mini: no key rectangles, colour lives in the label */
+        faced = false; /* Flat mini: no key rectangles, colour lives in the label */
       } else {
-        fh = 138; fy = rowY[ri]; fx = x - slot + 6; fw = slot - 12;
-        addFill(bg, rr(fx, fy, fw, fh, 14, 14));
-        if(style === "bordered") bevels += "M" + n(fx) + " " + n(fy + fh - 3) +
-          "h" + n(fw) + "v3h" + n(-fw) + "z";
+        fh = 138 * hScale; fy = cy - fh / 2; fx = x - slot + 5.9; fw = slot - 11.8;
+        addFill(bg, rr(fx, fy, fw, fh, 13.75, 13.75));
+        if(style === "bordered") bevels += "M" + n(fx) + " " + (fy + fh - 2.75).toFixed(2) +
+          "h" + n(fw) + "v2.75h" + n(-fw) + "z";
       }
+      if(cls.indexOf("space") >= 0 && fw) spaceRect = {x:fx, y:fy, w:fw, h:fh};
+      if(p.snowCap && faced && fw)
+        snowCaps += rr(fx + fw * .02, fy, fw * .96, fh * .26, fh * .13, fh * .13);
       if(ICONS[key.t]){
         var vb = /viewBox="([^"]+)"/.exec(ICONS[key.t])[1];
         var inner = ICONS[key.t].replace(/^<svg[^>]*>/, "").replace(/<\/svg>$/, "");
         icons += '<svg x="' + n(cx - 33) + '" y="' + n(cy - 33) + '" width="66" height="66" viewBox="' +
           vb + '" fill="' + ink + '" color="' + ink + '">' + inner + "</svg>";
       } else if(cls.indexOf("space") >= 0){
-        addLabel(ink, 47, 400, cx, cy + 2, key.t);
+        addLabel(ink, Math.round(43 * fontScale), 400, cx, cy + 2, p.uppercase ? key.t.toUpperCase() : key.t);
       } else if(key.f){
-        addLabel(ink, 46, 400, cx, cy + 2, key.t);
+        addLabel(ink, Math.round((style === "mechanical" ? 35 : 42) * fontScale), 400, cx, cy + 2, key.t);
       } else {
-        addLabel(ink, 75, 400, cx, cy + 3, key.t);
+        var lbl = p.uppercase && /^[a-z]$/.test(key.t) ? key.t.toUpperCase() : key.t;
+        addLabel(ink, Math.round((style === "mechanical" ? 55 : 68) * fontScale), 400, cx, cy + 3, lbl);
+      }
+      if(p.showHints !== false && key.h && !key.numKey){
+        var hintInk = p.hintExplicit ? c.hint
+          : contrastRatio(c.hint, bg) >= 2.5 ? c.hint : contrastInk(bg);
+        if(style === "rounded")
+          addLabel(hintInk, Math.round(25 * fontScale), 700, cx, cy - 141 * hScale / 2 + 17, key.h);
+        else
+          addLabel(hintInk, Math.round(34 * fontScale), 700, x - 14, cy - 138 * hScale / 2 + 18, key.h);
       }
     });
   });
   var out = '<svg viewBox="0 0 1080 777" aria-hidden="true" focusable="false">';
-  if(p.bg && p.bg.dataUrl)
-    out += '<image href="' + p.bg.dataUrl + '" width="1080" height="777" preserveAspectRatio="xMidYMid slice"/>';
+  if(p.bg && p.bg.dataUrl){
+    var bgZoom = (p.bg.zoom || 100) / 100, bgW = 1080 * bgZoom, bgH = 777 * bgZoom;
+    var bgX = (1080 - bgW) * ((p.bg.posX === undefined ? 50 : p.bg.posX) / 100);
+    var bgY = (777 - bgH) * ((p.bg.posY === undefined ? 50 : p.bg.posY) / 100);
+    out += '<image href="' + p.bg.dataUrl + '" x="' + bgX.toFixed(1) + '" y="' + bgY.toFixed(1) +
+      '" width="' + bgW.toFixed(1) + '" height="' + bgH.toFixed(1) +
+      '" preserveAspectRatio="xMidYMid slice" opacity="' + ((p.bg.opacity === undefined ? 55 : p.bg.opacity) / 100) + '"/>';
+  }
   var patT = clonePattern(p.pattern);
   var keyAlpha = effKeyAlpha(p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100), !!(p.bg && p.bg.dataUrl));
   if(keyAlpha < 1) out += '<g opacity="' + keyAlpha + '">';
@@ -2699,17 +2749,32 @@ function miniKbSvg(p){
       (f.stroke ? ' stroke="' + f.stroke + '" stroke-width="3"' : "") +
       ' d="' + f.d + '"/>';
   });
-  if(bevels) out += '<path fill="rgba(0,0,0,.16)" d="' + bevels + '"/>';
+  if(bevels) out += '<path fill="rgba(0,0,0,.33)" d="' + bevels + '"/>';
+  out += '<path fill="rgba(8,11,11,.15)" d="' + dividers + '"/>';
+  if(snowCaps) out += '<path fill="#ffffff" opacity=".92" d="' + snowCaps + '"/>';
+  if(p.spaceImg && p.spaceImg.dataUrl && spaceRect){
+    var sZoom = (p.spaceImg.zoom || 100) / 100;
+    var sW = spaceRect.w * sZoom, sH = spaceRect.h * sZoom * 3;
+    var sX = spaceRect.x + (spaceRect.w - sW) * ((p.spaceImg.posX === undefined ? 50 : p.spaceImg.posX) / 100);
+    var sY = spaceRect.y + (spaceRect.h - sH) * ((p.spaceImg.posY === undefined ? 50 : p.spaceImg.posY) / 100);
+    out += '<defs><clipPath id="spc-' + Math.round(spaceRect.x) + '"><rect x="' + spaceRect.x.toFixed(1) +
+      '" y="' + spaceRect.y.toFixed(1) + '" width="' + spaceRect.w.toFixed(1) + '" height="' +
+      spaceRect.h.toFixed(1) + '" rx="' + (spaceRect.h / 2).toFixed(1) + '"/></clipPath></defs>' +
+      '<image href="' + p.spaceImg.dataUrl + '" x="' + sX.toFixed(1) + '" y="' + sY.toFixed(1) +
+      '" width="' + sW.toFixed(1) + '" height="' + sH.toFixed(1) +
+      '" preserveAspectRatio="xMidYMid slice" clip-path="url(#spc-' + Math.round(spaceRect.x) + ')"/>';
+  }
   if(keyAlpha < 1) out += '</g>';
   labelOrder.forEach(function(k){
     var l = labels[k];
-    out += '<text fill="' + l.fill + '" font-size="' + l.size + '" font-weight="' + l.weight +
+    out += '<text fill="' + l.fill + '" font-size="' + l.size + '" font-weight="' + l.weight + '"' +
+      (fontFamily ? ' font-family="' + fontFamily.replace(/"/g, "&quot;") + '"' : "") +
       '" text-anchor="middle" dominant-baseline="central">' + l.s + "</text>";
   });
   out += icons;
   if(patT){
     var patId = "pat-" + patT.kind + "-" + patT.color.slice(1);
-    out += '<defs><pattern id="' + patId + '" width="240" height="240" patternUnits="userSpaceOnUse" patternTransform="scale(1.3333)">' +
+    out += '<defs><pattern id="' + patId + '" width="240" height="240" patternUnits="userSpaceOnUse" >' +
       patternMotif(patT.kind, patT.color) + '</pattern></defs>' +
       '<rect width="1080" height="777" fill="url(#' + patId + ')" opacity="' + (patT.opacity / 100) + '"/>';
   }
@@ -2963,7 +3028,7 @@ function markCustom(){
 function syncColorRows(){
   COLOR_FIELDS.forEach(function(f){
     var c = colorInputs[f.key]; if(!c) return;
-    if(!state.colors[f.key]) state.colors[f.key] = state.colors.board;
+    if(!state.colors[f.key]) state.colors[f.key] = f.key === "strip" ? adjustedColor(state.colors.board) : state.colors.board;
     c.picker.value = state.colors[f.key];
     c.hex.value = state.colors[f.key].toUpperCase();
     if(f.key === "board2") c.row.classList.toggle("hidden", !state.gradient || !colorsExpanded);
@@ -2982,7 +3047,7 @@ $("variantSeg").addEventListener("click", function(e){
 $("styleSeg").addEventListener("click", function(e){
   var btn = e.target.closest("button"); if(!btn) return;
   if(state.style === btn.dataset.style) return;
-  snapshot(); state.style = btn.dataset.style; state.suggestedStyle = state.style; syncStyleSeg(); applyVars();
+  snapshot(); state.style = btn.dataset.style; state.suggestedStyle = state.style; syncStyleSeg(); renderKeys();
 });
 function syncStyleSeg(){
   Array.prototype.forEach.call($("styleSeg").children, function(b){
@@ -3450,7 +3515,7 @@ $("importFile").addEventListener("change", function(){
           if(!hexRe.test(v.colors[f.key] || "")) throw new Error("bad colour");
           vc[f.key] = v.colors[f.key].toLowerCase();
         });
-        if(!vc.strip) vc.strip = vc.board;
+        if(!vc.strip) vc.strip = adjustedColor(vc.board);
         if(v.gradient !== undefined && typeof v.gradient !== "boolean") throw new Error("bad");
         if(v.textExplicit !== undefined && typeof v.textExplicit !== "boolean") throw new Error("bad");
         if(v.hintExplicit !== undefined && typeof v.hintExplicit !== "boolean") throw new Error("bad");
@@ -3508,7 +3573,7 @@ $("importFile").addEventListener("change", function(){
         if(!hexRe.test(d.colors[f.key] || "")) throw new Error("bad colour");
         colors[f.key] = d.colors[f.key].toLowerCase();
       });
-      if(!colors.strip) colors.strip = colors.board;
+      if(!colors.strip) colors.strip = adjustedColor(colors.board);
       if(d.gradient !== undefined && typeof d.gradient !== "boolean") throw new Error("bad");
       if(d.textExplicit !== undefined && typeof d.textExplicit !== "boolean") throw new Error("bad");
       if(d.hintExplicit !== undefined && typeof d.hintExplicit !== "boolean") throw new Error("bad");

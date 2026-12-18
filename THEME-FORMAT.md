@@ -78,13 +78,18 @@ A file with no `variants` is a day-only theme built from the top-level
 
 - All colour fields except `strip` are required in a variant; each
   present field must match `^#[0-9a-fA-F]{6}$`. Any invalid colour
-  rejects the whole file. Missing `strip` (older files) = `board`.
+  rejects the whole file. Missing `strip` (older files) = the app's adjusted board colour
+  (HSL lightness −0.06, or +0.06/+0.09 when the board is very dark).
 - `board` = keyboard background, `board2` = gradient other end,
   `strip` = suggestion strip background (transparent over a
-  background photo),
+  background photo; in the Bordered style the strip is always the
+  `board` colour, as in the app, and `strip` is ignored there),
   `key` = letter keys, `func` = function keys (shift, delete, …),
   `text` = letter colour, `hint` = corner hint colour,
-  `accent` = Enter key, `shadow` = Mechanical shadow, `border` = key border.
+  `accent` = Enter key, `shadow` = Mechanical shadow only,
+  `border` = Mechanical key outline only (Flat/Rounded/Bordered
+  draw no outline; Bordered's bottom bevel is the face colour
+  multiplied by 169/255, never the `border` colour).
 - `gradient` default `false`; `angle` default `135`, range 0–360.
 - `painted` default `{}`. Keys are app key ids; unknown ids are ignored
   by the app but must be preserved on re-export if possible.
@@ -118,9 +123,16 @@ A file with no `variants` is a day-only theme built from the top-level
     face, the label is `text` when contrast(text, face) ≥ 3, otherwise
     `#101318` on a light face / `#efe7e5` on a dark face (face
     brightness (0.3R + 0.6G + 0.1B) > 140 counts as light). The
-    suggestion strip follows the same rule against `board`. Enter ink
+    suggestion strip follows the same rule against the effective
+    strip colour (`board` over a photo or in Bordered). Enter ink
     is `#444444` when the effective Enter colour brightness
-    (0.299R + 0.587G + 0.114B) ≥ 210, else `#ffffff`.
+    sqrt(0.299R² + 0.587G² + 0.114B²) ≥ 210, else `#ffffff` — the
+    app's exact formula, applied to special > painted > `accent`.
+    Spacebar label ink is `hint` (unless `textExplicit`); globe ink
+    is `text`. Pressed faces: Flat shows the `key` colour unadjusted
+    (square corners; bottom pills adjusted), Rounded/Bordered/
+    Mechanical show the adjusted colour of the effective face, all
+    at the same key-opacity alpha as the resting face.
   - `true` (the user picked the Text colour themselves): **every**
     key label/icon, the Enter ink, the globe ink and the suggestion
     strip use `text` exactly, whatever the key face colour — painted
@@ -291,8 +303,11 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
   Only the bottom-row stadium pills (?123 / spacebar / Enter) keep a
   face, drawn with the alpha rule above. An explicit user Text colour
   (`textExplicit`) or `labelPainted` still wins over the painted
-  label colour. Bordered/Rounded/Mechanical keep their own face and
-  edge rules with the alpha rule above.
+  label colour. The same painted-to-label rule applies to Rounded's
+  bare bottom keys (comma / globe / period, no face there either);
+  Rounded shift/delete painted colour fills the circle face only.
+  Bordered/Mechanical keep their own face and edge rules with the
+  alpha rule above.
 
 ## Spacebar photo object
 
@@ -337,6 +352,6 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
-  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), strip = board colour and special keys following `keyOpacity`.
+  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), strip = adjusted board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
