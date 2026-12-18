@@ -30,6 +30,7 @@ identically so a theme made on the page looks exactly the same in the app
 | `angle` | number 0–360 | Day variant gradient angle (mirror). |
 | `painted` | object | Day variant per-key colours (mirror). |
 | `special` | object | Day variant special-key colours (mirror, see Variant). |
+| `pattern` | object \| null | Day variant board pattern (mirror, see Variant). |
 | `spacebar` | object \| null | Spacebar photo, shared by both variants. |
 | `variants` | object | `{ "day": Variant, "night": Variant \| null }`. |
 | `background` | object \| null | Shared by both variants. |
@@ -56,7 +57,8 @@ A file with no `variants` is a day-only theme built from the top-level
   "gradient": true,
   "angle": 135,
   "painted": { "<keyId>": "#rrggbb" },
-  "special": { "space": null, "enter": "#rrggbb", "symbols": null }
+  "special": { "space": null, "enter": "#rrggbb", "symbols": null },
+  "pattern": { "kind": "crescent", "color": "#rrggbb", "opacity": 16 }
 }
 ```
 
@@ -79,6 +81,21 @@ A file with no `variants` is a day-only theme built from the top-level
   (label ink follows the same contrast rule as painted keys; Enter ink
   follows the accent-brightness rule applied to the effective colour).
   Enter and ?123 take a colour only — no image.
+- `pattern` default `null`. Optional subtle repeating motif (noksha)
+  drawn over the board colour/gradient and background photo, under the
+  suggestion strip and keys, clipped to the keyboard rect. It never
+  changes key size, shape, label or any setting. `kind` is one of
+  `crescent` (Eid crescent + star), `lantern` (Ramadan lantern),
+  `alpana` (paisley + dots), `rain`, `snow`, `flower`, `bolt`,
+  `wave`, `kash` (kash grass plumes), `wheat`, `sun`, `mist`.
+  `color` must match `^#[0-9a-fA-F]{6}$`; `opacity` is 0–60
+  (default 14), drawn at alpha opacity/100. Any other kind, colour or
+  opacity rejects the whole file. Tile geometry: the motif repeats on
+  a square tile of boardWidth/6 (180 units on the 1080-wide board),
+  anchored at the keyboard rect's top-left, motif centred in the tile
+  as drawn by the page's `patternMotif()` in `index.html`, which is
+  the reference implementation both sides must match. Draw once into
+  the board background at apply time, never per frame or keystroke.
 - Night variant: when `night` is null, the day variant is used always.
   When present, the app uses it exactly where it would use its
   Colour (night) choice. Importing never changes the day/night setting.
@@ -161,9 +178,10 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 ## Export rules (page and app)
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
-  day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`.
-  `special` and `spacebar` are optional additions within schemaVersion 1:
-  older readers ignore them, older files without them import with all
-  special colours automatic and no spacebar photo.
+  day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`.
+  `special`, `spacebar` and `pattern` are optional additions within
+  schemaVersion 1: older readers ignore them, older files without them
+  import with all special colours automatic, no spacebar photo and no
+  board pattern.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.

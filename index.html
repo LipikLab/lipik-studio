@@ -828,6 +828,23 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .my-del{position:absolute;top:5px;right:5px;width:22px;height:22px;min-height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.28);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;z-index:2}
 .my-del svg{width:11px;height:11px}
 .my-empty{color:var(--ink2);font-size:13.5px;line-height:1.55;margin:10px 2px 2px}
+/* My themes: compact */
+#step-mythemes{padding:12px 13px}
+#step-mythemes .panel-head{margin-bottom:2px}
+#step-mythemes h2{font-size:16px}
+#step-mythemes .sub{font-size:12px;line-height:1.4;margin:0 0 8px}
+#step-mythemes .btn{min-height:34px;padding:5px 12px;font-size:13px;border-radius:999px;flex:none;width:auto}
+#step-mythemes .my-head{align-items:center;justify-content:space-between;gap:10px}
+#step-mythemes .btn svg{width:14px;height:14px}
+.my-grid{grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
+@media(min-width:1024px){.my-grid{grid-template-columns:repeat(5,1fr)}}
+.my-card{border-radius:12px;padding:5px 4px 4px}
+.my-card .pname{font-size:11.5px;padding:0 12px}
+.my-card .mini-kb{width:100%;margin-top:3px;border-radius:4px}
+.my-del{top:3px;right:3px;width:18px;height:18px;min-height:18px}
+.my-del svg{width:9px;height:9px}
+.my-empty{font-size:12px;margin:6px 2px 0}
+.kb .pattern-layer{position:absolute;inset:0;pointer-events:none;background-repeat:repeat;background-size:16.667cqw 16.667cqw}
 </style>
 </head>
 <body>
@@ -857,7 +874,7 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
     <div class="preview-col">
       <div class="preview-card sticky-part">
         <div class="typing-line" id="typingLine"><span class="ph" id="typingPh">Tap the keys to try your theme</span><span id="typedText"></span><span class="caret"></span></div><div class="kb-wrap"><div class="kb style-mechanical" id="kb">
-          <div class="bgimg" id="bgimg"></div>
+          <div class="bgimg" id="bgimg"></div><div class="pattern-layer" id="patternLayer" aria-hidden="true"></div>
           <div class="inner">
             <div class="strip" id="strip"></div>
             <div id="keys"></div>
@@ -884,9 +901,8 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
       </div>
 
       <section class="panel" id="step-mythemes">
-        <div class="panel-head"><h2><span data-i18n="myThemesH">My themes</span></h2></div>
+        <div class="panel-head my-head"><h2><span data-i18n="myThemesH">My themes</span></h2><button class="btn primary" id="saveThemeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span data-i18n="saveTheme">Save this theme</span></button></div>
         <p class="sub" data-i18n="myThemesSub"></p>
-        <div class="btn-row"><button class="btn primary" id="saveThemeBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4.5L6 21z"/></svg><span data-i18n="saveTheme">Save this theme</span></button></div>
         <div class="my-grid" id="myThemesGrid"></div>
         <p class="my-empty" id="myThemesEmpty" data-i18n="myThemesEmpty"></p>
       </section>
@@ -1062,18 +1078,18 @@ var PRESETS = [
  {name:"বাংলাদেশ", nameBn:"বাংলাদেশ", nameEn:"Bangladesh", tag:"dark", style:"bordered", colors:{board:"#006a4e",board2:"#004d38",key:"#f4fff8",func:"#d9f2e3",text:"#073b2a",hint:"#5e8a76",accent:"#f42a41",shadow:"#003325",border:"#0b4a36"}, gradient:true, angle:140},
  {name:"Lipik Light", nameBn:"লিপিক লাইট", nameEn:"Lipik Light", tag:"light", style:"flat", colors:{board:"#e8eaed",board2:"#dfe3e6",key:"#ffffff",func:"#d3d8dd",text:"#202124",hint:"#80868b",accent:"#0e9f5a",shadow:"#b9c0c7",border:"#c9ced4"}, gradient:false, angle:135},
  {name:"Lipik Dark", nameBn:"লিপিক ডার্ক", nameEn:"Lipik Dark", tag:"dark", style:"flat", colors:{board:"#0e1512",board2:"#0a100d",key:"#1d2621",func:"#141e18",text:"#eaf2ec",hint:"#7e948a",accent:"#2fd67b",shadow:"#000000",border:"#2a3830"}, gradient:false, angle:135},
- {name:"Eid Crescent", nameBn:"ঈদের চাঁদ", nameEn:"Eid Crescent", seed:"Eid Crescent", tag:"dark", style:"rounded", colors:{board:"#04382c",board2:"#0a5c46",key:"#fdf6e3",func:"#d9ecd9",text:"#123528",hint:"#6b8a7a",accent:"#d4a017",shadow:"#02241b",border:"#0e6b52"}, gradient:true, angle:145},
- {name:"Ramadan Lantern", nameBn:"রমজানের ফানুস", nameEn:"Ramadan Lantern", seed:"Ramadan Lantern", tag:"dark", style:"bordered", colors:{board:"#101736",board2:"#1d2a5e",key:"#f7ead0",func:"#e3d3ae",text:"#23203a",hint:"#7d7a68",accent:"#e8a33d",shadow:"#0a0f28",border:"#33408a"}, gradient:true, angle:150},
- {name:"Durga Puja", nameBn:"দুর্গা পূজা", nameEn:"Durga Puja", seed:"Durga Puja", tag:"light", style:"mechanical", colors:{board:"#fdf1dc",board2:"#fbe3bb",key:"#fffdf6",func:"#f6d9a8",text:"#6e1423",hint:"#a97a5e",accent:"#b3202a",shadow:"#d99a3d",border:"#7a3b2e"}, gradient:true, angle:135},
- {name:"Monsoon Rain", nameBn:"বর্ষার বৃষ্টি", nameEn:"Monsoon Rain", seed:"Monsoon Rain", tag:"dark", style:"rounded", colors:{board:"#1d2f38",board2:"#2c4a52",key:"#dfeef0",func:"#b9d4d8",text:"#17313a",hint:"#6d8a90",accent:"#3fa7a0",shadow:"#12222a",border:"#3d5f6b"}, gradient:true, angle:160},
- {name:"Winter Fog", nameBn:"শীতের কুয়াশা", nameEn:"Winter Fog", seed:"Winter Fog", tag:"light", style:"flat", colors:{board:"#e3e9ec",board2:"#cfdde3",key:"#ffffff",func:"#dbe6ea",text:"#2c3e46",hint:"#7d939c",accent:"#5b8a99",shadow:"#b9c9cf",border:"#c3d3d9"}, gradient:true, angle:150},
- {name:"Falgun Bloom", nameBn:"ফাল্গুনের ফুল", nameEn:"Falgun Bloom", seed:"Falgun Bloom", tag:"light", style:"rounded", colors:{board:"#fde7ef",board2:"#fff3d6",key:"#ffffff",func:"#fbd9e6",text:"#5c2140",hint:"#b07d94",accent:"#e75480",shadow:"#f2b8cf",border:"#f0c4d8"}, gradient:true, angle:135},
- {name:"Baishakhi Storm", nameBn:"বৈশাখী ঝড়", nameEn:"Baishakhi Storm", seed:"Baishakhi Storm", tag:"dark", style:"bordered", colors:{board:"#232a35",board2:"#39434f",key:"#e8edf2",func:"#c3cdd8",text:"#1d2733",hint:"#72808f",accent:"#f0b429",shadow:"#151b22",border:"#4a5766"}, gradient:true, angle:155},
- {name:"Shrabon Sky", nameBn:"শ্রাবণ আকাশ", nameEn:"Shrabon Sky", seed:"Shrabon Sky", tag:"dark", style:"flat", colors:{board:"#2e4257",board2:"#46617c",key:"#e6eef5",func:"#c2d4e4",text:"#1e3247",hint:"#71879c",accent:"#7fc8bc",shadow:"#1d2c3c",border:"#55708c"}, gradient:true, angle:150},
- {name:"Autumn Kash", nameBn:"শরতের কাশ", nameEn:"Autumn Kash", seed:"Autumn Kash", tag:"light", style:"flat", colors:{board:"#e8f2f8",board2:"#fdf6ec",key:"#ffffff",func:"#e2edf4",text:"#33475c",hint:"#8496a8",accent:"#4a90c4",shadow:"#c9dbe8",border:"#d4e3ee"}, gradient:true, angle:140},
- {name:"Hemanta Gold", nameBn:"হেমন্ত সোনা", nameEn:"Hemanta Gold", seed:"Hemanta Gold", tag:"light", style:"bordered", colors:{board:"#f6e3ba",board2:"#eecf92",key:"#fffaf0",func:"#f0d9a8",text:"#5a3d14",hint:"#a8895c",accent:"#b46a1b",shadow:"#d9b878",border:"#cfa75e"}, gradient:true, angle:135},
- {name:"Chaitra Sun", nameBn:"চৈত্র রোদ", nameEn:"Chaitra Sun", seed:"Chaitra Sun", tag:"light", style:"rounded", colors:{board:"#ffe3b3",board2:"#ffc98a",key:"#fffaf2",func:"#ffe0b8",text:"#66350f",hint:"#b08a5e",accent:"#e85d04",shadow:"#f0b878",border:"#eec39a"}, gradient:true, angle:140},
- {name:"Poush Morning", nameBn:"পৌষের সকাল", nameEn:"Poush Morning", seed:"Poush Morning", tag:"light", style:"mechanical", colors:{board:"#f2ead9",board2:"#e6dcc4",key:"#fffdf6",func:"#e9dfc8",text:"#4a3f2a",hint:"#998a6b",accent:"#8a6d3b",shadow:"#c9b98f",border:"#6b5a3e"}, gradient:true, angle:145},
+ {name:"Eid Crescent", nameBn:"ঈদের চাঁদ", nameEn:"Eid Crescent", seed:"Eid Crescent", tag:"dark", style:"rounded", colors:{board:"#053d2e",board2:"#0b5f47",key:"#fff8e7",func:"#dcefe2",text:"#123528",hint:"#6b8a7a",accent:"#c99700",shadow:"#02241b",border:"#0e6b52"}, gradient:true, angle:145, mix:["#fff8e7","#d9ecd9","#f3e2ae"], accentChance:.08, special:{space:"#fff3d6",enter:"#d4a017",symbols:"#bfe3d0"}, pattern:{kind:"crescent",color:"#e8c766",opacity:16}},
+ {name:"Ramadan Lantern", nameBn:"রমজানের ফানুস", nameEn:"Ramadan Lantern", seed:"Ramadan Lantern", tag:"dark", style:"bordered", colors:{board:"#101736",board2:"#22306b",key:"#f7ead0",func:"#dfe3f5",text:"#23203a",hint:"#7d7a68",accent:"#e8a33d",shadow:"#0a0f28",border:"#33408a"}, gradient:true, angle:150, mix:["#f7ead0","#cdd6f4","#ecd9ae"], accentChance:.08, special:{space:"#fbf0d8",enter:"#e8a33d",symbols:"#c3cdee"}, pattern:{kind:"lantern",color:"#f0b95e",opacity:15}},
+ {name:"Durga Puja", nameBn:"দুর্গা পূজা", nameEn:"Durga Puja", seed:"Durga Puja", tag:"light", style:"mechanical", colors:{board:"#fdf3e0",board2:"#fbe3bb",key:"#fffdf6",func:"#f7dcb2",text:"#6e1423",hint:"#a97a5e",accent:"#b3202a",shadow:"#d99a3d",border:"#7a3b2e"}, gradient:true, angle:135, mix:["#fffdf6","#fbe3ae","#f6d7d2"], accentChance:.07, special:{space:"#fff6e0",enter:"#b3202a",symbols:"#f3cf9a"}, pattern:{kind:"alpana",color:"#c0392b",opacity:12}},
+ {name:"Monsoon Rain", nameBn:"বর্ষার বৃষ্টি", nameEn:"Monsoon Rain", seed:"Monsoon Rain", tag:"dark", style:"rounded", colors:{board:"#1b2e38",board2:"#2c4f57",key:"#e4f2f1",func:"#bcd9d8",text:"#17313a",hint:"#6d8a90",accent:"#2f9e94",shadow:"#12222a",border:"#3d5f6b"}, gradient:true, angle:160, mix:["#e4f2f1","#c4e3dd","#aecbd6"], accentChance:.08, special:{space:"#eef7f5",enter:"#2f9e94",symbols:"#a9cdd6"}, pattern:{kind:"rain",color:"#bfe6e2",opacity:17}},
+ {name:"Winter Fog", nameBn:"শীতের কুয়াশা", nameEn:"Winter Fog", seed:"Winter Fog", tag:"light", style:"flat", colors:{board:"#e6edf0",board2:"#cfdde6",key:"#ffffff",func:"#dbe8ee",text:"#2c3e46",hint:"#7d939c",accent:"#4f8199",shadow:"#b9c9cf",border:"#c3d3d9"}, gradient:true, angle:150, mix:["#ffffff","#e3eef4","#d2e2ea"], accentChance:.06, special:{space:"#ffffff",enter:"#4f8199",symbols:"#cfe0e9"}, pattern:{kind:"snow",color:"#7fa8b8",opacity:20}},
+ {name:"Falgun Bloom", nameBn:"ফাল্গুনের ফুল", nameEn:"Falgun Bloom", seed:"Falgun Bloom", tag:"light", style:"rounded", colors:{board:"#fde7ef",board2:"#fff0d4",key:"#ffffff",func:"#fbd9e6",text:"#5c2140",hint:"#b07d94",accent:"#d94f7e",shadow:"#f2b8cf",border:"#f0c4d8"}, gradient:true, angle:135, mix:["#ffffff","#fbd9e6","#fdecc8"], accentChance:.08, special:{space:"#fff7fa",enter:"#d94f7e",symbols:"#f6c9da"}, pattern:{kind:"flower",color:"#e75480",opacity:13}},
+ {name:"Baishakhi Storm", nameBn:"বৈশাখী ঝড়", nameEn:"Baishakhi Storm", seed:"Baishakhi Storm", tag:"dark", style:"bordered", colors:{board:"#202833",board2:"#39434f",key:"#e9eef4",func:"#c3cdd8",text:"#1d2733",hint:"#72808f",accent:"#e8a81c",shadow:"#151b22",border:"#4a5766"}, gradient:true, angle:155, mix:["#e9eef4","#cbd6e2","#aebccb"], accentChance:.07, special:{space:"#f2f5f9",enter:"#e8a81c",symbols:"#b4c2d2"}, pattern:{kind:"bolt",color:"#f0b429",opacity:15}},
+ {name:"Shrabon Sky", nameBn:"শ্রাবণ আকাশ", nameEn:"Shrabon Sky", seed:"Shrabon Sky", tag:"dark", style:"flat", colors:{board:"#2b4157",board2:"#476785",key:"#e8f0f7",func:"#c2d4e4",text:"#1e3247",hint:"#71879c",accent:"#5fb3a5",shadow:"#1d2c3c",border:"#55708c"}, gradient:true, angle:150, mix:["#e8f0f7","#c9dcee","#b7d8d2"], accentChance:.08, special:{space:"#f2f7fb",enter:"#5fb3a5",symbols:"#b3cadd"}, pattern:{kind:"wave",color:"#a8d8e8",opacity:15}},
+ {name:"Autumn Kash", nameBn:"শরতের কাশ", nameEn:"Autumn Kash", seed:"Autumn Kash", tag:"light", style:"flat", colors:{board:"#e9f3f9",board2:"#fdf6ec",key:"#ffffff",func:"#e2edf4",text:"#33475c",hint:"#8496a8",accent:"#4a90c4",shadow:"#c9dbe8",border:"#d4e3ee"}, gradient:true, angle:140, mix:["#ffffff","#e6f0f7","#f7ecd9"], accentChance:.06, special:{space:"#ffffff",enter:"#4a90c4",symbols:"#d8e8f2"}, pattern:{kind:"kash",color:"#8fb6cc",opacity:18}},
+ {name:"Hemanta Gold", nameBn:"হেমন্ত সোনা", nameEn:"Hemanta Gold", seed:"Hemanta Gold", tag:"light", style:"bordered", colors:{board:"#f6e3ba",board2:"#ecca8a",key:"#fffaf0",func:"#f0d9a8",text:"#5a3d14",hint:"#a8895c",accent:"#a85f14",shadow:"#d9b878",border:"#cfa75e"}, gradient:true, angle:135, mix:["#fffaf0","#f3dfae","#e8c98d"], accentChance:.07, special:{space:"#fff6e2",enter:"#a85f14",symbols:"#eccf96"}, pattern:{kind:"wheat",color:"#b46a1b",opacity:14}},
+ {name:"Chaitra Sun", nameBn:"চৈত্র রোদ", nameEn:"Chaitra Sun", seed:"Chaitra Sun", tag:"light", style:"rounded", colors:{board:"#ffe3b3",board2:"#ffb877",key:"#fffaf2",func:"#ffe0b8",text:"#66350f",hint:"#b08a5e",accent:"#dd5206",shadow:"#f0b878",border:"#eec39a"}, gradient:true, angle:140, mix:["#fffaf2","#ffe3ba","#ffd29e"], accentChance:.07, special:{space:"#fff4e2",enter:"#dd5206",symbols:"#ffcf9e"}, pattern:{kind:"sun",color:"#e85d04",opacity:12}},
+ {name:"Poush Morning", nameBn:"পৌষের সকাল", nameEn:"Poush Morning", seed:"Poush Morning", tag:"light", style:"mechanical", colors:{board:"#f2ead9",board2:"#e2d5b8",key:"#fffdf6",func:"#e9dfc8",text:"#4a3f2a",hint:"#998a6b",accent:"#7d6234",shadow:"#c9b98f",border:"#6b5a3e"}, gradient:true, angle:145, mix:["#fffdf6","#efe4cb","#e0d2ae"], accentChance:.06, special:{space:"#fffaf0",enter:"#7d6234",symbols:"#e4d7b8"}, pattern:{kind:"mist",color:"#8a6d3b",opacity:13}},
  {name:"Ocean", nameBn:"ওশান", nameEn:"Ocean", tag:"dark", style:"rounded", colors:{board:"#0b3954",board2:"#087e8b",key:"#eaf6f9",func:"#cde9ef",text:"#0b3954",hint:"#5e8a99",accent:"#ff7f51",shadow:"#062a3e",border:"#0b3954"}, gradient:true, angle:150},
  {name:"Sunset", nameBn:"সানসেট", nameEn:"Sunset", tag:"light", style:"rounded", colors:{board:"#ff9a8b",board2:"#ff6a88",key:"#fff5f2",func:"#ffe0d6",text:"#5a2333",hint:"#b07a86",accent:"#d62839",shadow:"#c75b6b",border:"#e8a0a8"}, gradient:true, angle:135},
  {name:"Forest", nameBn:"ফরেস্ট", nameEn:"Forest", tag:"dark", style:"bordered", colors:{board:"#12291c",board2:"#0c1f14",key:"#1e3a2a",func:"#152e1f",text:"#e6f2e8",hint:"#87a892",accent:"#e9c46a",shadow:"#08170e",border:"#2c4a36"}, gradient:true, angle:160},
@@ -1269,7 +1285,7 @@ var I18N = {
   importOpened:"“{name}” থিম খোলা হলো",
   importStyleNote:" — {style} স্টাইলে বানানো হয়েছিল, আপনার স্টাইল বদলায়নি",
   importBad:"এই থিম ফাইলটা ঠিক নেই — আগের থিমই চলছে",
-  myThemesH:"আমার থিম", myThemesSub:"নিজের বানানো থিম এখানে জমিয়ে রাখুন — এই ফোনেই থাকবে, পরে আবার খুলে বদলানো যাবে।",
+  myThemesH:"আমার থিম", myThemesSub:"এই ফোনেই জমা থাকে, চাপলেই আবার খুলবে।",
   saveTheme:"এই থিমটা জমিয়ে রাখুন", myThemesEmpty:"এখনো কোনো থিম জমা নেই। পছন্দের থিম বানিয়ে উপরের বোতামে জমিয়ে রাখুন।",
   themeSaved:"থিম জমা হলো", themeSavedNoPhoto:"থিম জমা হলো (জায়গা কম বলে ছবি ছাড়া)",
   themeDeleted:"থিম মুছে গেল", deleteTheme:"মুছুন", myThemesFull:"জমা ভরে গেছে — আগে একটা মুছুন"
@@ -1347,7 +1363,7 @@ var I18N = {
   importOpened:"Opened the “{name}” theme",
   importStyleNote:" — it was styled in {style}; your style is unchanged",
   importBad:"This theme file isn't valid — your current theme stays",
-  myThemesH:"My themes", myThemesSub:"Keep your own themes here — they stay on this phone, reopen and edit them anytime.",
+  myThemesH:"My themes", myThemesSub:"Saved on this phone — tap one to reopen it.",
   saveTheme:"Save this theme", myThemesEmpty:"No saved themes yet. Make one you love, then tap the button above to keep it.",
   themeSaved:"Theme saved", themeSavedNoPhoto:"Theme saved (without photo — storage was full)",
   themeDeleted:"Theme deleted", deleteTheme:"Delete", myThemesFull:"Saved list is full — delete one first"
@@ -1474,6 +1490,7 @@ var state = {
   colors: clone(PRESETS[0].colors), gradient:PRESETS[0].gradient, angle:PRESETS[0].angle,
   mixSeed:PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name, handPainted:{},
   special:{space:null, enter:null, symbols:null},
+  pattern:null, mixPalette:null, mixAccentChance:null,
   painted:mixPainted(PRESETS[0].colors, PRESETS[0].seed||PRESETS[0].nameEn||PRESETS[0].name)
 };
 /* painted = auto colour mix (from key/func/border/accent) with the
@@ -1484,7 +1501,7 @@ function refreshAutoMix(){
     state.painted = clone(state.handPainted || {});
     return;
   }
-  state.painted = mixPainted(state.colors, state.mixSeed);
+  state.painted = mixPainted(state.colors, state.mixSeed, state.mixPalette, state.mixAccentChance);
   Object.keys(state.handPainted || {}).forEach(function(k){
     state.painted[k] = state.handPainted[k];
   });
@@ -1506,6 +1523,83 @@ function cloneSpecial(v){
 function specialDefault(k){
   return k === "enter" ? state.colors.accent : k === "symbols" ? state.colors.func : state.colors.key;
 }
+/* ---- seasonal pattern (noksha): a subtle repeating motif over the
+   board gradient, under the keys. Tile = 180 board units (board
+   width 1080 / 6). Exported in the theme file; see THEME-FORMAT.md. */
+var PATTERN_KINDS = ["crescent","lantern","alpana","rain","snow","flower","bolt","wave","kash","wheat","sun","mist"];
+function clonePattern(v){
+  if(!v || typeof v !== "object" || Array.isArray(v)) return null;
+  if(PATTERN_KINDS.indexOf(v.kind) < 0) return null;
+  if(typeof v.color !== "string" || !/^#[0-9a-fA-F]{6}$/.test(v.color)) return null;
+  var o = v.opacity === undefined ? 14 : +v.opacity;
+  if(!isFinite(o)) return null;
+  return { kind:v.kind, color:v.color.toLowerCase(),
+    opacity:Math.max(0, Math.min(60, Math.round(o))) };
+}
+function patternMotif(kind, col){
+  var st = 'fill="none" stroke="' + col + '" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"';
+  var fl = 'fill="' + col + '"';
+  switch(kind){
+    case "crescent": return '<path ' + fl + ' d="M118 32a60 60 0 1 0 0 116 48 48 0 1 1 0-116Z"/>' +
+      '<path ' + fl + ' d="M132 44l6 15 15 6-15 6-6 15-6-15-15-6 15-6Z"/>' +
+      '<circle ' + fl + ' cx="42" cy="42" r="4"/><circle ' + fl + ' cx="150" cy="138" r="4"/><circle ' + fl + ' cx="36" cy="140" r="3"/>';
+    case "lantern": return '<path ' + st + ' d="M90 8v22"/><path ' + fl + ' d="M68 30h44l-6 12H74Z"/>' +
+      '<path ' + st + ' d="M74 42c-14 16-14 52 0 68h32c14-16 14-52 0-68Z"/>' +
+      '<path ' + st + ' d="M90 42v68M76 48c-6 18-6 38 0 56M104 48c6 18 6 38 0 56"/>' +
+      '<path ' + fl + ' d="M90 62c8 10 8 20 0 30-8-10-8-20 0-30Z"/>' +
+      '<path ' + fl + ' d="M72 110h36l-5 12H77Z"/><path ' + st + ' d="M90 122v18M80 140h20"/>' +
+      '<circle ' + fl + ' cx="34" cy="52" r="3.5"/><circle ' + fl + ' cx="148" cy="70" r="3.5"/><circle ' + fl + ' cx="140" cy="128" r="3"/>';
+    case "alpana": return '<path ' + st + ' d="M90 26c34 36 40 76 16 104-22 26-60 14-58-22 1-32 26-48 42-82Z"/>' +
+      '<path ' + st + ' d="M90 56c18 20 21 44 8 60-12 15-34 8-33-13 1-18 15-28 25-47Z"/>' +
+      '<circle ' + fl + ' cx="90" cy="96" r="6"/>' +
+      '<circle ' + fl + ' cx="90" cy="14" r="4"/><circle ' + fl + ' cx="34" cy="52" r="4"/><circle ' + fl + ' cx="148" cy="52" r="4"/>' +
+      '<circle ' + fl + ' cx="30" cy="128" r="4"/><circle ' + fl + ' cx="152" cy="128" r="4"/><circle ' + fl + ' cx="90" cy="164" r="4"/>' +
+      '<path ' + st + ' d="M52 156c12-10 24-10 38 0 14-10 26-10 38 0"/>';
+    case "rain": return '<path ' + st + ' d="M44 26l-14 34M84 18l-14 34M124 26l-14 34M154 52l-14 34M64 84l-14 34M104 76l-14 34M144 104l-14 34M44 132l-12 30M92 130l-12 30"/>' +
+      '<path ' + fl + ' d="M132 122c9 12 9 22 0 28-9-6-9-16 0-28Z"/>';
+    case "snow": var arm = '<path ' + st + ' d="M90 90V30M90 48l-14-14M90 48l14-14M90 66l-11-11M90 66l11-11"/>';
+      return arm + '<g transform="rotate(60 90 90)">' + arm + '</g><g transform="rotate(120 90 90)">' + arm + '</g>' +
+      '<g transform="rotate(180 90 90)">' + arm + '</g><g transform="rotate(240 90 90)">' + arm + '</g><g transform="rotate(300 90 90)">' + arm + '</g>' +
+      '<circle ' + fl + ' cx="90" cy="90" r="6"/><circle ' + fl + ' cx="30" cy="30" r="3.5"/><circle ' + fl + ' cx="152" cy="150" r="3.5"/>';
+    case "flower": var petal = '<ellipse ' + st + ' cx="90" cy="52" rx="17" ry="30"/>';
+      return petal + '<g transform="rotate(72 90 90)">' + petal + '</g><g transform="rotate(144 90 90)">' + petal + '</g>' +
+      '<g transform="rotate(216 90 90)">' + petal + '</g><g transform="rotate(288 90 90)">' + petal + '</g>' +
+      '<circle ' + fl + ' cx="90" cy="90" r="10"/><circle ' + fl + ' cx="32" cy="146" r="4"/><circle ' + fl + ' cx="150" cy="36" r="4"/>';
+    case "bolt": return '<path ' + st + ' d="M46 62a24 24 0 0 1 44-14 28 28 0 0 1 44 16"/>' +
+      '<path ' + fl + ' d="M98 66 62 122h24l-12 42 44-62H92l18-36Z"/>' +
+      '<path ' + st + ' d="M34 96l-8 20M148 92l-8 20"/>';
+    case "wave": return '<path ' + st + ' d="M8 58c22-20 44-20 66 0s44 20 66 0 24-14 32-8"/>' +
+      '<path ' + st + ' d="M8 96c22-20 44-20 66 0s44 20 66 0 24-14 32-8"/>' +
+      '<path ' + st + ' d="M8 134c22-20 44-20 66 0s44 20 66 0 24-14 32-8"/>' +
+      '<circle ' + fl + ' cx="142" cy="34" r="5"/>';
+    case "kash": return '<path ' + st + ' d="M58 166c0-44 4-78 14-108M92 166c0-50 2-88 8-122M126 166c0-42-2-74-10-104"/>' +
+      '<path ' + st + ' d="M72 58c-14-6-20-20-18-36 14 4 22 16 18 36ZM72 58c2-16 12-28 28-32-2 16-12 28-28 32Z"/>' +
+      '<path ' + st + ' d="M100 44c-14-8-19-22-16-38 13 5 20 18 16 38ZM100 44c3-16 14-27 30-30-3 15-14 26-30 30Z"/>' +
+      '<path ' + st + ' d="M116 62c-13-7-18-20-15-35 12 5 18 17 15 35ZM116 62c3-15 13-25 28-28-3 14-13 24-28 28Z"/>';
+    case "wheat": return '<path ' + st + ' d="M90 168V52"/>' +
+      '<path ' + st + ' d="M90 66c-20-2-32-16-34-36 20 2 32 16 34 36ZM90 66c20-2 32-16 34-36-20 2-32 16-34 36Z"/>' +
+      '<path ' + st + ' d="M90 96c-20-2-32-16-34-36 20 2 32 16 34 36ZM90 96c20-2 32-16 34-36-20 2-32 16-34 36Z"/>' +
+      '<path ' + st + ' d="M90 126c-20-2-32-16-34-36 20 2 32 16 34 36ZM90 126c20-2 32-16 34-36-20 2-32 16-34 36Z"/>' +
+      '<path ' + st + ' d="M90 52c-8-14-8-28 0-42 8 14 8 28 0 42Z"/>';
+    case "sun": var ray = '<path ' + st + ' d="M90 22v22"/>';
+      return '<circle ' + st + ' cx="90" cy="90" r="30"/><circle ' + fl + ' cx="90" cy="90" r="9"/>' +
+      ray + '<g transform="rotate(45 90 90)">' + ray + '</g><g transform="rotate(90 90 90)">' + ray + '</g>' +
+      '<g transform="rotate(135 90 90)">' + ray + '</g><g transform="rotate(180 90 90)">' + ray + '</g>' +
+      '<g transform="rotate(225 90 90)">' + ray + '</g><g transform="rotate(270 90 90)">' + ray + '</g><g transform="rotate(315 90 90)">' + ray + '</g>';
+    case "mist": return '<circle ' + st + ' cx="128" cy="48" r="20"/>' +
+      '<path ' + st + ' d="M14 92c26-12 52-12 78 0s52 12 74 2"/>' +
+      '<path ' + st + ' d="M14 122c26-12 52-12 78 0s52 12 74 2"/>' +
+      '<path ' + st + ' d="M30 150c22-10 44-10 66 0s44 10 62 2"/>';
+  }
+  return "";
+}
+function patternLayerStyle(pat){
+  if(!pat) return null;
+  var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180">' +
+    patternMotif(pat.kind, pat.color) + "</svg>";
+  return { image:'url("data:image/svg+xml,' + encodeURIComponent(svg) + '")',
+    opacity:pat.opacity / 100 };
+}
 var board = "english", prevBoard = "english", shifted = false;
 /* day/night variants: colours only; background photo is shared by both */
 var variantSlots = { day:null, night:null };
@@ -1513,7 +1607,9 @@ var editingVariant = "day";
 function currentVariantData(){
   return { colors:clone(state.colors), gradient:state.gradient, angle:state.angle,
     painted:clone(state.painted), handPainted:clone(state.handPainted || {}),
-    special:cloneSpecial(state.special),
+    special:cloneSpecial(state.special), pattern:clonePattern(state.pattern),
+    mixPalette:state.mixPalette ? clone(state.mixPalette) : null,
+    mixAccentChance:(state.mixAccentChance === undefined ? null : state.mixAccentChance),
     mixSeed:(state.mixSeed === undefined ? null : state.mixSeed) };
 }
 function loadVariantData(v){
@@ -1521,6 +1617,9 @@ function loadVariantData(v){
   state.painted = clone(v.painted);
   state.handPainted = clone(v.handPainted || {});
   state.special = cloneSpecial(v.special);
+  state.pattern = clonePattern(v.pattern);
+  state.mixPalette = v.mixPalette ? clone(v.mixPalette) : null;
+  state.mixAccentChance = (v.mixAccentChance === undefined ? null : v.mixAccentChance);
   state.mixSeed = (v.mixSeed === undefined ? null : v.mixSeed);
 }
 function syncVariantSeg(){
@@ -1549,7 +1648,8 @@ function switchVariant(to){
       nightPainted[k] = state.handPainted[k];
     });
     loadVariantData({ colors:c, gradient:true, angle:state.angle, painted:nightPainted,
-      special:cloneSpecial(state.special),
+      special:cloneSpecial(state.special), pattern:clonePattern(state.pattern),
+      mixPalette:null, mixAccentChance:null,
       handPainted:clone(state.handPainted || {}), mixSeed:nightSeed });
   }
   syncVariantSeg(); syncAll(); renderKeys(); pulsePreview();
@@ -1739,6 +1839,11 @@ function applyVars(){
     ? "linear-gradient(" + state.angle + "deg," + c.board + "," + c.board2 + ")"
     : c.board;
   kb.className = "kb style-" + state.style + (paintMode ? " painting" : "");
+  var patEl = $("patternLayer"), patStyle = patternLayerStyle(clonePattern(state.pattern));
+  if(patEl){
+    patEl.style.backgroundImage = patStyle ? patStyle.image : "";
+    patEl.style.opacity = patStyle ? patStyle.opacity : 0;
+  }
   $("currentName").textContent = displayThemeName(state.name || t("myTheme"));
   if(window.__lipikAutosave) window.__lipikAutosave();
 }
@@ -1955,6 +2060,7 @@ function renderHarmonies(animateCards){
     b.addEventListener("click", function(){
       snapshot();
       state.colors = clone(c); state.gradient = true; state.special = emptySpecial();
+      state.pattern = null; state.mixPalette = null; state.mixAccentChance = null;
       if(state.mixSeed === null || state.mixSeed === undefined)
         state.mixSeed = "harmony-" + v.name;
       refreshAutoMix();
@@ -1981,15 +2087,16 @@ document.addEventListener("keydown", function(e){
    Stored as painted per-key colours so export = preview (WYSIWYG). */
 function seedRand(str){ var h=2166136261; for(var i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619);}
   return function(){ h=Math.imul(h^h>>>15,2246822519); h^=h>>>13; h=Math.imul(h,3266489917); h^=h>>>16; return (h>>>0)/4294967296; }; }
-function mixPainted(colors, seed){
+function mixPainted(colors, seed, palette, accentChance){
   var rnd = seedRand(String(seed||"lipik"));
-  var pal = [colors.key, colors.func, colors.border];
+  var pal = (palette && palette.length) ? palette : [colors.key, colors.func, colors.border];
+  var accP = (accentChance === null || accentChance === undefined) ? .12 : accentChance;
   var painted = {};
   Object.keys(LAYOUTS).forEach(function(bn){
     LAYOUTS[bn].forEach(function(row, ri){
       row.forEach(function(key){
         if(key.spacer || key.t === "enter") return;
-        var col = rnd() < .12 ? colors.accent : pal[Math.floor(rnd()*3)];
+        var col = rnd() < accP ? colors.accent : pal[Math.floor(rnd()*pal.length)];
         painted[bn+":"+ri+":"+key.t] = col.toLowerCase();
       });
     });
@@ -2005,7 +2112,7 @@ function mixPainted(colors, seed){
 function miniKbSvg(p){
   if(p._miniSvg) return p._miniSvg;
   var c = p.colors, style = p.style;
-  var painted = p.painted || mixPainted(c, p.seed || p.nameEn || p.name);
+  var painted = p.painted || mixPainted(c, p.seed || p.nameEn || p.name, p.mix, p.accentChance);
   function n(v){ return Math.round(v); }
   function rr(x, y, w, h, rx, ry){
     rx = Math.min(rx, w / 2); ry = Math.min(ry, h / 2);
@@ -2046,6 +2153,7 @@ function miniKbSvg(p){
     addLabel(stripInk, 50, i === 1 ? 700 : 400, sugX[i], 57, s);
   });
   bevels += "M" + (121 + 307) + " 22h3v66h-3zM" + (121 + 307 + 345) + " 22h3v66h-3z";
+  function cls0(key){ return (key.cls || "").split(" ")[0]; }
   var rows = LAYOUTS.english, rowY = [125, 286, 447, 608];
   rows.forEach(function(row, ri){
     var total = row.reduce(function(s, k){ return s + (k.w || 10); }, 0);
@@ -2055,11 +2163,15 @@ function miniKbSvg(p){
       x += slot;
       if(key.spacer) return;
       var isEnter = key.t === "enter";
-      var bg = isEnter ? c.accent : (painted["english:" + ri + ":" + key.t] || (key.f ? c.func : c.key));
+      var spT = cloneSpecial(p.special);
+      var bg = isEnter ? (spT.enter || c.accent)
+        : cls0(key) === "space" && spT.space ? spT.space
+        : cls0(key) === "sym" && spT.symbols ? spT.symbols
+        : (painted["english:" + ri + ":" + key.t] || (key.f ? c.func : c.key));
       var ink = isEnter
-        ? (((parseInt(c.accent.slice(1), 16) >> 16) * .299 +
-            ((parseInt(c.accent.slice(1), 16) >> 8) & 255) * .587 +
-            (parseInt(c.accent.slice(1), 16) & 255) * .114) >= 210 ? "#444444" : "#ffffff")
+        ? (((parseInt(bg.slice(1), 16) >> 16) * .299 +
+            ((parseInt(bg.slice(1), 16) >> 8) & 255) * .587 +
+            (parseInt(bg.slice(1), 16) & 255) * .114) >= 210 ? "#444444" : "#ffffff")
         : inkOn(bg);
       var bottom = ri === 3, cls = key.cls || "";
       var fixedW = {sym:149, space:419, enter:151}[cls.split(" ")[0]];
@@ -2100,6 +2212,13 @@ function miniKbSvg(p){
     });
   });
   var out = '<svg viewBox="0 0 1080 777" aria-hidden="true" focusable="false">';
+  var patT = clonePattern(p.pattern);
+  if(patT){
+    var patId = "pat-" + patT.kind + "-" + patT.color.slice(1);
+    out += '<defs><pattern id="' + patId + '" width="180" height="180" patternUnits="userSpaceOnUse">' +
+      patternMotif(patT.kind, patT.color) + '</pattern></defs>' +
+      '<rect width="1080" height="777" fill="url(#' + patId + ')" opacity="' + (patT.opacity / 100) + '"/>';
+  }
   if(shadows) out += '<path fill="' + c.shadow + '" d="' + shadows + '"/>';
   fillOrder.forEach(function(k){
     var f = fills[k];
@@ -2187,8 +2306,11 @@ function renderPresets(animateCards){
         state.suggestedStyle = p.style;
         state.colors = clone(p.colors); state.gradient = p.gradient; state.angle = p.angle;
         state.mixSeed = p.seed||p.nameEn||p.name; state.handPainted = {};
-        state.special = emptySpecial();
-        state.painted = mixPainted(p.colors, state.mixSeed);
+        state.special = cloneSpecial(p.special);
+        state.pattern = clonePattern(p.pattern);
+        state.mixPalette = p.mix ? clone(p.mix) : null;
+        state.mixAccentChance = (p.accentChance === undefined ? null : p.accentChance);
+        state.painted = mixPainted(p.colors, state.mixSeed, state.mixPalette, state.mixAccentChance);
         variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
         /* a preset has no photo of its own — the user's background stays */
         syncAll(); renderKeys();
@@ -2242,7 +2364,7 @@ function renderColorRows(){
       state.colors[f.key] = picker.value.toLowerCase();
       hex.value = picker.value.toUpperCase();
       markCustom();
-      if(["key","func","border","accent"].indexOf(f.key) >= 0) refreshAutoMix();
+      if(["key","func","border","accent"].indexOf(f.key) >= 0){ state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); }
       if(["key","func","border","accent","text","hint"].indexOf(f.key) >= 0) renderKeys();
       else applyVars();
     });
@@ -2557,6 +2679,7 @@ function themeFromImage(image){
   }
   snapshot();
   state.colors = palette; state.gradient = true; state.angle = 135;
+  state.pattern = null; state.mixPalette = null; state.mixAccentChance = null;
   state.mixSeed = "photo-" + Math.round(domHue) + "-" + (accent ? Math.round(accent.hue) : 0);
   refreshAutoMix();
   state.name = t("photoTheme");
@@ -2627,7 +2750,7 @@ $("shuffleBtn").addEventListener("click", function(){
   }
   Object.keys(lockedColors).forEach(function(k){ if(lockedColors[k]) state.colors[k] = preShuffle[k]; });
   state.gradient = true; state.angle = 120 + Math.floor(Math.random()*60);
-  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; state.special = emptySpecial(); refreshAutoMix(); state.name = t("shuffleTheme");
+  state.mixSeed = "shuffle"+Date.now(); state.handPainted = {}; state.special = emptySpecial(); state.pattern = null; state.mixPalette = null; state.mixAccentChance = null; refreshAutoMix(); state.name = t("shuffleTheme");
   activePresetIdx = null;
   clearActivePresetCard();
   morphApply(function(){ syncAll(); renderKeys(); });
@@ -2647,6 +2770,9 @@ $("shadeBtn").addEventListener("click", function(){
   ["space","enter","symbols"].forEach(function(k){
     if(state.special && state.special[k]) state.special[k] = rotateHue(state.special[k], deg);
   });
+  if(state.pattern) state.pattern = { kind:state.pattern.kind,
+    color:rotateHue(state.pattern.color, deg), opacity:state.pattern.opacity };
+  state.mixPalette = null; state.mixAccentChance = null;
   state.mixSeed = "shade"+Date.now(); state.handPainted = {}; refreshAutoMix();
   activePresetIdx = null;
   clearActivePresetCard();
@@ -2658,7 +2784,7 @@ $("resetBtn").addEventListener("click", function(){
   state = { name:displayPresetName(p), author:state.author, style:p.style,
     suggestedStyle:p.style, colors:clone(p.colors),
     gradient:p.gradient, angle:p.angle, mixSeed:p.seed||p.nameEn||p.name, handPainted:{},
-    special:emptySpecial(),
+    special:emptySpecial(), pattern:null, mixPalette:null, mixAccentChance:null,
     painted:mixPainted(p.colors, p.seed||p.nameEn||p.name) };
   variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg();
   clearBg(); clearSpaceImg();
@@ -2682,7 +2808,8 @@ function undoLast(){
 /* ---------------- export / import ---------------- */
 function exportVariant(v){
   return { colors:clone(v.colors), gradient:v.gradient, angle:v.angle,
-    painted:clone(v.painted), special:cloneSpecial(v.special) };
+    painted:clone(v.painted), special:cloneSpecial(v.special),
+    pattern:clonePattern(v.pattern) };
 }
 function themeJSON(){
   variantSlots[editingVariant] = currentVariantData();
@@ -2693,6 +2820,7 @@ function themeJSON(){
     suggestedStyle:state.suggestedStyle || state.style, colors:clone(day.colors),
     gradient:day.gradient, angle:day.angle,
     painted:clone(day.painted), special:cloneSpecial(day.special),
+    pattern:clonePattern(day.pattern),
     variants:{ day:exportVariant(day),
       night: variantSlots.night ? exportVariant(variantSlots.night) : null },
     background: bg.dataUrl ? {
@@ -2778,7 +2906,12 @@ $("importFile").addEventListener("change", function(){
             else throw new Error("bad special colour");
           });
         }
-        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp, special:vs };
+        var vpat = null;
+        if(v.pattern !== undefined && v.pattern !== null){
+          vpat = clonePattern(v.pattern);
+          if(!vpat) throw new Error("bad pattern");
+        }
+        return { colors:vc, gradient:!!v.gradient, angle:va, painted:vp, special:vs, pattern:vpat };
       }
       var impDay = null, impNight = null;
       if(d.variants !== undefined){
@@ -2814,6 +2947,11 @@ $("importFile").addEventListener("change", function(){
           else if(typeof val === "string" && hexRe.test(val)) special[k] = val.toLowerCase();
           else throw new Error("bad special colour");
         });
+      }
+      var pattern = null;
+      if(d.pattern !== undefined && d.pattern !== null){
+        pattern = clonePattern(d.pattern);
+        if(!pattern) throw new Error("bad pattern");
       }
       var newBg = null, newSpaceImg = null;
       if(d.background){
@@ -2875,7 +3013,7 @@ $("importFile").addEventListener("change", function(){
       if(impDay){
         variantSlots = { day:impDay, night:impNight }; editingVariant = "day"; syncVariantSeg();
         colors = impDay.colors; d.gradient = impDay.gradient; angle = impDay.angle; painted = impDay.painted;
-        special = cloneSpecial(impDay.special);
+        special = cloneSpecial(impDay.special); pattern = clonePattern(impDay.pattern);
       } else { variantSlots = {day:null, night:null}; editingVariant = "day"; syncVariantSeg(); }
       state.colors = colors;
       state.name = typeof d.name === "string" && d.name ? d.name.slice(0,40) : t("importedTheme");
@@ -2884,6 +3022,8 @@ $("importFile").addEventListener("change", function(){
       state.angle = angle;
       state.painted = painted;
       state.special = cloneSpecial(special);
+      state.pattern = clonePattern(pattern);
+      state.mixPalette = null; state.mixAccentChance = null;
       /* imported painted keys act as the auto mix: palette edits
          regenerate them, hand-painting from here on is preserved */
       state.handPainted = {};
@@ -3037,6 +3177,7 @@ function renderMyThemes(){
     if(!myThumbCache[entry.id]){
       myThumbCache[entry.id] = miniKbSvg({ colors:c, style:th.suggestedStyle || "bordered",
         gradient:!!day.gradient, angle:day.angle || 135, painted:day.painted || th.painted,
+        special:day.special || th.special, pattern:day.pattern || th.pattern,
         name:th.name || "", seed:"my-" + entry.id });
     }
     var open = document.createElement("button");
@@ -3181,6 +3322,7 @@ function restoreDraft(){
     if(d.bg) bg = d.bg;
     if(d.spaceImg && typeof d.spaceImg.dataUrl === "string") spaceImg = d.spaceImg;
     state.special = cloneSpecial(state.special);
+    state.pattern = clonePattern(state.pattern);
     activePresetIdx = null;
     syncVariantSeg(); syncAll(); renderKeys();
     return true;
