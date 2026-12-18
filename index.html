@@ -314,6 +314,9 @@ catch(e){document.documentElement.dataset.theme="dark";}})();
   .kb.style-flat .krow.bottom .key.space{background:var(--keybg); border-radius:999px; height:9.54cqw}
   .kb.style-flat .krow.bottom .key.enter{background:var(--accentbg); border-radius:999px; height:9.54cqw}
   .kb.style-flat .key.painted{border:0; box-shadow:none; border-radius:.85cqw}
+  /* Flat painted keys: colour moves to the label (app Flat has no
+     key face) — only bottom stadium pills keep a face */
+  .kb.style-flat .krow:not(.numpad) .key.painted:not(.sym):not(.space):not(.enter){background:transparent !important}
 
   /* Bordered — no perimeter border, no shadow: face fills the key,
      a flat bevel band (.185cqw = 2px @1080) inside the bottom edge */
@@ -2171,6 +2174,36 @@ function hexToRgba(hex, alpha){
   var n = parseInt(hex.slice(1),16);
   return "rgba(" + ((n>>16)&255) + "," + ((n>>8)&255) + "," + (n&255) + "," + alpha + ")";
 }
+/* Key-opacity curve (no photo): literal alpha over the board washes
+   every preset colour into the board at low values (6% = one flat
+   colour). A sqrt curve keeps relative colour differences visible
+   while still softening: 6%->24%, 20%->45%, 55%->74%, 100%->100%.
+   With a background photo the alpha stays literal so the photo
+   shows through exactly as chosen. */
+function effKeyAlpha(opacity, hasPhoto){
+  var a = Math.min(100, Math.max(0, opacity)) / 100;
+  return hasPhoto ? a : Math.sqrt(a);
+}
+function mixHex(a, b, t){
+  var na = parseInt(a.slice(1),16), nb = parseInt(b.slice(1),16);
+  function ch(sh){ return Math.round(((na>>sh)&255) + (((nb>>sh)&255) - ((na>>sh)&255)) * t)
+    .toString(16).padStart(2,"0"); }
+  return "#" + ch(16) + ch(8) + ch(0);
+}
+/* Flat label colour from a painted face colour: keep the hue, push
+   lightness away from the board until readable, then let key
+   opacity soften it toward the board without erasing the hue
+   differences between keys. */
+function flatInk(hex, board, opacity){
+  var dir = luminance(board) < 0.5 ? 1 : -1, col = hex, i;
+  for(i = 0; i < 16 && contrastRatio(col, board) < 2.1; i++)
+    col = adjustLum(col, dir * 0.045);
+  var strength = 0.45 + 0.55 * effKeyAlpha(opacity, false);
+  col = mixHex(col, board, 1 - strength);
+  for(i = 0; i < 16 && contrastRatio(col, board) < 2.0; i++)
+    col = adjustLum(col, dir * 0.045);
+  return col;
+}
 
 /* ---------------- render ---------------- */
 /* Label ink: preset/generated themes keep the readability rule
@@ -2192,7 +2225,7 @@ function applyVars(){
   kb.style.setProperty("--kaccent", c.accent);
   kb.style.setProperty("--kshadow", c.shadow);
   kb.style.setProperty("--kborder", c.border);
-  var keyAlpha = bg.keyOpacity / 100;
+  var keyAlpha = effKeyAlpha(bg.keyOpacity, !!bg.dataUrl);
   kb.style.setProperty("--keybg", hexToRgba(c.key, keyAlpha));
   kb.style.setProperty("--funcbg", hexToRgba(c.func, keyAlpha));
   kb.style.setProperty("--accentbg", hexToRgba(c.accent, keyAlpha));
@@ -2207,7 +2240,7 @@ function applyVars(){
   kb.style.setProperty("--func-pressed", adjustedColor(c.func));
   kb.style.setProperty("--accent-pressed", adjustedColor(c.accent));
   var sp = cloneSpecial(state.special);
-  var spAlpha = (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? keyAlpha : bg.specialKeyOpacity/100);
+  var spAlpha = (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? keyAlpha : effKeyAlpha(bg.specialKeyOpacity, !!bg.dataUrl));
   var effSpace = sp.space || c.key, effEnter = sp.enter || c.accent, effSym = sp.symbols || c.func;
   kb.style.setProperty("--spacebg", hexToRgba(effSpace, spAlpha));
   kb.style.setProperty("--enterbg", hexToRgba(effEnter, spAlpha));
@@ -2307,13 +2340,29 @@ function renderKeys(animateRows){
       }
       if(state.painted[kid]){
         b.classList.add("painted");
-        b.style.background = hexToRgba(state.painted[kid], bg.keyOpacity/100);
-        b.style.setProperty("--painted", hexToRgba(state.painted[kid], bg.keyOpacity/100));
-        b.style.color = labelInk(state.painted[kid]);
-        var hintEl = b.querySelector(".hint");
-        if(hintEl) hintEl.style.color = state.hintExplicit ? state.colors.hint
-          : contrastRatio(state.colors.hint, state.painted[kid]) >= 2.5
-            ? state.colors.hint : contrastInk(state.painted[kid]);
+        var isPill = /(^| )(sym|space|enter)( |$)/.test(key.cls || "");
+        var flatBare = state.style === "flat" && !isPill && board !== "numpad";
+        if(flatBare){
+          /* app Flat: no key face at all — the painted colour
+             becomes the label colour, no rectangle, no border */
+          b.style.background = "transparent";
+          b.style.setProperty("--painted", "transparent");
+          b.style.color = state.textExplicit ? state.colors.text
+            : flatInk(state.painted[kid], state.colors.board, bg.keyOpacity);
+          var hintElF = b.querySelector(".hint");
+          if(hintElF) hintElF.style.color = state.hintExplicit ? state.colors.hint
+            : contrastRatio(state.colors.hint, state.colors.board) >= 2.5
+              ? state.colors.hint : contrastInk(state.colors.board);
+        } else {
+          var pAlpha = effKeyAlpha(bg.keyOpacity, !!bg.dataUrl);
+          b.style.background = hexToRgba(state.painted[kid], pAlpha);
+          b.style.setProperty("--painted", hexToRgba(state.painted[kid], pAlpha));
+          b.style.color = labelInk(state.painted[kid]);
+          var hintEl = b.querySelector(".hint");
+          if(hintEl) hintEl.style.color = state.hintExplicit ? state.colors.hint
+            : contrastRatio(state.colors.hint, state.painted[kid]) >= 2.5
+              ? state.colors.hint : contrastInk(state.painted[kid]);
+        }
       }
       var specialKind = key.a === "space" ? "space" : key.a === "enter" ? "enter" :
         key.a === "symbols" ? "symbols" : null;
@@ -2321,7 +2370,7 @@ function renderKeys(animateRows){
         var spCol = cloneSpecial(state.special)[specialKind];
         if(spCol){
           b.classList.remove("painted");
-          b.style.background = hexToRgba(spCol, (bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity)/100);
+          b.style.background = hexToRgba(spCol, effKeyAlpha(bg.specialKeyOpacity === undefined || bg.specialKeyOpacity === null ? bg.keyOpacity : bg.specialKeyOpacity, !!bg.dataUrl));
           b.style.color = labelInk(spCol);
         }
         if(specialKind === "space" && spaceImg.dataUrl){
@@ -2585,8 +2634,12 @@ function miniKbSvg(p){
         : cls0(key) === "space" && spT.space ? spT.space
         : cls0(key) === "sym" && spT.symbols ? spT.symbols
         : (painted["english:" + ri + ":" + key.t] || (key.f ? c.func : c.key));
+      var miniFlatBare = style === "flat" && ri !== 3;
       var ink = (p.labelPainted && p.labelPainted["english:" + ri + ":" + key.t])
         ? p.labelPainted["english:" + ri + ":" + key.t]
+        : miniFlatBare && painted["english:" + ri + ":" + key.t] && !p.textExplicit
+        ? flatInk(painted["english:" + ri + ":" + key.t], c.board,
+            p.keyOpacity !== undefined ? p.keyOpacity : 100)
         : isEnter && p.textExplicit ? c.text
         : isEnter
         ? (((parseInt(bg.slice(1), 16) >> 16) * .299 +
@@ -2611,10 +2664,11 @@ function miniKbSvg(p){
       } else if(style === "rounded"){
         fh = 142; fy = cy - fh / 2; fx = x - slot + 7; fw = slot - 14;
         addFill(bg, rr(fx, fy, fw, fh, fw * .428, fh * .322));
+      } else if(style === "flat"){
+        /* Flat mini: no key rectangles, colour lives in the label */
       } else {
         fh = 138; fy = rowY[ri]; fx = x - slot + 6; fw = slot - 12;
-        var fr = style === "flat" ? 9 : 14;
-        addFill(bg, rr(fx, fy, fw, fh, fr, fr));
+        addFill(bg, rr(fx, fy, fw, fh, 14, 14));
         if(style === "bordered") bevels += "M" + n(fx) + " " + n(fy + fh - 3) +
           "h" + n(fw) + "v3h" + n(-fw) + "z";
       }
@@ -2636,7 +2690,7 @@ function miniKbSvg(p){
   if(p.bg && p.bg.dataUrl)
     out += '<image href="' + p.bg.dataUrl + '" width="1080" height="777" preserveAspectRatio="xMidYMid slice"/>';
   var patT = clonePattern(p.pattern);
-  var keyAlpha = (p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100)) / 100;
+  var keyAlpha = effKeyAlpha(p.keyOpacity !== undefined ? p.keyOpacity : (p.bg && p.bg.keyOpacity !== undefined ? p.bg.keyOpacity : 100), !!(p.bg && p.bg.dataUrl));
   if(keyAlpha < 1) out += '<g opacity="' + keyAlpha + '">';
   if(shadows) out += '<path fill="' + c.shadow + '" d="' + shadows + '"/>';
   fillOrder.forEach(function(k){

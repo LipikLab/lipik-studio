@@ -255,15 +255,22 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
 { "keyOpacity": 72, "specialKeyOpacity": null }
 ```
 
-- `keyOpacity` 0–100 (default 100): **every** key face alpha =
-  keyOpacity/100, composited over the board colour/gradient and any
-  background photo — including `painted` preset/hand-painted faces and
-  with no photo at all. Lower values soften the key rectangles into
-  the board. 0 = faces invisible (labels still draw). Any non-number
-  or out-of-range value rejects the whole file. Older files without
-  it fall back to `background.keyOpacity`, else 100.
+- `keyOpacity` 0–100 (default 100): key face alpha, composited over
+  the board colour/gradient and any background photo — including
+  `painted` preset/hand-painted faces and with no photo at all.
+  **With a background photo** the alpha is literal (`keyOpacity/100`)
+  so the photo shows through exactly as chosen. **Without a photo**
+  the alpha follows a square-root curve, `sqrt(keyOpacity/100)`
+  (6 → 24%, 20 → 45%, 55 → 74%, 100 → 100%): literal alpha at low
+  values washes every preset colour into the board until the whole
+  board is one colour, and the curve preserves the relative colour
+  differences between keys while still softening them. 0 = faces
+  invisible (labels still draw). Any non-number or out-of-range
+  value rejects the whole file. Older files without it fall back to
+  `background.keyOpacity`, else 100.
 - `specialKeyOpacity` 0–100 or `null` (default `null`): when set, the
-  spacebar/Enter/?123 faces use this alpha instead of `keyOpacity`
+  spacebar/Enter/?123 faces use this value instead of `keyOpacity`
+  (same literal-with-photo / sqrt-without-photo alpha rule)
   (e.g. Watercolor Mist keys at 10 with solid special keys at 100),
   with or without a photo. Older files fall back to
   `background.specialKeyOpacity`, else `null`. Any other value
@@ -272,9 +279,20 @@ end point = centre + dir × (diagonal/2), colours `board` → `board2`.
   into `background` when a photo exists, so export → import → export
   is identical. Alpha is applied once at theme apply/draw setup,
   never per keystroke.
-- Flat style: key faces (including painted ones) draw with this alpha
-  and **no border, bevel or shadow edge** — the softened face is the
-  whole effect. Bordered/Mechanical keep their own edge rules.
+- Flat style matches the app: **no key face at all** on letter /
+  function / comma / globe / period keys — no rectangle, border,
+  bevel or shadow, painted or not. A `painted` colour instead
+  becomes that key's **label colour**: keep its hue, push lightness
+  away from the board colour until contrast ≥ 2.1 (hue contrast counts — a saturated red on
+  green must stay red, not wash to pink), then soften toward the
+  board by `1 − (0.45 + 0.55 × sqrt(keyOpacity/100))`, then push
+  lightness away again until contrast ≥ 2.0 — so preset colours stay
+  distinguishable at every opacity and never flatten into the board.
+  Only the bottom-row stadium pills (?123 / spacebar / Enter) keep a
+  face, drawn with the alpha rule above. An explicit user Text colour
+  (`textExplicit`) or `labelPainted` still wins over the painted
+  label colour. Bordered/Rounded/Mechanical keep their own face and
+  edge rules with the alpha rule above.
 
 ## Spacebar photo object
 
