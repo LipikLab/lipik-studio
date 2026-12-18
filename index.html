@@ -788,12 +788,13 @@ header .header-sub{margin:2px 0 0;color:var(--ink2);font-size:13.5px;line-height
 .typing-line .caret{width:2px;height:18px;background:#16a34a;margin-left:2px;animation:blink 1.1s steps(1) infinite;flex:none}
 .name-reset-row .current-name{opacity:1;cursor:pointer;background:none;border:0;text-align:left;padding:4px 2px;font:inherit;color:inherit}
 .name-reset-row .dl-btn{opacity:1;background:linear-gradient(135deg,#15803d,#22c55e);color:#fff}
-/* preset thumbnail = the real board scaled down: full card width,
-   exact 1080x777 geometry (strip 110 + 4 rows pitch 161 + padding),
-   painted-mix colours, style-true key shapes */
-.preset{padding:10px 7px 8px}
+/* preset thumbnail = the real board scaled down: exact 1080x777
+   geometry (strip 110 + 4 rows pitch 161 + padding), painted-mix
+   colours, style-true key shapes. Card height 100px at 390px wide:
+   border 4 + padding 8/7 + name 16.2 + gap 6 + thumbnail 58.7 */
+.preset{padding:8px 7px 7px}
 .preset .pname{font-size:13.5px;padding:0 15px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.mini-kb{display:block;width:100%;margin:8px 0 0;padding:0;border-radius:6px;overflow:hidden;
+.mini-kb{display:block;width:85%;margin:6px auto 0;padding:0;border-radius:6px;overflow:hidden;
   aspect-ratio:1080/777;line-height:0;box-shadow:inset 0 0 0 1px rgba(127,127,127,.2)}
 .mini-kb svg{width:100%;height:100%;display:block}
 .preset .dots{display:none}
