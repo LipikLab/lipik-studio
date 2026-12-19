@@ -14,7 +14,10 @@ identically so a theme made on the page looks exactly the same in the app
   - Background image decoded bytes ≤ 512,000 (500 KB).
   - Spacebar image decoded bytes ≤ 102,400 (100 KB).
   - `painted` and `labelPainted` entries ≤ 200 each per variant; each key ≤ 60 chars.
-  - `name`, `author` ≤ 40 chars (truncate, do not reject).
+  - `name`, `author` ≤ 40 chars (truncate, do not reject). `name` is
+    trimmed on import; a name that is empty after trimming (missing,
+    `""`, or spaces only) imports as the importer's default theme name
+    ("Imported theme" on the page).
 
 ## Top-level fields
 
@@ -94,6 +97,8 @@ A file with no `variants` is a day-only theme built from the top-level
   draw no outline; Bordered's bottom bevel is the face colour
   multiplied by 169/255, never the `border` colour).
 - `gradient` default `false`; `angle` default `135`, range 0–360.
+  Any non-number `angle` (string, `null`, boolean, …) rejects the
+  whole file — numeric fields are never coerced from strings.
 - `painted` default `{}`. Keys are app key ids; unknown ids are ignored
   by the app but must be preserved on re-export if possible.
 - `special` default all `null`. Optional per-variant overrides for three
@@ -302,6 +307,11 @@ keyboard rect incl. strip.
   frame or per keystroke (typing must stay exactly as fast).
 - `blur`/`glass` inside `background` mirror the top-level values below;
   top level wins when both are present.
+- Every numeric field in `background`/`spacebar` (`opacity`,
+  `keyOpacity`, `letterOpacity`, `specialKeyOpacity`, `blur`, `glass`,
+  `zoom`, `posX`, `posY`) must be a JSON number in range when present;
+  a string/`null`/boolean value rejects the whole file
+  (`specialKeyOpacity: null` alone stays allowed = follow keyOpacity).
 
 ## Blur & glass (top level)
 
