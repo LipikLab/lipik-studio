@@ -396,8 +396,10 @@ spacebar photo artwork are affected by neither.
   Only the bottom-row stadium pills (?123 / spacebar / Enter) keep a
   face, drawn with the alpha rule above. An explicit user Text colour
   (`textExplicit`) or `labelPainted` still wins over the painted
-  label colour. The same painted-to-label rule applies to Rounded's
-  bare bottom keys (comma / globe / period, no face there either);
+  label colour. Rounded's bottom keys (comma / globe / period) are
+  bare only while unpainted: a `painted` colour there draws a pill
+  face in that colour (same shape/alpha as Rounded letter keys, label
+  ink by the painted contrast rule), so paint is always visible;
   Rounded shift/delete painted colour fills the circle face only.
   Bordered/Mechanical keep their own face and edge rules with the
   alpha rule above.
