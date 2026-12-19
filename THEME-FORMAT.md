@@ -310,8 +310,8 @@ keyboard rect incl. strip.
 ```
 
 - `blur` 0–40 (default 0): blur radius **under the key faces only**,
-  in board units on a 1080-wide board (scale linearly with the real
-  keyboard width). Only meaningful with a background photo: the photo
+  `blur × 2` board units on a 1080-wide board (the effect is doubled:
+  40 = the old 80; scale linearly with the real keyboard width). Only meaningful with a background photo: the photo
   behind each key face is blurred, the gaps between keys and the strip
   stay sharp. Flat's bare keys (no face) and Rounded's bare bottom
   keys get no blur rectangle — same no-face rule as key opacity.
