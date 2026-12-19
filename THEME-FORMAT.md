@@ -220,7 +220,8 @@ Material, the app default). One of exactly `"material"`, `"holo"`,
 the `*_lxx` drawables, Holo = `*_holo`, Rounded = `*_rounded`;
 globe and numpad reuse the Material drawable in Rounded, exactly
 as the app table does). Any other value (including non-strings)
-rejects the whole file. Shared by both variants.
+is ignored and imports as `"material"` - never a crash, never a
+rejection. Shared by both variants.
 
 While this theme is active the app draws shift / shifted /
 caps-lock, delete, Enter, globe, numpad and number-layout space
@@ -247,14 +248,20 @@ setting, and adds no typing-path cost.
 
 ## Gradient angle convention
 
-CSS `linear-gradient(<angle>deg, board, board2)` semantics:
-`0deg` = gradient runs bottom → top (board at bottom, board2 at top),
-`90deg` = left → right, increasing clockwise.
+CSS `linear-gradient(<angle>deg, …)` semantics:
+`0deg` = gradient runs bottom → top, `90deg` = left → right,
+increasing clockwise. The ramp is deliberately stronger than a plain
+`board → board2` (the two colours are often near-identical, which made
+the angle almost invisible): four stops — `board` darkened by 0.11
+HSL lightness at 0%, `board` at 38%, `board2` at 62%, `board2`
+lightened by 0.11 at 100% — so rotating the angle is clearly visible
+while the original colours still own the middle of the board.
 Android importer: convert to a `LinearGradient` over the keyboard rect
 `(0,0,W,H)` with direction vector `(sin θ, −cos θ)` where θ is the angle
 in radians; gradient-line length L = |W·sin θ| + |H·cos θ| (CSS semantics);
 start point = centre − dir × (L/2), end point = centre + dir × (L/2),
-colours `board` → `board2`, over the whole keyboard rect incl. strip.
+the four stops above at positions 0 / 0.38 / 0.62 / 1, over the whole
+keyboard rect incl. strip.
 
 ## Background object
 
@@ -263,6 +270,7 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
   "dataUrl": "data:image/jpeg;base64,…",
   "opacity": 55,
   "keyOpacity": 88,
+  "letterOpacity": 100,
   "blur": 12,
   "glass": 40,
   "zoom": 100,
@@ -281,6 +289,7 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
 - `keyOpacity` inside `background` mirrors the top-level value below
   for older readers; the top-level value wins when both are present.
 - `specialKeyOpacity` inside `background` likewise mirrors top-level.
+- `letterOpacity` inside `background` likewise mirrors top-level.
 - `zoom` 100–300 (default 100), `posX`/`posY` 0–100 (default 50):
   CSS background mapping against the real keyboard rect `(W,H)`:
   - `zoom == 100`: image scaled to **cover** the rect (fill both axes,
@@ -315,7 +324,9 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
   radius scaling for WYSIWYG.
 - `glass` 0–100 (default 0): glass sheen on every key face, with or
   without a photo. Drawn as an inner top highlight
-  `rgba(255,255,255, glass/100 × 0.55)` along the top edge plus a
+  `rgba(255,255,255, glass/100 × 0.825)` (glass 100 = the old 150
+  effect; the whole 0–100 range is scaled 1.5×), multiplied by the
+  key-opacity alpha since the sheen sits on the key face, along the top edge plus a
   softer inner bottom glow at 0.32× that alpha (page:
   `inset 0 1px 0` + `inset 0 -9px 15px` at board scale), over the face
   colour, under the label. Mechanical keeps its hard shadow and
@@ -327,12 +338,29 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
   Page export always writes both top-level fields and mirrors them
   into `background` when a photo exists.
 
-## Key opacity (top level, with or without a photo)
+## Key opacity & letter opacity (top level, with or without a photo)
 
 ```json
-{ "keyOpacity": 72, "specialKeyOpacity": null }
+{ "keyOpacity": 72, "letterOpacity": 100, "specialKeyOpacity": null }
 ```
 
+The two opacities are fully separate: **key opacity touches only the
+key face, its border, its shadow** (and the face-attached bevel,
+snow cap and glass sheen); **letter opacity touches only letters and
+icons** (key labels, hints, shift/delete/Enter/globe icons, spacebar
+label and suggestion-strip text/icons). Neither ever affects the
+other's surfaces: lowering key opacity to 0 leaves every letter at
+full strength, and lowering letter opacity leaves every face, border
+and shadow untouched. The board, strip background, pattern and the
+spacebar photo artwork are affected by neither.
+
+- `letterOpacity` 0–100 (default 100): letter/icon alpha, literal
+  (`letterOpacity/100`, no curve), composited over the key face/board.
+  Applies to every label colour source equally — theme `text`/`hint`,
+  contrast-derived ink, `labelPainted`, Flat painted-to-label colour
+  and the Enter ink. Any non-number or out-of-range value rejects the
+  whole file. Older files without it fall back to
+  `background.letterOpacity`, else 100.
 - `keyOpacity` 0–100 (default 100): key face alpha, composited over
   the board colour/gradient and any background photo — including
   `painted` preset/hand-painted faces and with no photo at all.
@@ -353,19 +381,18 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
   with or without a photo. Older files fall back to
   `background.specialKeyOpacity`, else `null`. Any other value
   rejects the whole file.
-- Page export always writes both top-level fields and mirrors them
-  into `background` when a photo exists, so export → import → export
-  is identical. Alpha is applied once at theme apply/draw setup,
-  never per keystroke.
+- Page export always writes all three top-level fields and mirrors
+  them into `background` when a photo exists, so export → import →
+  export is identical. Alpha is applied once at theme apply/draw
+  setup, never per keystroke.
 - Flat style matches the app: **no key face at all** on letter /
   function / comma / globe / period keys — no rectangle, border,
   bevel or shadow, painted or not. A `painted` colour instead
   becomes that key's **label colour**: keep its hue, push lightness
   away from the board colour until contrast ≥ 2.1 (hue contrast counts — a saturated red on
-  green must stay red, not wash to pink), then soften toward the
-  board by `1 − (0.45 + 0.55 × sqrt(keyOpacity/100))`, then push
-  lightness away again until contrast ≥ 2.0 — so preset colours stay
-  distinguishable at every opacity and never flatten into the board.
+  green must stay red, not wash to pink). Key opacity never softens
+  this label colour (it is a letter, so only `letterOpacity` fades
+  it), so preset colours stay distinguishable at every key opacity.
   Only the bottom-row stadium pills (?123 / spacebar / Enter) keep a
   face, drawn with the alpha rule above. An explicit user Text colour
   (`textExplicit`) or `labelPainted` still wins over the painted
@@ -392,7 +419,9 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
   as the background at the 100 KB cap: ≤ 100 KB untouched original,
   larger re-encoded at max quality just under 100 KB (max 2400×720).
 - Drawn clipped to the spacebar key face only, over its special/usual
-  colour, under the spacebar label. `zoom` 100–300 (default 100),
+  colour, under the spacebar label. The photo itself is artwork and
+  is faded by neither `keyOpacity` nor `letterOpacity`; only the
+  label over it follows `letterOpacity`. `zoom` 100–300 (default 100),
   `posX`/`posY` 0–100 (default 50), same CSS cover/percentage mapping
   as the background, against the spacebar rect instead of the keyboard
   rect. Decode/scale once at import/apply, never per frame/keystroke.
@@ -428,11 +457,11 @@ colours `board` → `board2`, over the whole keyboard rect incl. strip.
 
 - Always write `format`, `schemaVersion: 1`, `variants.day`, and mirror the
   day variant into the top-level `colors`/`gradient`/`angle`/`painted`/`special`/`pattern`/`textExplicit`/`hintExplicit`/`labelPainted`.
-  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `specialKeyOpacity`, `blur`, `glass`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
+  `special`, `spacebar`, `pattern`, `textExplicit`, `hintExplicit`, `labelPainted`, `font`, `numberRow`, `fontScale`, `showHints`, `uppercase`, `snowCap`, `keyOpacity`, `letterOpacity`, `specialKeyOpacity`, `blur`, `glass`, `colors.strip` and `background.specialKeyOpacity` are optional additions within
   schemaVersion 1: older readers ignore them, older files without them
   import with all special colours automatic, no spacebar photo, no
   board pattern, `textExplicit`/`hintExplicit: false`, no `labelPainted`
-  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), `blur: 0`, `glass: 0`, strip = adjusted board colour and special keys following `keyOpacity`.
+  `font: "default"`, `numberRow: false`, `fontScale: 1`, `showHints: true`, `uppercase: false`, `snowCap: false`, `keyOpacity: 100` (or the old `background.keyOpacity`), `letterOpacity: 100` (or `background.letterOpacity`), `blur: 0`, `glass: 0`, strip = adjusted board colour and special keys following `keyOpacity`.
 - Colours lowercase `#rrggbb`. Angle as a plain number.
 - Round-trip: export → import → export must produce an identical theme.
 
