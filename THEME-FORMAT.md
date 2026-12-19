@@ -407,6 +407,7 @@ spacebar photo artwork are affected by neither.
 ```json
 {
   "dataUrl": "data:image/jpeg;base64,…",
+  "opacity": 100,
   "zoom": 100,
   "posX": 50,
   "posY": 50
@@ -419,9 +420,12 @@ spacebar photo artwork are affected by neither.
   as the background at the 100 KB cap: ≤ 100 KB untouched original,
   larger re-encoded at max quality just under 100 KB (max 2400×720).
 - Drawn clipped to the spacebar key face only, over its special/usual
-  colour, under the spacebar label. The photo itself is artwork and
-  is faded by neither `keyOpacity` nor `letterOpacity`; only the
-  label over it follows `letterOpacity`. `zoom` 100–300 (default 100),
+  colour, under the spacebar label. `opacity` 10–100 (default 100;
+  absent in old files = 100) is the photo strength, like the
+  background photo strength: the photo layer's alpha over the key
+  face, so lower lets the face colour show through. It is faded by
+  neither `keyOpacity` nor `letterOpacity`; only the label over it
+  follows `letterOpacity`. `zoom` 100–300 (default 100),
   `posX`/`posY` 0–100 (default 50), same CSS cover/percentage mapping
   as the background, against the spacebar rect instead of the keyboard
   rect. Decode/scale once at import/apply, never per frame/keystroke.
